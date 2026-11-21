@@ -1,0 +1,1669 @@
+    <!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAKRA® HOUSE — Where Tranquility Meets Modern Living</title>
+
+    <!-- Tailwind CSS -->
+    <script src="assets/tailwind.js"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link href="assets/fonts-2.css" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="assets/fontawesome.css">
+
+    <!-- GSAP & ScrollTrigger for Fluid Motion -->
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/ScrollTrigger.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif']
+                    },
+                    colors: {
+                        ink: '#111315',
+                        muted: '#8E95A0',
+                        surface: '#F6F7F9',
+                        skyhero: {
+                            top: '#6E8AA8',
+                            mid: '#97B0CA',
+                            low: '#C7D6E5',
+                            horizon: '#E6EEF5'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Architectural Styling & Motion Polish */
+        :root {
+            --ink: #111315;
+            --muted: #8E95A0;
+        }
+
+        body {
+            background-color: #FFFFFF;
+            color: #111315;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Hide scrollbar on filter pills & carousel */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Hero Atmospheric Sky Gradient matching Cakra House */
+        .sander-sky {
+            background: linear-gradient(
+                168deg,
+                #6884A3 0%,
+                #849FB9 28%,
+                #ABC0D6 60%,
+                #DAE4EE 88%,
+                #EDF2F7 100%
+            );
+        }
+
+        /* Giant Hero Display Typography */
+        .hero-display-text {
+            font-size: clamp(3.6rem, 13.4vw, 12.8rem);
+            line-height: 0.86;
+            letter-spacing: -0.04em;
+            font-weight: 500;
+            user-select: none;
+        }
+
+        /* Nav link subtle animated underline */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 100%;
+            height: 1.5px;
+            background: currentColor;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .nav-link:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* Rotating 12-point starburst */
+        @keyframes slowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spin-slow {
+            animation: slowSpin 18s linear infinite;
+        }
+
+        /* Inline editorial pill images */
+        .editorial-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            vertical-align: middle;
+            width: 4.5rem;
+            height: 2.15rem;
+            border-radius: 9999px;
+            overflow: hidden;
+            margin: 0 0.35rem;
+            box-shadow: 0 6px 18px rgba(17, 19, 21, 0.12);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+        }
+        @media (min-width: 640px) {
+            .editorial-pill {
+                width: 6.2rem;
+                height: 2.65rem;
+                margin: 0 0.5rem;
+            }
+        }
+        .editorial-pill:hover {
+            transform: scale(1.1) translateY(-2px);
+        }
+        .editorial-pill img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Scrub word transition helper */
+        .scrub-word {
+            color: #C2C7D0;
+            transition: color 0.15s ease;
+        }
+
+        /* Custom Cursor Follower (Desktop Only) */
+        @media (pointer: fine) {
+            #custom-cursor {
+                display: flex;
+            }
+        }
+        @media (pointer: coarse) {
+            #custom-cursor {
+                display: none !important;
+            }
+        }
+
+        /* Property Card Subtle 3D Image Zoom */
+        .prop-card-img {
+            transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .prop-card:hover .prop-card-img {
+            transform: scale(1.06);
+        }
+
+        /* Blueprint stroke animation inside modal */
+        .blueprint-line {
+            stroke-dasharray: 800;
+            stroke-dashoffset: 800;
+            animation: drawLine 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes drawLine {
+            to { stroke-dashoffset: 0; }
+        }
+    </style>
+</head>
+<body class="selection:bg-ink selection:text-white">
+
+    <!-- Page Intro Curtain -->
+    <div id="intro-curtain" class="fixed inset-0 z-[100] bg-[#111315] flex items-center justify-center pointer-events-none">
+        <div class="text-center overflow-hidden">
+            <p id="intro-logo-text" class="text-white text-xl sm:text-2xl tracking-[0.35em] font-light uppercase translate-y-full opacity-0">
+                CAKRA<sup class="text-xs ml-1">&reg;</sup> HOUSE
+            </p>
+        </div>
+    </div>
+
+    <!-- Custom Interactive Cursor Follower -->
+    <div id="custom-cursor" class="hidden fixed top-0 left-0 z-[90] pointer-events-none -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-ink/90 text-white text-[10px] font-semibold tracking-widest uppercase backdrop-blur-md transition-[width,height,background-color,opacity] duration-300 w-3 h-3 opacity-0">
+        <span id="cursor-label" class="opacity-0 scale-75 transition-all duration-200 px-2">VIEW</span>
+    </div>
+
+    <!-- Toast Notification Container (Replaces alert) -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-[95] flex flex-col gap-3 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+    <!-- Top Floating Navbar -->
+    <header id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 text-white">
+        <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+            <div id="nav-inner" class="flex items-center justify-between h-20 transition-all duration-500">
+                <!-- Minimalist Continuous-Line Architectural Signature SVG Logo -->
+                <a href="#hero" class="flex items-center gap-2 group focus:outline-none" aria-label="Cakra House Home">
+                    <svg class="w-14 h-7 stroke-current fill-none transition-transform duration-300 group-hover:scale-105" viewBox="0 0 92 36" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 26 C10 10, 20 8, 22 18 C23 24, 17 27, 16 21 C15 14, 28 8, 35 20 C39 27, 45 10, 42 8 C39 6, 36 22, 46 25 C54 27, 60 11, 57 8 C54 6, 52 24, 65 25 C73 25, 79 21, 87 22" />
+                    </svg>
+                </a>
+
+                <!-- Center Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-8 text-[13px] font-normal tracking-wide">
+                    <a href="#properties" class="nav-link opacity-90 hover:opacity-100 transition" data-i18n="navGallery">Gallery</a>
+                    <a href="#about" class="nav-link opacity-90 hover:opacity-100 transition" data-i18n="navAbout">About Us</a>
+                    <a href="#projects" class="nav-link opacity-90 hover:opacity-100 transition" data-i18n="navApartments">Apartments</a>
+                    <a href="#contact" class="nav-link opacity-90 hover:opacity-100 transition" data-i18n="navContact">Contact Us</a>
+                    <a href="#location" class="nav-link opacity-90 hover:opacity-100 transition" data-i18n="navLocation">Location</a>
+                </nav>
+
+                <!-- Right Controls: Language Switcher & White Phone Pill -->
+                <div class="hidden sm:flex items-center gap-5">
+                    <div class="flex items-center gap-1.5 text-xs font-medium tracking-wider">
+                        <button onclick="setLanguage('en')" id="lang-en" class="opacity-100 font-bold hover:opacity-100 transition">EN</button>
+                        <span class="opacity-50">|</span>
+                        <button onclick="setLanguage('id')" id="lang-id" class="opacity-60 hover:opacity-100 transition">ID</button>
+                    </div>
+
+                    <a href="#contact" class="magnetic-btn group inline-flex items-center gap-3 pl-4 pr-1.5 py-1.5 rounded-full bg-white text-ink text-xs font-semibold shadow-lg shadow-black/10 hover:shadow-xl transition-all">
+                        <span class="tracking-tight">+62 812 848 2088</span>
+                        <span class="w-7 h-7 rounded-full bg-ink text-white flex items-center justify-center group-hover:rotate-12 transition-transform">
+                            <i class="fa-solid fa-phone text-[10px]"></i>
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 rounded-full bg-white/15 backdrop-blur-md flex items-center justify-center" aria-label="Menu">
+                    <i id="mobile-icon" class="fa-solid fa-bars text-base"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-drawer" class="hidden lg:hidden bg-ink/95 backdrop-blur-xl text-white border-t border-white/10 px-6 py-6 space-y-4">
+            <div class="flex flex-col space-y-3 text-base font-medium">
+                <a href="#properties" onclick="toggleMobileMenu()" class="py-1.5 hover:text-sky-200">Gallery</a>
+                <a href="#about" onclick="toggleMobileMenu()" class="py-1.5 hover:text-sky-200">About Us</a>
+                <a href="#projects" onclick="toggleMobileMenu()" class="py-1.5 hover:text-sky-200">Apartments</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="py-1.5 hover:text-sky-200">Contact Us</a>
+                <a href="#location" onclick="toggleMobileMenu()" class="py-1.5 hover:text-sky-200">Location</a>
+            </div>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-3 text-xs">
+                    <button onclick="setLanguage('en')" class="font-bold">EN</button>
+                    <span class="opacity-40">|</span>
+                    <button onclick="setLanguage('id')" class="opacity-70">ID</button>
+                </div>
+                <a href="#contact" onclick="toggleMobileMenu()" class="inline-flex items-center gap-2.5 pl-4 pr-2 py-1.5 rounded-full bg-white text-ink text-xs font-semibold">
+                    <span>+62 812 848 2088</span>
+                    <span class="w-6 h-6 rounded-full bg-ink text-white flex items-center justify-center"><i class="fa-solid fa-phone text-[9px]"></i></span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- 1. HERO SECTION ("CAKRA® HOUSE")          -->
+    <!-- ========================================== -->
+    <section id="hero" class="relative w-full min-h-[92vh] lg:min-h-[98vh] sander-sky overflow-hidden flex flex-col justify-between pt-24 pb-8 sm:pb-12">
+
+        <!-- Soft Atmospheric Cloud Glow -->
+        <div id="hero-glow" class="absolute inset-0 pointer-events-none">
+            <div class="absolute top-[18%] right-[12%] w-[38rem] h-[22rem] rounded-full bg-white/25 blur-[110px]"></div>
+            <div class="absolute bottom-[10%] left-[20%] w-[32rem] h-[16rem] rounded-full bg-sky-100/30 blur-[95px]"></div>
+        </div>
+
+        <!-- LAYER A (Back Depth): Giant Typography CAKRA® & HOUSE -->
+        <div class="relative z-10 max-w-[1400px] w-full mx-auto px-5 sm:px-8 lg:px-12 pt-2 sm:pt-4 pointer-events-none select-none">
+            <!-- Top Row: CAKRA® + Right Starburst Micro-copy -->
+            <div class="flex items-start justify-between">
+                <div id="parallax-sander" class="will-change-transform">
+                    <div class="flex items-start">
+                        <h1 class="hero-display-text text-white tracking-tight hero-stagger">
+                            CAKRA
+                        </h1>
+                        <span class="hero-stagger inline-flex items-center justify-center w-6 h-6 sm:w-9 sm:h-9 rounded-full border-[1.8px] border-white/85 text-white text-xs sm:text-base font-medium mt-2 sm:mt-4 ml-1.5 sm:ml-3">
+                            C
+                        </span>
+                    </div>
+                    <p class="hero-stagger text-[9px] sm:text-[10px] tracking-[0.24em] uppercase text-white/85 font-medium mt-2 sm:mt-3 pl-1" data-i18n="heroSubTag">
+                        YOUR DREAM PROPERTY AWAITS
+                    </p>
+                </div>
+
+                <!-- Top-Right Rotating Asterisk + Micro-copy -->
+                <div class="hidden md:flex items-start gap-8 lg:gap-12 pt-3 hero-stagger">
+                    <svg class="w-7 h-7 text-white spin-slow opacity-95" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="16" y1="2" x2="16" y2="30" />
+                        <line x1="2" y1="16" x2="30" y2="16" />
+                        <line x1="6.1" y1="6.1" x2="25.9" y2="25.9" />
+                        <line x1="25.9" y1="6.1" x2="6.1" y2="25.9" />
+                        <line x1="9" y1="3.8" x2="23" y2="28.2" stroke-width="1.2"/>
+                        <line x1="3.8" y1="9" x2="28.2" y2="23" stroke-width="1.2"/>
+                    </svg>
+                    <p class="text-[10px] sm:text-[11px] leading-[1.35] tracking-[0.12em] uppercase text-white/90 text-right font-medium" data-i18n="heroTopRight">
+                        WE BUILD<br>MODERN HOUSES<br>IN INDONESIA
+                    </p>
+                </div>
+            </div>
+
+            <!-- Second Row: Giant HOUSE offset to the right -->
+            <div id="parallax-house-word" class="flex justify-end mt-1 sm:-mt-2 lg:-mt-4 pr-0 sm:pr-2 will-change-transform">
+                <span class="hero-display-text text-white/95 hero-stagger">
+                    HOUSE
+                </span>
+            </div>
+        </div>
+
+        <!-- LAYER B (Center-Foreground Depth): Contemporary White & Charcoal Cubic Villa -->
+        <div id="parallax-architecture" class="absolute inset-x-0 bottom-0 top-[24%] sm:top-[22%] lg:top-[20%] z-20 pointer-events-none flex items-end justify-center will-change-transform">
+            <div class="relative w-full h-full max-w-[1600px] mx-auto overflow-hidden">
+                <!-- Architectural Hero Image with seamless sky-top blend so CAKRA® & HOUSE sit behind the roofline -->
+                <img
+                    id="hero-villa-img"
+                    src="assets/house.jpg"
+                    onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/7F9BB8/ffffff?text=CAKRA+HOUSE+MODERN+VILLA';"
+                    alt="Cakra House Contemporary Cubic Villa"
+                    style="-webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 14%, rgba(0,0,0,1) 32%); mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 14%, rgba(0,0,0,1) 32%);"
+                    class="w-full h-full object-cover object-center scale-[1.03] transition-all duration-1000"
+                >
+                <!-- Subtle bottom vignette for crisp white text legibility -->
+                <div class="absolute inset-0 bg-gradient-to-t from-[#1a2430]/65 via-[#2a394a]/15 to-transparent"></div>
+                <div class="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-[#2c3e52]/45 via-transparent to-transparent"></div>
+            </div>
+        </div>
+
+        <!-- LAYER C (Interactive Foreground Controls & Floating Stats Card) -->
+        <div class="relative z-30 max-w-[1400px] w-full mx-auto px-5 sm:px-8 lg:px-12 mt-auto pt-24 sm:pt-28">
+            <!-- Mid-left Slide Counter & Editorial Headline -->
+            <div class="max-w-lg mb-8 sm:mb-12 hero-stagger">
+                <div class="flex items-baseline gap-8 sm:gap-14 mb-1">
+                    <button onclick="cycleHeroSlide()" class="pointer-events-auto group inline-flex items-center gap-2 text-xs tracking-widest text-white/85 hover:text-white transition" title="Switch Architectural View">
+                        <span id="hero-slide-num">1/03</span>
+                        <i class="fa-solid fa-arrows-rotate text-[10px] opacity-60 group-hover:rotate-180 transition-transform duration-500"></i>
+                    </button>
+                    <span class="text-xl sm:text-3xl lg:text-[32px] font-light tracking-wide uppercase text-white leading-tight" data-i18n="heroWhere">
+                        WHERE
+                    </span>
+                </div>
+                <h2 class="text-xl sm:text-3xl lg:text-[32px] font-light tracking-wide uppercase text-white leading-[1.18]" data-i18n="heroHeadlineRest">
+                    TRANQUILITY MEETS<br>MODERN LIVING
+                </h2>
+            </div>
+
+            <!-- Bottom Bar: VIEW LAYOUTS CTA | Nature Micro-caption | Floating 400+ Card -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <!-- Left + Center Group -->
+                <div class="flex flex-col sm:flex-row sm:items-end gap-6 sm:gap-14 lg:gap-24 hero-stagger">
+                    <!-- Magnetic VIEW LAYOUTS Pill Button -->
+                    <button
+                        onclick="openLayoutsModal()"
+                        data-cursor="LAYOUTS"
+                        class="magnetic-btn group self-start inline-flex items-center gap-5 pl-6 pr-3.5 py-3.5 rounded-full bg-white text-ink text-xs font-semibold tracking-[0.1em] uppercase shadow-xl shadow-black/15 hover:bg-ink hover:text-white transition-colors duration-300"
+                    >
+                        <span data-i18n="btnViewLayouts">VIEW LAYOUTS</span>
+                        <span class="w-5 h-5 rounded-full flex items-center justify-center relative">
+                            <span class="w-2 h-2 rounded-full bg-ink group-hover:w-5 group-hover:h-5 group-hover:bg-white transition-all duration-300 flex items-center justify-center">
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[8px] text-ink opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                            </span>
+                        </span>
+                    </button>
+
+                    <!-- Micro Caption -->
+                    <p class="text-[9px] sm:text-[10px] leading-[1.45] tracking-[0.14em] uppercase text-white/85 font-medium" data-i18n="heroMicroBottom">
+                        PRIVATE HOME<br>
+                        SURROUNDED BY NATURE<br>
+                        20 MIN DRIVE FROM<br>
+                        THE CITY CENTER
+                    </p>
+                </div>
+
+                <!-- Bottom-Right Floating 400+ Clients Card -->
+                <div
+                    id="floating-stats-card"
+                    onclick="document.getElementById('properties').scrollIntoView({behavior:'smooth'})"
+                    data-cursor="EXPLORE"
+                    class="cursor-pointer group bg-white/95 backdrop-blur-md rounded-2xl p-5 w-full sm:w-[265px] shadow-2xl shadow-slate-950/20 border border-white hover:-translate-y-1.5 transition-all duration-300"
+                >
+                    <div class="flex items-start justify-between mb-2">
+                        <span class="text-2xl sm:text-[28px] font-bold tracking-tight text-ink leading-none">
+                            <span id="stat-counter">0</span>+
+                        </span>
+                        <span class="w-7 h-7 rounded-full bg-ink text-white flex items-center justify-center group-hover:rotate-45 transition-transform duration-300">
+                            <i class="fa-solid fa-arrow-up-right text-[11px]"></i>
+                        </span>
+                    </div>
+                    <p class="text-[11px] leading-relaxed text-muted mb-3.5" data-i18n="statsDesc">
+                        clients have already explored our work from worldwide
+                    </p>
+                    <!-- Overlapping Client Avatars -->
+                    <div class="flex items-center -space-x-2">
+                        <img src="assets/1534528741775-53994a69daeb.webp" onerror="this.onerror=null;this.src='https://placehold.co/60x60/111315/ffffff?text=A';" alt="Client" class="w-7 h-7 rounded-full object-cover ring-2 ring-white">
+                        <img src="assets/1507003211169-0a1dd7228f2d.webp" onerror="this.onerror=null;this.src='https://placehold.co/60x60/334155/ffffff?text=B';" alt="Client" class="w-7 h-7 rounded-full object-cover ring-2 ring-white">
+                        <img src="assets/1573496359142-b8d87734a5a2.webp" onerror="this.onerror=null;this.src='https://placehold.co/60x60/475569/ffffff?text=C';" alt="Client" class="w-7 h-7 rounded-full object-cover ring-2 ring-white">
+                        <span class="w-7 h-7 rounded-full bg-surface text-ink text-[9px] font-bold flex items-center justify-center ring-2 ring-white">+99</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 2. SCROLL-SCRUBBED EDITORIAL STATEMENT ("BuildingBlocks") -->
+    <!-- ========================================================= -->
+    <section id="about" class="py-24 sm:py-32 lg:py-40 bg-white">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 text-center">
+            <p id="editorial-text" class="text-xl sm:text-3xl lg:text-[34px] font-medium leading-[1.55] sm:leading-[1.52] tracking-[-0.02em]">
+                <span class="scrub-word">At</span>
+                <span class="scrub-word">BuildingBlocks,</span>
+                <span class="scrub-word">we</span>
+                <span class="scrub-word">shape</span>
+                <span class="scrub-word">your</span>
+                <span class="scrub-word">vision.</span>
+                <span class="editorial-pill pill-pop" onclick="openLayoutsModal()" title="View Villa Pool Concept">
+                    <img src="assets/1600596542815-ffad4c1539a9.webp" onerror="this.onerror=null;this.src='https://placehold.co/200x90/7F9BB8/ffffff?text=Pool';" alt="Modern Pool Architecture">
+                </span>
+                <span class="scrub-word">We</span>
+                <span class="scrub-word">innovate</span>
+                <span class="scrub-word">ideas</span>
+                <span class="scrub-word">turn</span>
+                <span class="scrub-word">groundbreaking</span>
+                <span class="scrub-word">concepts</span>
+                <span class="editorial-pill pill-pop" onclick="document.getElementById('properties').scrollIntoView({behavior:'smooth'})" title="Explore Estates">
+                    <img src="assets/1600585154340-be6161a56a0c.webp" onerror="this.onerror=null;this.src='https://placehold.co/200x90/334155/ffffff?text=Estate';" alt="Luxury Residence">
+                </span>
+                <span class="scrub-word">lasting</span>
+                <span class="scrub-word">structures</span>
+                <span class="scrub-word">that</span>
+                <span class="scrub-word">endure.</span>
+                <span class="scrub-word">Our</span>
+                <span class="scrub-word">expertise</span>
+                <span class="scrub-word">ensures</span>
+                <span class="scrub-word">each</span>
+                <span class="scrub-word">project</span>
+                <span class="scrub-word">reflects</span>
+                <span class="scrub-word">our</span>
+                <span class="scrub-word">commitment</span>
+                <span class="scrub-word">to</span>
+                <span class="scrub-word">excellence.</span>
+                <span class="scrub-word">We</span>
+                <span class="scrub-word">turn</span>
+                <span class="scrub-word">dreams</span>
+                <span class="scrub-word">into</span>
+                <span class="scrub-word">reality,</span>
+                <span class="scrub-word">creating</span>
+                <span class="scrub-word">uplifting</span>
+                <span class="scrub-word">spaces.</span>
+                <span class="editorial-pill pill-pop" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})" title="Latest Projects">
+                    <img src="assets/1600607687939-ce8a6c25118c.webp" onerror="this.onerror=null;this.src='https://placehold.co/200x90/111315/ffffff?text=Modern';" alt="Architectural Facade">
+                </span>
+            </p>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3. DISCOVER YOUR IDEAL PROPERTY ("OUR PROPERTIES")        -->
+    <!-- ========================================================= -->
+    <section id="properties" class="py-12 sm:py-20 bg-white">
+        <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+
+            <!-- Header Row -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted mb-2" data-i18n="propEyebrow">
+                        OUR PROPERTIES
+                    </p>
+                    <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-[-0.025em] text-ink leading-tight" data-i18n="propHeading">
+                        Discover Your Ideal Property
+                    </h2>
+                </div>
+                <p class="text-xs sm:text-[13px] text-muted leading-relaxed max-w-sm md:text-left" data-i18n="propSub">
+                    Discover the ideal property for your lifestyle, from a cozy city apartment to a spacious family home in a peaceful area.
+                </p>
+            </div>
+
+            <!-- Sliding Pill Category Bar -->
+            <div class="relative mb-11">
+                <div id="category-bar" class="relative flex items-center gap-2 overflow-x-auto no-scrollbar py-1.5">
+                    <!-- Dynamic Dark Gliding Indicator -->
+                    <div id="pill-glider" class="absolute top-1.5 left-0 h-[38px] rounded-full bg-ink transition-all duration-400 ease-out pointer-events-none z-0"></div>
+
+                    <!-- Category Buttons -->
+                    <button onclick="selectCategory(this, 'Family House')" class="cat-tab relative z-10 shrink-0 px-5 h-[38px] rounded-full text-xs font-medium transition-colors duration-300 text-white" data-active="true">Family House</button>
+                    <button onclick="selectCategory(this, 'Apartment')" class="cat-tab relative z-10 shrink-0 px-5 h-[38px] rounded-full text-xs font-medium transition-colors duration-300 text-muted hover:text-ink bg-surface/80">Apartment</button>
+                    <button onclick="selectCategory(this, 'Rentals')" class="cat-tab relative z-10 shrink-0 px-5 h-[38px] rounded-full text-xs font-medium transition-colors duration-300 text-muted hover:text-ink bg-surface/80">Rentals</button>
+                    <button onclick="selectCategory(this, 'Condo')" class="cat-tab relative z-10 shrink-0 px-5 h-[38px] rounded-full text-xs font-medium transition-colors duration-300 text-muted hover:text-ink bg-surface/80">Condo</button>
+                    <button onclick="selectCategory(this, 'Luxury')" class="cat-tab relative z-10 shrink-0 px-5 h-[38px] rounded-full text-xs font-medium transition-colors duration-300 text-muted hover:text-ink bg-surface/80">Luxury</button>
+                    <button onclick="selectCategory(this, 'Loft')" class="cat-tab relative z-10 shrink-0 px-5 h-[38px] rounded-full text-xs font-medium transition-colors duration-300 text-muted hover:text-ink bg-surface/80">Loft</button>
+                    <button onclick="selectCategory(this, 'Villa')" class="cat-tab relative z-10 shrink-0 px-5 h-[38px] rounded-full text-xs font-medium transition-colors duration-300 text-muted hover:text-ink bg-surface/80">Villa</button>
+                    <button onclick="selectCategory(this, 'Penthouse')" class="cat-tab relative z-10 shrink-0 px-5 h-[38px] rounded-full text-xs font-medium transition-colors duration-300 text-muted hover:text-ink bg-surface/80">Penthouse</button>
+                    <button onclick="selectCategory(this, 'Duplex')" class="cat-tab relative z-10 shrink-0 px-5 h-[38px] rounded-full text-xs font-medium transition-colors duration-300 text-muted hover:text-ink bg-surface/80">Duplex</button>
+                    <button onclick="selectCategory(this, 'Bungalow')" class="cat-tab relative z-10 shrink-0 px-5 h-[38px] rounded-full text-xs font-medium transition-colors duration-300 text-muted hover:text-ink bg-surface/80">Bungalow</button>
+                    <button onclick="selectCategory(this, 'Townhouse')" class="cat-tab relative z-10 shrink-0 px-5 h-[38px] rounded-full text-xs font-medium transition-colors duration-300 text-muted hover:text-ink bg-surface/80">Townhouse</button>
+                </div>
+            </div>
+
+            <!-- 3-Column Property Grid -->
+            <div id="properties-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-11">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 4. OUR LATEST PROJECTS CAROUSEL ("OUR PROJECTS")          -->
+    <!-- ========================================================= -->
+    <section id="projects" class="py-20 sm:py-28 bg-white overflow-hidden">
+        <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+            <!-- Header Row -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted mb-2" data-i18n="projEyebrow">
+                        OUR PROJECTS
+                    </p>
+                    <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-[-0.025em] text-ink leading-tight mb-3" data-i18n="projHeading">
+                        Our Latest Projects
+                    </h2>
+                    <p class="text-xs sm:text-[13px] text-muted leading-relaxed max-w-md" data-i18n="projSub">
+                        Explore the latest projects that cater to your needs, whether you're looking for a modern office space or a vibrant community hub.
+                    </p>
+                </div>
+
+                <!-- Right Controls: Prev/Next + See All Projects Pill -->
+                <div class="flex items-center gap-3">
+                    <button onclick="scrollProjects(-1)" aria-label="Previous Project" class="w-10 h-10 rounded-full border border-slate-200 hover:border-ink text-ink flex items-center justify-center transition">
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                    </button>
+                    <button onclick="scrollProjects(1)" aria-label="Next Project" class="w-10 h-10 rounded-full border border-slate-200 hover:border-ink text-ink flex items-center justify-center transition">
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                    <button onclick="scrollProjects(1)" class="magnetic-btn ml-1 inline-flex items-center gap-3 px-5 py-2.5 rounded-full border border-slate-200 hover:border-ink hover:bg-ink hover:text-white text-xs font-medium text-ink transition-all duration-300">
+                        <span data-i18n="seeAllProjects">See All Projects</span>
+                        <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edge-Peeking Draggable Horizontal Track -->
+        <div class="max-w-[1320px] mx-auto pl-5 sm:pl-8 lg:pl-12">
+            <div
+                id="projects-track"
+                data-cursor="DRAG"
+                class="flex gap-6 sm:gap-7 overflow-x-auto no-scrollbar pb-4 pr-8 sm:pr-24 cursor-grab active:cursor-grabbing select-none scroll-smooth"
+            >
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 5. ARCHITECTURAL LOCATION & PRIVATE INQUIRY SECTION       -->
+    <!-- ========================================================= -->
+    <section id="location" class="py-16 sm:py-24 bg-surface/70 border-t border-slate-100">
+        <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Left Studio & Location Showcase -->
+                <div class="lg:col-span-6 space-y-6">
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
+                        ARCHITECTURAL SANCTUARY &bull; LOCATION
+                    </p>
+                    <h2 class="text-3xl sm:text-4xl font-medium tracking-[-0.025em] text-ink leading-tight">
+                        20 Minutes From the City Center, Immersed in Pure Nature.
+                    </h2>
+                    <p class="text-sm text-muted leading-relaxed max-w-lg">
+                        Each Cakra House estate is positioned along elevated green corridors across Malang, Bandung, Surabaya, and Bali—combining effortless expressway connectivity with serene micro-climates.
+                    </p>
+
+                    <!-- Interactive Location Selector Pills -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-ink">Jakarta Design Gallery</span>
+                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            </div>
+                            <p class="text-xs text-muted leading-relaxed">District 8 Prosperity Tower Lv. 24, SCBD, Jakarta Selatan</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-sm">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-ink">Bandung & Malang Show Unit</span>
+                                <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                            </div>
+                            <p class="text-xs text-muted leading-relaxed">Private Viewing Daily &bull; 09:00 – 18:00 WIB by Appointment</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Private Consultation Form (#contact) -->
+                <div id="contact" class="lg:col-span-6">
+                    <div class="bg-white rounded-3xl p-7 sm:p-10 shadow-xl shadow-slate-200/50 border border-slate-100">
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <h3 class="text-xl sm:text-2xl font-medium tracking-tight text-ink">Schedule a Private Viewing</h3>
+                                <p class="text-xs text-muted mt-1">Speak directly with our lead architectural advisor.</p>
+                            </div>
+                            <div class="w-11 h-11 rounded-full bg-surface flex items-center justify-center text-ink">
+                                <i class="fa-solid fa-compass-drafting"></i>
+                            </div>
+                        </div>
+
+                        <form id="inquiry-form" onsubmit="handleInquirySubmit(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1.5">Full Name</label>
+                                    <input type="text" id="inq-name" required placeholder="Alexander Wijaya" class="w-full px-4 py-3 rounded-xl bg-surface border border-transparent focus:border-ink focus:bg-white text-sm text-ink outline-none transition">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1.5">Phone / WhatsApp</label>
+                                    <input type="tel" id="inq-phone" required placeholder="+62 812 848 2088" class="w-full px-4 py-3 rounded-xl bg-surface border border-transparent focus:border-ink focus:bg-white text-sm text-ink outline-none transition">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1.5">Email Address</label>
+                                    <input type="email" id="inq-email" required placeholder="alex@domain.com" class="w-full px-4 py-3 rounded-xl bg-surface border border-transparent focus:border-ink focus:bg-white text-sm text-ink outline-none transition">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1.5">Residence of Interest</label>
+                                    <select id="inq-residence" class="w-full px-4 py-3 rounded-xl bg-surface border border-transparent focus:border-ink focus:bg-white text-sm text-ink outline-none transition">
+                                        <option value="Cakra House Signature Villa">Cakra House Signature Villa</option>
+                                        <option value="The Whispering Pines Golf Community">The Whispering Pines Golf Community</option>
+                                        <option value="The Grandview Lakeside Residences">The Grandview Lakeside Residences</option>
+                                        <option value="Maple Ridge Enclave">Maple Ridge Enclave</option>
+                                        <option value="Harmony Gardens at Sunset Valley">Harmony Gardens at Sunset Valley</option>
+                                        <option value="Stonegate Manor Executive Homes">Stonegate Manor Executive Homes</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1.5">Preferred Viewing Notes</label>
+                                <textarea id="inq-notes" rows="2" placeholder="Request floorplan brochure, private helicopter transfer, or custom interior consultation..." class="w-full px-4 py-3 rounded-xl bg-surface border border-transparent focus:border-ink focus:bg-white text-sm text-ink outline-none transition"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 px-6 rounded-full bg-ink hover:bg-slate-800 text-white text-xs font-semibold uppercase tracking-[0.14em] flex items-center justify-center gap-3 shadow-lg transition">
+                                <span>Request Private Consultation</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 6. MINIMAL ARCHITECTURAL FOOTER                           -->
+    <!-- ========================================================= -->
+    <footer class="bg-ink text-white pt-16 pb-10">
+        <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+            <div class="flex flex-col md:flex-row items-start md:items-end justify-between gap-10 pb-12 border-b border-white/10">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <svg class="w-14 h-7 stroke-white fill-none" viewBox="0 0 92 36" stroke-width="2" stroke-linecap="round">
+                            <path d="M4 26 C10 10, 20 8, 22 18 C23 24, 17 27, 16 21 C15 14, 28 8, 35 20 C39 27, 45 10, 42 8 C39 6, 36 22, 46 25 C54 27, 60 11, 57 8 C54 6, 52 24, 65 25 C73 25, 79 21, 87 22" />
+                        </svg>
+                        <span class="text-xs tracking-[0.28em] uppercase text-white/60">BuildingBlocks Studio</span>
+                    </div>
+                    <h3 class="text-4xl sm:text-6xl font-medium tracking-tight text-white/95">
+                        CAKRA<sup class="text-lg ml-1">&reg;</sup> HOUSE
+                    </h3>
+                </div>
+
+                <div class="flex flex-wrap gap-8 sm:gap-14 text-xs text-white/70">
+                    <div class="space-y-2.5">
+                        <p class="uppercase tracking-widest text-white/40 text-[10px] font-semibold">Explore</p>
+                        <a href="#properties" class="block hover:text-white transition">Our Properties</a>
+                        <a href="#about" class="block hover:text-white transition">Philosophy</a>
+                        <a href="#projects" class="block hover:text-white transition">Latest Projects</a>
+                        <button onclick="openLayoutsModal()" class="block hover:text-white transition text-left">Floorplan Layouts</button>
+                    </div>
+                    <div class="space-y-2.5">
+                        <p class="uppercase tracking-widest text-white/40 text-[10px] font-semibold">Direct Line</p>
+                        <p class="text-white font-medium">+62 812 848 2088</p>
+                        <p>concierge@cakra.id</p>
+                        <p>Jakarta &bull; Bandung &bull; Bali</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-white/45">
+                <p>&copy; 2026 CAKRA&reg; HOUSE by BuildingBlocks Architecture. All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <a href="#hero" class="hover:text-white transition">Back to Top &uarr;</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 1: INTERACTIVE ARCHITECTURAL FLOORPLAN ("LAYOUTS")  -->
+    <!-- ========================================================= -->
+    <div id="layouts-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 sm:p-6 bg-ink/75 backdrop-blur-md overflow-y-auto">
+        <div class="relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl overflow-hidden my-8 border border-slate-100">
+            <button onclick="closeLayoutsModal()" class="absolute top-5 right-5 z-20 w-10 h-10 rounded-full bg-surface hover:bg-ink hover:text-white text-ink flex items-center justify-center transition" aria-label="Close Floorplan Modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="p-6 sm:p-10">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                    <div>
+                        <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-muted">CAKRA&reg; SIGNATURE SERIES</p>
+                        <h3 class="text-2xl sm:text-3xl font-medium tracking-tight text-ink mt-1">Architectural Floorplan Layouts</h3>
+                    </div>
+                    <!-- Floor Selector Tabs -->
+                    <div class="inline-flex p-1 rounded-full bg-surface self-start">
+                        <button onclick="switchFloorTab(0)" id="floor-btn-0" class="px-4 py-2 rounded-full text-xs font-semibold bg-ink text-white transition">Level 01</button>
+                        <button onclick="switchFloorTab(1)" id="floor-btn-1" class="px-4 py-2 rounded-full text-xs font-semibold text-muted hover:text-ink transition">Level 02</button>
+                        <button onclick="switchFloorTab(2)" id="floor-btn-2" class="px-4 py-2 rounded-full text-xs font-semibold text-muted hover:text-ink transition">Site Plan</button>
+                    </div>
+                </div>
+
+                <!-- Dynamic Blueprint Content -->
+                <div id="floorplan-body" class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-7 items-center">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 2: PROPERTY DETAIL & BOOKING                        -->
+    <!-- ========================================================= -->
+    <div id="property-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 sm:p-6 bg-ink/75 backdrop-blur-md overflow-y-auto">
+        <div class="relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl overflow-hidden my-8">
+            <button onclick="closePropertyModal()" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/90 hover:bg-ink hover:text-white text-ink flex items-center justify-center shadow-md transition" aria-label="Close Property Modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="property-modal-content">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- APPLICATION DATA, MOTION & INTERACTIVITY SCRIPT           -->
+    <!-- ========================================================= -->
+    <script>
+        // 1. Hero Architectural Slides (1/03 -> 3/03)
+        const heroSlides = [
+            {
+                num: "1/03",
+                img: "assets/house.jpg",
+                caption: "PRIVATE HOME<br>SURROUNDED BY NATURE<br>20 MIN DRIVE FROM<br>THE CITY CENTER"
+            },
+            {
+                num: "2/03",
+                img: "assets/1600596542815-ffad4c1539a9.webp",
+                caption: "CANTILEVERED PAVILION<br>PANORAMIC GLASS WALLS<br>INFINITY COURTYARD POOL<br>SMART ECO SYSTEM"
+            },
+            {
+                num: "3/03",
+                img: "assets/1600607687939-ce8a6c25118c.webp",
+                caption: "MINIMALIST SANCTUARY<br>CRAFTED LIMESTONE & OAK<br>PRIVATE RESORT LIVING<br>READY FOR HANDOVER"
+            }
+        ];
+        let currentHeroSlide = 0;
+
+        // 2. Properties Dataset (Exact 6 Default Cards from Cakra House Reference + Rich Multi-Category Tags)
+        const propertiesCatalog = [
+            {
+                id: 1,
+                title: "The Whispering Pines Golf Course Community",
+                location: "Malang, Jawa Timur",
+                primaryType: "Family House",
+                tags: ["Family House", "Luxury", "Villa", "Bungalow"],
+                price: "$64,000,000",
+                beds: 6,
+                baths: 7,
+                area: "1,120 m²",
+                image: "assets/1564013799919-ab600027ffc6.webp",
+                desc: "Set along manicured championship fairways in Malang's cool highlands, featuring grand gabled stonework, heated lap pool, and private botanical gardens."
+            },
+            {
+                id: 2,
+                title: "The Grandview Lakeside Residences",
+                location: "Depok, Jawa Barat",
+                primaryType: "Family House",
+                tags: ["Family House", "Condo", "Duplex", "Rentals"],
+                price: "$85,000,000",
+                beds: 7,
+                baths: 8,
+                area: "1,450 m²",
+                image: "assets/1600585154526-990dced4db0d.webp",
+                desc: "Commanding unobstructed waterfront vistas, this stately timber-and-stone residence blends timeless craftsmanship with resort-grade wellness amenities."
+            },
+            {
+                id: 3,
+                title: "Maple Ridge Enclave Private Residences",
+                location: "Bandung, Jawa Barat",
+                primaryType: "Family House",
+                tags: ["Family House", "Luxury", "Townhouse", "Penthouse"],
+                price: "$32,000,000",
+                beds: 5,
+                baths: 5,
+                area: "780 m²",
+                image: "assets/1512917774080-9991f1c4c750.webp",
+                desc: "Warm architectural lighting illuminates dramatic turret and veranda silhouettes nestled in Northern Bandung's misty pine enclave."
+            },
+            {
+                id: 4,
+                title: "Harmony Gardens at Sunset Valley",
+                location: "Sidoarjo, Jawa Timur",
+                primaryType: "Family House",
+                tags: ["Family House", "Apartment", "Loft", "Townhouse"],
+                price: "$94,000,000",
+                beds: 6,
+                baths: 6,
+                area: "1,280 m²",
+                image: "assets/1600596542815-ffad4c1539a9.webp",
+                desc: "Crisp white modernist farmhouse proportions paired with black steel fenestration, sculpted boxwood hedges, and a sun-drenched entertaining terrace."
+            },
+            {
+                id: 5,
+                title: "Stonegate Manor Executive Homes",
+                location: "Surabaya, Jawa Timur",
+                primaryType: "Family House",
+                tags: ["Family House", "Villa", "Luxury", "Penthouse", "Apartment"],
+                price: "$95,000,000",
+                beds: 8,
+                baths: 9,
+                area: "1,680 m²",
+                image: "assets/1613977257363-707ba9348227.webp",
+                desc: "Monumental minimalist white facade mirrored over a 25-meter zero-edge reflection pool in West Surabaya's premier diplomatic quarter."
+            },
+            {
+                id: 6,
+                title: "Silverlake Estates Premier Living",
+                location: "Bandung, Jawa Barat",
+                primaryType: "Family House",
+                tags: ["Family House", "Rentals", "Condo", "Loft", "Duplex", "Bungalow"],
+                price: "$52,000,000",
+                beds: 5,
+                baths: 6,
+                area: "940 m²",
+                image: "assets/1600585154340-be6161a56a0c.webp",
+                desc: "Expansive emerald lawns frame a warm brick-and-limestone heritage manor reimagined with open-concept glass galleries and smart home automation."
+            },
+            {
+                id: 7,
+                title: "The SkyLine Atelier Penthouse",
+                location: "SCBD, Jakarta Selatan",
+                primaryType: "Apartment",
+                tags: ["Apartment", "Penthouse", "Condo", "Loft", "Rentals"],
+                price: "$41,000,000",
+                beds: 4,
+                baths: 5,
+                area: "620 m²",
+                image: "assets/1600607687939-ce8a6c25118c.webp",
+                desc: "Double-height sky residence featuring a private elevator lobby, cantilevered plunge pool, and 270-degree Jakarta skyline panoramas."
+            },
+            {
+                id: 8,
+                title: "Cakra Cliffside Ocean Villa",
+                location: "Uluwatu, Bali",
+                primaryType: "Villa",
+                tags: ["Villa", "Luxury", "Bungalow", "Duplex", "Townhouse"],
+                price: "$78,000,000",
+                beds: 5,
+                baths: 6,
+                area: "1,150 m²",
+                image: "assets/house.jpg",
+                desc: "Suspended above limestone cliffs in Uluwatu, uniting monolithic white concrete cantilevers with uninterrupted Indian Ocean horizons."
+            }
+        ];
+
+        // 3. Latest Projects Carousel Data
+        const latestProjects = [
+            {
+                id: 101,
+                title: "The Sanctuary at Hidden Valley",
+                category: "Masterplanned Eco Community • Malang",
+                area: "4.2 Hectares",
+                image: "assets/1564013799919-ab600027ffc6.webp",
+                desc: "An intimate collection of 14 bespoke golf-side estates surrounded by protected highland pines and subterranean wellness pavilions."
+            },
+            {
+                id: 102,
+                title: "The Cascade Retreat",
+                category: "Waterfront Architectural Enclave • Jawa Barat",
+                area: "2.8 Hectares",
+                image: "assets/1600585154526-990dced4db0d.webp",
+                desc: "Terraced residences stepping gently toward a private spring-fed lake with cantilevered cedar sundecks and boathouse slips."
+            },
+            {
+                id: 103,
+                title: "Willowbend Estates",
+                category: "Private Heritage Reserve • Bandung",
+                area: "3.5 Hectares",
+                image: "assets/1512917774080-9991f1c4c750.webp",
+                desc: "Twilight-lit architectural residences combining steep European slate rooflines with contemporary Indonesian indoor-outdoor courtyards."
+            },
+            {
+                id: 104,
+                title: "The Horizon Glass Pavilion",
+                category: "Signature Coastal Villa • Bali",
+                area: "1.6 Hectares",
+                image: "assets/house.jpg",
+                desc: "Ultra-minimalist cubic residences crafted with solar-tinted low-iron glass and zero-carbon geothermal cooling."
+            }
+        ];
+
+        // 4. Floorplan Blueprint Data
+        const floorplansData = [
+            {
+                title: "Level 01 — Ground Sanctuary & Infinity Deck",
+                totalArea: "485 m² (5,220 sq.ft)",
+                ceiling: "4.4 Meters Clear Height",
+                rooms: [
+                    " Sunken Double-Height Living Gallery (92 m²)",
+                    " Chef's Island Kitchen & Service Pantry (48 m²)",
+                    " 18-Meter Saltwater Infinity Pool & Sun Deck",
+                    " Guest Garden Suite + En-Suite Bath (38 m²)",
+                    " 3-Car Climate-Controlled Glass Garage"
+                ],
+                svgRooms: `
+                    <rect x="30" y="30" width="340" height="200" rx="6" class="blueprint-line" fill="#F8FAFC" stroke="#111315" stroke-width="2"/>
+                    <rect x="45" y="45" width="150" height="105" fill="#EFF6FF" stroke="#64748B" stroke-width="1.2"/>
+                    <text x="120" y="98" text-anchor="middle" font-size="10" font-weight="600" fill="#111315">LIVING GALLERY</text>
+                    <text x="120" y="112" text-anchor="middle" font-size="8" fill="#64748B">9.5m × 9.6m</text>
+                    <rect x="205" y="45" width="150" height="75" fill="#F8FAFC" stroke="#64748B" stroke-width="1.2"/>
+                    <text x="280" y="84" text-anchor="middle" font-size="10" font-weight="600" fill="#111315">CHEF KITCHEN</text>
+                    <rect x="205" y="130" width="150" height="85" fill="#F1F5F9" stroke="#64748B" stroke-width="1.2"/>
+                    <text x="280" y="175" text-anchor="middle" font-size="10" font-weight="600" fill="#111315">GLASS GARAGE</text>
+                    <rect x="45" y="160" width="150" height="55" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.4" stroke-dasharray="4 3"/>
+                    <text x="120" y="191" text-anchor="middle" font-size="10" font-weight="700" fill="#1E40AF">INFINITY POOL DECK</text>
+                `
+            },
+            {
+                title: "Level 02 — Cantilevered Master Wing",
+                totalArea: "390 m² (4,198 sq.ft)",
+                ceiling: "3.8 Meters Clear Height",
+                rooms: [
+                    " Cantilevered Primary Suite + Panorama Balcony (84 m²)",
+                    " Dual Walk-In Couture Dressing Gallery",
+                    " Freestanding Stone Spa Bath & Rain Sanctuary",
+                    " 3 Junior Suites with Private Skylight Baths",
+                    " Private Library & Acoustic Study Overlooking Void"
+                ],
+                svgRooms: `
+                    <rect x="45" y="35" width="310" height="190" rx="6" class="blueprint-line" fill="#F8FAFC" stroke="#111315" stroke-width="2"/>
+                    <rect x="60" y="50" width="165" height="160" fill="#EFF6FF" stroke="#111315" stroke-width="1.5"/>
+                    <text x="142" y="125" text-anchor="middle" font-size="10" font-weight="700" fill="#111315">CANTILEVER MASTER SUITE</text>
+                    <text x="142" y="140" text-anchor="middle" font-size="8" fill="#64748B">PANORAMIC GLASS WALL</text>
+                    <rect x="235" y="50" width="105" height="75" fill="#F8FAFC" stroke="#64748B" stroke-width="1.2"/>
+                    <text x="287" y="90" text-anchor="middle" font-size="9" font-weight="600" fill="#111315">JUNIOR SUITE 1</text>
+                    <rect x="235" y="135" width="105" height="75" fill="#F8FAFC" stroke="#64748B" stroke-width="1.2"/>
+                    <text x="287" y="175" text-anchor="middle" font-size="9" font-weight="600" fill="#111315">LIBRARY LOUNGE</text>
+                `
+            },
+            {
+                title: "Master Site Plan — Botanical Plot Orientation",
+                totalArea: "1,120 m² Total Land Parcel",
+                ceiling: "62% Green Open Ratio",
+                rooms: [
+                    " North-East Morning Sun Orientation",
+                    " Private Gated Driveway with Reflective Arrival Court",
+                    " Sunken Firepit Pavilion & Zen Bamboo Perimeter",
+                    " Integrated Solar Roof Array (18 kWp) + Rainwater Harvest",
+                    " 24/7 Biometric Perimeter Security"
+                ],
+                svgRooms: `
+                    <rect x="20" y="20" width="360" height="220" rx="12" class="blueprint-line" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+                    <rect x="95" y="65" width="210" height="130" rx="4" fill="#FFFFFF" stroke="#111315" stroke-width="2"/>
+                    <text x="200" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#111315">CAKRA RESIDENCE FOOTPRINT</text>
+                    <circle cx="55" cy="55" r="18" fill="#D1FAE5" stroke="#059669"/>
+                    <text x="55" y="58" text-anchor="middle" font-size="8" font-weight="700" fill="#065F46">N ↑</text>
+                    <text x="200" y="222" text-anchor="middle" font-size="9" font-weight="600" fill="#065F46">BOTANICAL PERIMETER GARDEN</text>
+                `
+            }
+        ];
+
+        // 5. Bilingual Dictionary (EN | ID)
+        const translations = {
+            en: {
+                navGallery: "Gallery",
+                navAbout: "About Us",
+                navApartments: "Apartments",
+                navContact: "Contact Us",
+                navLocation: "Location",
+                heroSubTag: "YOUR DREAM PROPERTY AWAITS",
+                heroTopRight: "WE BUILD<br>MODERN HOUSES<br>IN INDONESIA",
+                heroWhere: "WHERE",
+                heroHeadlineRest: "TRANQUILITY MEETS<br>MODERN LIVING",
+                btnViewLayouts: "VIEW LAYOUTS",
+                heroMicroBottom: "PRIVATE HOME<br>SURROUNDED BY NATURE<br>20 MIN DRIVE FROM<br>THE CITY CENTER",
+                statsDesc: "clients have already explored our work from worldwide",
+                propEyebrow: "OUR PROPERTIES",
+                propHeading: "Discover Your Ideal Property",
+                propSub: "Discover the ideal property for your lifestyle, from a cozy city apartment to a spacious family home in a peaceful area.",
+                projEyebrow: "OUR PROJECTS",
+                projHeading: "Our Latest Projects",
+                projSub: "Explore the latest projects that cater to your needs, whether you're looking for a modern office space or a vibrant community hub.",
+                seeAllProjects: "See All Projects"
+            },
+            id: {
+                navGallery: "Galeri",
+                navAbout: "Tentang Kami",
+                navApartments: "Apartemen",
+                navContact: "Hubungi Kami",
+                navLocation: "Lokasi",
+                heroSubTag: "HUNIAN IMPIAN ANDA MENANTI",
+                heroTopRight: "KAMI MEMBANGUN<br>HUNIAN MODERN<br>DI INDONESIA",
+                heroWhere: "TEMPAT",
+                heroHeadlineRest: "KETENANGAN BERPADU<br>HIDUP MODERN",
+                btnViewLayouts: "LIHAT DENAH",
+                heroMicroBottom: "HUNIAN PRIVAT<br>DIKELILINGI ALAM ASRI<br>20 MENIT DARI<br>PUSAT KOTA",
+                statsDesc: "klien dari seluruh dunia telah menjelajahi karya arsitektur kami",
+                propEyebrow: "KOLEKSI PROPERTI",
+                propHeading: "Temukan Properti Ideal Anda",
+                propSub: "Temukan properti ideal sesuai gaya hidup Anda, mulai dari apartemen kota yang nyaman hingga rumah keluarga luas yang tenang.",
+                projEyebrow: "PROYEK KAMI",
+                projHeading: "Proyek Terbaru Kami",
+                projSub: "Jelajahi mahakarya terbaru yang dirancang untuk kebutuhan modern maupun kawasan hunian terpadu yang asri.",
+                seeAllProjects: "Lihat Semua Proyek"
+            }
+        };
+
+        let currentLang = 'en';
+        let activeCategory = 'Family House';
+
+        // Toast Helper (Replaces alert)
+        function showToast(title, message) {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            el.className = 'pointer-events-auto bg-ink text-white rounded-2xl p-4 shadow-2xl border border-white/10 flex items-start gap-3.5 transition-all duration-300 opacity-0 translate-y-3';
+            el.innerHTML = `
+                <div class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-xs text-sky-300"></i>
+                </div>
+                <div class="flex-1">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-white">${title}</h4>
+                    <p class="text-xs text-white/75 mt-1 leading-relaxed">${message}</p>
+                </div>
+            `;
+            container.appendChild(el);
+            requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-3'));
+            setTimeout(() => {
+                el.classList.add('opacity-0', 'translate-y-3');
+                setTimeout(() => el.remove(), 350);
+            }, 4200);
+        }
+
+        // Language Switcher
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.getElementById('lang-en').className = lang === 'en' ? 'opacity-100 font-bold transition' : 'opacity-60 hover:opacity-100 transition';
+            document.getElementById('lang-id').className = lang === 'id' ? 'opacity-100 font-bold transition' : 'opacity-60 hover:opacity-100 transition';
+
+            const dict = translations[lang];
+            document.querySelectorAll('[data-i18n]').forEach(node => {
+                const key = node.getAttribute('data-i18n');
+                if (dict[key]) node.innerHTML = dict[key];
+            });
+            showToast(lang === 'id' ? 'Bahasa Indonesia Aktif' : 'English Activated', lang === 'id' ? 'Tampilan halaman diperbarui ke Bahasa Indonesia.' : 'Interface updated to English.');
+        }
+
+        // Cycle Hero Architectural Slide
+        function cycleHeroSlide() {
+            currentHeroSlide = (currentHeroSlide + 1) % heroSlides.length;
+            const slide = heroSlides[currentHeroSlide];
+            const imgEl = document.getElementById('hero-villa-img');
+            const numEl = document.getElementById('hero-slide-num');
+            const microEl = document.querySelector('[data-i18n="heroMicroBottom"]');
+
+            gsap.to(imgEl, {
+                opacity: 0.25,
+                scale: 1.07,
+                duration: 0.35,
+                onComplete: () => {
+                    imgEl.src = slide.img;
+                    numEl.textContent = slide.num;
+                    microEl.innerHTML = slide.caption;
+                    gsap.to(imgEl, { opacity: 1, scale: 1.03, duration: 0.75, ease: "power2.out" });
+                }
+            });
+        }
+
+        // Render Properties Grid (6 cards on Family House, dynamic curated matches on other tabs)
+        function renderProperties(category, animate = false) {
+            const grid = document.getElementById('properties-grid');
+            let matched = propertiesCatalog.filter(item => item.tags.includes(category));
+            if (category === 'Family House') {
+                matched = propertiesCatalog.slice(0, 6);
+            }
+
+            const html = matched.map(item => `
+                <article
+                    onclick="openPropertyModal(${item.id})"
+                    data-cursor="EXPLORE"
+                    class="prop-card group cursor-pointer flex flex-col"
+                >
+                    <div class="relative aspect-[16/11] w-full rounded-2xl overflow-hidden bg-surface mb-4 shadow-sm">
+                        <img
+                            src="${item.image}"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x550/DCE6F0/111315?text=Cakra+Residence';"
+                            alt="${item.title}"
+                            class="prop-card-img w-full h-full object-cover"
+                        >
+                        <div class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md text-ink flex items-center justify-center opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-md">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </div>
+                    </div>
+
+                    <h3 class="text-[15px] sm:text-base font-medium text-ink group-hover:text-slate-600 transition line-clamp-1 mb-1.5">
+                        ${item.title}
+                    </h3>
+
+                    <div class="flex items-center gap-4 text-[11px] sm:text-xs text-muted mb-3">
+                        <span class="inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-location-dot text-[10px] text-slate-400"></i>
+                            ${item.location}
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <i class="fa-regular fa-building text-[10px] text-slate-400"></i>
+                            ${category}
+                        </span>
+                    </div>
+
+                    <div class="mt-auto">
+                        <p class="text-base sm:text-[17px] font-semibold tracking-tight text-ink leading-snug">
+                            ${item.price}
+                        </p>
+                        <p class="text-[10px] text-muted mt-0.5">
+                            Include taxes and fees
+                        </p>
+                    </div>
+                </article>
+            `).join('');
+
+            if (animate && window.gsap) {
+                gsap.to(grid.children, {
+                    opacity: 0,
+                    y: 16,
+                    duration: 0.2,
+                    stagger: 0.03,
+                    onComplete: () => {
+                        grid.innerHTML = html;
+                        bindCursorTargets();
+                        gsap.fromTo(grid.children,
+                            { opacity: 0, y: 26 },
+                            { opacity: 1, y: 0, duration: 0.55, stagger: 0.07, ease: "power3.out" }
+                        );
+                    }
+                });
+            } else {
+                grid.innerHTML = html;
+                bindCursorTargets();
+            }
+        }
+
+        // Sliding Pill Glider Logic
+        function movePillGlider(targetBtn) {
+            const glider = document.getElementById('pill-glider');
+            if (!glider || !targetBtn) return;
+            glider.style.width = `${targetBtn.offsetWidth}px`;
+            glider.style.transform = `translateX(${targetBtn.offsetLeft}px)`;
+        }
+
+        function selectCategory(btn, category) {
+            activeCategory = category;
+            document.querySelectorAll('.cat-tab').forEach(tab => {
+                tab.removeAttribute('data-active');
+                tab.classList.remove('text-white');
+                tab.classList.add('text-muted', 'bg-surface/80');
+            });
+
+            btn.setAttribute('data-active', 'true');
+            btn.classList.remove('text-muted', 'bg-surface/80');
+            btn.classList.add('text-white');
+
+            movePillGlider(btn);
+            renderProperties(category, true);
+        }
+
+        // Render Latest Projects Carousel
+        function renderProjectsCarousel() {
+            const track = document.getElementById('projects-track');
+            track.innerHTML = latestProjects.map(proj => `
+                <article
+                    onclick="openProjectDetail(${proj.id})"
+                    class="group shrink-0 w-[84vw] sm:w-[460px] lg:w-[520px] cursor-pointer"
+                >
+                    <div class="relative aspect-[16/10] rounded-2xl overflow-hidden bg-surface mb-4 shadow-sm">
+                        <img
+                            src="${proj.image}"
+                            onerror="this.onerror=null;this.src='https://placehold.co/900x560/DCE6F0/111315?text=Cakra+Project';"
+                            alt="${proj.title}"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                            draggable="false"
+                        >
+                        <div class="absolute bottom-3.5 left-3.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-[10px] font-semibold uppercase tracking-wider text-ink">
+                            ${proj.area}
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-4">
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-medium tracking-tight text-ink group-hover:text-slate-600 transition">
+                                ${proj.title}
+                            </h3>
+                            <p class="text-xs text-muted mt-0.5">${proj.category}</p>
+                        </div>
+                        <span class="w-9 h-9 rounded-full border border-slate-200 group-hover:bg-ink group-hover:text-white group-hover:border-ink flex items-center justify-center transition">
+                            <i class="fa-solid fa-arrow-up-right text-xs"></i>
+                        </span>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function scrollProjects(dir) {
+            const track = document.getElementById('projects-track');
+            track.scrollBy({ left: dir * 520, behavior: 'smooth' });
+        }
+
+        // Drag-to-scroll on Projects Track
+        function initDraggableCarousel() {
+            const track = document.getElementById('projects-track');
+            let isDown = false;
+            let startX;
+            let scrollLeft;
+
+            track.addEventListener('mousedown', (e) => {
+                isDown = true;
+                track.classList.remove('scroll-smooth');
+                startX = e.pageX - track.offsetLeft;
+                scrollLeft = track.scrollLeft;
+            });
+            track.addEventListener('mouseleave', () => {
+                isDown = false;
+                track.classList.add('scroll-smooth');
+            });
+            track.addEventListener('mouseup', () => {
+                isDown = false;
+                track.classList.add('scroll-smooth');
+            });
+            track.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - track.offsetLeft;
+                const walk = (x - startX) * 1.6;
+                track.scrollLeft = scrollLeft - walk;
+            });
+        }
+
+        // Interactive VIEW LAYOUTS Modal
+        function openLayoutsModal() {
+            const modal = document.getElementById('layouts-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            switchFloorTab(0);
+        }
+
+        function closeLayoutsModal() {
+            const modal = document.getElementById('layouts-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function switchFloorTab(idx) {
+            [0, 1, 2].forEach(i => {
+                const btn = document.getElementById(`floor-btn-${i}`);
+                if (i === idx) {
+                    btn.className = 'px-4 py-2 rounded-full text-xs font-semibold bg-ink text-white transition';
+                } else {
+                    btn.className = 'px-4 py-2 rounded-full text-xs font-semibold text-muted hover:text-ink transition';
+                }
+            });
+
+            const plan = floorplansData[idx];
+            const container = document.getElementById('floorplan-body');
+            container.innerHTML = `
+                <div class="lg:col-span-7 bg-surface rounded-2xl p-4 sm:p-6 border border-slate-200/70">
+                    <svg viewBox="0 0 400 260" class="w-full h-auto">
+                        ${plan.svgRooms}
+                    </svg>
+                </div>
+                <div class="lg:col-span-5 space-y-5">
+                    <div>
+                        <h4 class="text-lg font-semibold text-ink">${plan.title}</h4>
+                        <div class="flex flex-wrap gap-3 mt-2 text-xs text-muted">
+                            <span class="px-3 py-1 rounded-full bg-surface font-medium text-ink">${plan.totalArea}</span>
+                            <span class="px-3 py-1 rounded-full bg-surface font-medium text-ink">${plan.ceiling}</span>
+                        </div>
+                    </div>
+                    <ul class="space-y-2.5 text-xs text-slate-600">
+                        ${plan.rooms.map(r => `<li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-ink"></span>${r}</li>`).join('')}
+                    </ul>
+                    <div class="pt-3 flex gap-3">
+                        <button onclick="closeLayoutsModal(); document.getElementById('contact').scrollIntoView({behavior:'smooth'}); showToast('Brochure Requested', 'Select your preferred viewing date below to receive full CAD & PDF drawings.');" class="flex-1 py-3 px-5 rounded-full bg-ink text-white text-xs font-semibold uppercase tracking-wider hover:bg-slate-800 transition">
+                            Book Viewing
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Property & Project Detail Modal
+        function openPropertyModal(id) {
+            const prop = propertiesCatalog.find(p => p.id === id);
+            if (!prop) return;
+            populateDetailModal({
+                title: prop.title,
+                subtitle: `${prop.location} • ${prop.primaryType}`,
+                price: prop.price,
+                image: prop.image,
+                specs: `${prop.beds} Bedrooms  |  ${prop.baths} Bathrooms  |  ${prop.area}`,
+                desc: prop.desc
+            });
+        }
+
+        function openProjectDetail(id) {
+            const proj = latestProjects.find(p => p.id === id);
+            if (!proj) return;
+            populateDetailModal({
+                title: proj.title,
+                subtitle: proj.category,
+                price: "Private Allocation Inquiry",
+                image: proj.image,
+                specs: `Masterplan Scale: ${proj.area}  |  BuildingBlocks Signature`,
+                desc: proj.desc
+            });
+        }
+
+        function populateDetailModal(data) {
+            const modal = document.getElementById('property-modal');
+            const box = document.getElementById('property-modal-content');
+            box.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <div class="lg:col-span-6 h-64 sm:h-96 lg:h-auto">
+                        <img src="${data.image}" onerror="this.onerror=null;this.src='https://placehold.co/900x700/7F9BB8/ffffff?text=Cakra+House';" alt="${data.title}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="lg:col-span-6 p-6 sm:p-9 flex flex-col justify-between">
+                        <div>
+                            <p class="text-[11px] font-semibold uppercase tracking-widest text-muted mb-2">${data.subtitle}</p>
+                            <h3 class="text-2xl font-medium tracking-tight text-ink mb-2">${data.title}</h3>
+                            <p class="text-xl font-semibold text-ink mb-4">${data.price}</p>
+                            <div class="px-4 py-3 rounded-xl bg-surface text-xs font-medium text-ink mb-5">
+                                ${data.specs}
+                            </div>
+                            <p class="text-xs sm:text-sm text-muted leading-relaxed mb-6">${data.desc}</p>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-3 pt-4 border-t border-slate-100">
+                            <button onclick="selectResidenceForBooking('${data.title.replace(/'/g, "\\'")}')" class="flex-1 py-3.5 px-5 rounded-full bg-ink hover:bg-slate-800 text-white text-xs font-semibold uppercase tracking-wider transition">
+                                Schedule Private Tour
+                            </button>
+                            <button onclick="closePropertyModal(); openLayoutsModal();" class="py-3.5 px-5 rounded-full border border-slate-200 hover:border-ink text-ink text-xs font-semibold uppercase tracking-wider transition">
+                                View Layouts
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePropertyModal() {
+            const modal = document.getElementById('property-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function selectResidenceForBooking(title) {
+            closePropertyModal();
+            const sel = document.getElementById('inq-residence');
+            let exists = Array.from(sel.options).some(o => o.value === title);
+            if (!exists) {
+                const opt = document.createElement('option');
+                opt.value = title;
+                opt.textContent = title;
+                sel.appendChild(opt);
+            }
+            sel.value = title;
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => document.getElementById('inq-name').focus(), 650);
+        }
+
+        // Close modals on backdrop click
+        document.getElementById('layouts-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeLayoutsModal();
+        });
+        document.getElementById('property-modal').addEventListener('click', function(e) {
+            if (e.target === this) closePropertyModal();
+        });
+
+        // Handle Consultation Form Submit
+        function handleInquirySubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('inq-name').value.trim();
+            const res = document.getElementById('inq-residence').value;
+            showToast('Private Viewing Requested', `Thank you, ${name}. Our concierge will contact you within 15 minutes regarding ${res}.`);
+            e.target.reset();
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const drawer = document.getElementById('mobile-drawer');
+            const icon = document.getElementById('mobile-icon');
+            drawer.classList.toggle('hidden');
+            icon.className = drawer.classList.contains('hidden') ? 'fa-solid fa-bars text-base' : 'fa-solid fa-xmark text-lg';
+        }
+
+        // Sticky Glassmorphic Navbar Transition
+        function initStickyNavbar() {
+            const nav = document.getElementById('main-nav');
+            const inner = document.getElementById('nav-inner');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 70) {
+                    nav.classList.add('bg-ink/85', 'backdrop-blur-xl', 'shadow-lg');
+                    inner.classList.replace('h-20', 'h-16');
+                } else {
+                    nav.classList.remove('bg-ink/85', 'backdrop-blur-xl', 'shadow-lg');
+                    inner.classList.replace('h-16', 'h-20');
+                }
+            }, { passive: true });
+        }
+
+        // Bind Interactive Hover Targets to Custom Cursor
+        function bindCursorTargets() {
+            const cursor = document.getElementById('custom-cursor');
+            const cursorLabel = document.getElementById('cursor-label');
+            if (!cursor || !cursorLabel) return;
+
+            document.querySelectorAll('[data-cursor]').forEach(el => {
+                if (el.dataset.cursorBound) return;
+                el.dataset.cursorBound = "1";
+                el.addEventListener('mouseenter', () => {
+                    cursorLabel.textContent = el.getAttribute('data-cursor');
+                    cursor.classList.remove('w-3', 'h-3');
+                    cursor.classList.add('w-20', 'h-8', 'bg-ink');
+                    cursorLabel.classList.remove('opacity-0', 'scale-75');
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursor.classList.add('w-3', 'h-3');
+                    cursor.classList.remove('w-20', 'h-8');
+                    cursorLabel.classList.add('opacity-0', 'scale-75');
+                });
+            });
+        }
+
+        // Custom Cursor & Magnetic Hover Physics
+        function initCursorAndMagnetic() {
+            const cursor = document.getElementById('custom-cursor');
+            if (!cursor) return;
+            let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+            let posX = mouseX, posY = mouseY;
+
+            window.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                cursor.classList.remove('opacity-0');
+            }, { passive: true });
+
+            function renderCursor() {
+                posX += (mouseX - posX) * 0.16;
+                posY += (mouseY - posY) * 0.16;
+                cursor.style.transform = `translate3d(${posX}px, ${posY}px, 0) translate(-50%, -50%)`;
+                requestAnimationFrame(renderCursor);
+            }
+            requestAnimationFrame(renderCursor);
+
+            // Magnetic Buttons
+            document.querySelectorAll('.magnetic-btn').forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const x = (e.clientX - rect.left - rect.width / 2) * 0.24;
+                    const y = (e.clientY - rect.top - rect.height / 2) * 0.24;
+                    btn.style.transform = `translate(${x}px, ${y}px)`;
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = 'translate(0px, 0px)';
+                });
+            });
+
+            bindCursorTargets();
+        }
+
+        // GSAP Motion Choreography, Multi-Layer Parallax & ScrollTrigger
+        function initMotionAnimations() {
+            if (!window.gsap) {
+                document.getElementById('intro-curtain').style.display = 'none';
+                document.getElementById('stat-counter').textContent = '400';
+                return;
+            }
+            gsap.registerPlugin(ScrollTrigger);
+
+            // 1. Page-Load Choreographed Intro Timeline
+            const tl = gsap.timeline();
+            tl.to('#intro-logo-text', {
+                y: 0,
+                opacity: 1,
+                duration: 0.65,
+                ease: 'power3.out'
+            })
+            .to('#intro-logo-text', {
+                y: -30,
+                opacity: 0,
+                duration: 0.45,
+                delay: 0.25,
+                ease: 'power2.in'
+            })
+            .to('#intro-curtain', {
+                yPercent: -100,
+                duration: 0.85,
+                ease: 'expo.inOut'
+            }, '-=0.15')
+            .from('#hero-villa-img', {
+                scale: 1.14,
+                y: 40,
+                duration: 1.35,
+                ease: 'power3.out'
+            }, '-=0.65')
+            .from('.hero-stagger', {
+                y: 48,
+                opacity: 0,
+                duration: 0.9,
+                stagger: 0.08,
+                ease: 'power3.out'
+            }, '-=1.05')
+            .from('#floating-stats-card', {
+                y: 50,
+                opacity: 0,
+                duration: 0.85,
+                ease: 'back.out(1.4)',
+                onStart: () => {
+                    // Animate 0 -> 400+ Counter
+                    const counterObj = { val: 0 };
+                    gsap.to(counterObj, {
+                        val: 400,
+                        duration: 1.8,
+                        ease: 'power2.out',
+                        onUpdate: () => {
+                            document.getElementById('stat-counter').textContent = Math.round(counterObj.val);
+                        }
+                    });
+                }
+            }, '-=0.75');
+
+            // 2. Interactive 3D Mouse Parallax on Hero Layers
+            const heroSec = document.getElementById('hero');
+            heroSec.addEventListener('mousemove', (e) => {
+                const xNorm = (e.clientX / window.innerWidth - 0.5) * 2;
+                const yNorm = (e.clientY / window.innerHeight - 0.5) * 2;
+
+                gsap.to('#parallax-sander', { x: xNorm * -18, y: yNorm * -10, duration: 0.9, ease: 'power2.out' });
+                gsap.to('#parallax-house-word', { x: xNorm * 22, y: yNorm * -14, duration: 1.0, ease: 'power2.out' });
+                gsap.to('#parallax-architecture', { x: xNorm * 10, y: yNorm * 7, duration: 1.1, ease: 'power2.out' });
+            }, { passive: true });
+
+            // Subtle Scroll Parallax on Hero
+            gsap.to('#parallax-sander', {
+                yPercent: 28,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '#hero',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: true
+                }
+            });
+            gsap.to('#parallax-house-word', {
+                yPercent: 40,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '#hero',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: true
+                }
+            });
+
+            // 3. Word-by-Word Scroll-Scrubbed Editorial Statement + Springy Inline Pill Pop
+            const words = gsap.utils.toArray('.scrub-word');
+            gsap.to(words, {
+                color: '#111315',
+                stagger: 0.08,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '#about',
+                    start: 'top 76%',
+                    end: 'bottom 58%',
+                    scrub: 0.6
+                }
+            });
+
+            gsap.from('.pill-pop', {
+                scale: 0.4,
+                opacity: 0,
+                duration: 0.75,
+                stagger: 0.18,
+                ease: 'back.out(1.8)',
+                scrollTrigger: {
+                    trigger: '#about',
+                    start: 'top 72%'
+                }
+            });
+
+            // 4. Staggered Entrance on Property Cards & Projects
+            gsap.from('#properties-grid > article', {
+                y: 40,
+                opacity: 0,
+                duration: 0.75,
+                stagger: 0.09,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '#properties-grid',
+                    start: 'top 82%'
+                }
+            });
+
+            gsap.from('#projects-track > article', {
+                x: 60,
+                opacity: 0,
+                duration: 0.85,
+                stagger: 0.12,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '#projects',
+                    start: 'top 80%'
+                }
+            });
+        }
+
+        // Initialize Everything on DOM Ready
+        window.addEventListener('DOMContentLoaded', () => {
+            initCursorAndMagnetic();
+            renderProperties('Family House', false);
+            renderProjectsCarousel();
+            initDraggableCarousel();
+            initStickyNavbar();
+
+            // Position Sliding Category Pill Indicator on Default Active Button
+            requestAnimationFrame(() => {
+                const defaultTab = document.querySelector('.cat-tab[data-active="true"]');
+                movePillGlider(defaultTab);
+            });
+
+            window.addEventListener('resize', () => {
+                const activeTab = document.querySelector('.cat-tab[data-active="true"]');
+                movePillGlider(activeTab);
+            });
+
+            initMotionAnimations();
+        });
+    </script>
+</body>
+</html>

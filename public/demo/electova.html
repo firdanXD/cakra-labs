@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELECTOVA — Modern Tech & Electronics</title>
+  <!-- Tailwind CSS -->
+  <script src="assets/tailwind.js"></script>
+  <!-- Google Fonts: Inter & Outfit for crisp geometric thin typography -->
+  <link href="assets/fonts-1.css" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            surface: '#f7f7f7',
+            ink: '#141414',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Studio Lighting & Refined Aesthetics */
+    body {
+      background-color: #f7f7f7;
+      color: #141414;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Reference Studio Atmospheric Gradient + Window Light Beams */
+    .hero-studio-bg {
+      background:
+        radial-gradient(ellipse 65% 55% at 78% 18%, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 70%),
+        linear-gradient(118deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 28%, rgba(255,255,255,0.22) 48%, rgba(255,255,255,0) 68%),
+        linear-gradient(125deg, #556678 0%, #6d7f92 36%, #99a6b5 68%, #c6ced7 88%, #b2bcc8 100%);
+    }
+
+    /* Diagonal subtle window shadow beam matching top-right reference */
+    .studio-beam {
+      background: linear-gradient(142deg, transparent 20%, rgba(255, 255, 255, 0.25) 38%, transparent 46%, rgba(70, 84, 100, 0.16) 58%, transparent 75%);
+      pointer-events: none;
+    }
+
+    /* Smooth Floating Navbar Morph */
+    #main-nav-wrapper {
+      transition: padding 0.35s cubic-bezier(0.16, 1, 0.3, 1), top 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #main-nav-inner {
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-scrolled #main-nav-inner {
+      max-width: 74rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 12px 34px -10px rgba(15, 23, 42, 0.10), 0 1px 2px rgba(0, 0, 0, 0.04);
+      border-color: rgba(229, 231, 235, 0.85);
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+      height: 3.75rem;
+    }
+
+    /* Product Card Subtle Studio Hover */
+    .product-card-box {
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .product-card:hover .product-card-box {
+      box-shadow: 0 18px 38px -15px rgba(0, 0, 0, 0.07);
+    }
+    .product-card:hover .product-svg-wrap {
+      transform: scale(1.045) translateY(-3px);
+    }
+    .product-svg-wrap {
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Hero Phones Subtle Float */
+    .hero-phone-1 {
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hero-phones-stage:hover .hero-phone-silver {
+      transform: translate3d(4px, -6px, 0) rotate(7deg);
+    }
+    .hero-phones-stage:hover .hero-phone-blue {
+      transform: translate3d(-5px, -4px, 0) rotate(4deg);
+    }
+    .hero-phones-stage:hover .hero-phone-purple {
+      transform: translate3d(2px, -5px, 0) rotate(4deg);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c7c7cc;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #999;
+    }
+  </style>
+</head>
+<body class="font-sans selection:bg-neutral-900 selection:text-white">
+
+  <!-- =========================================================
+       1. DISMISSIBLE ULTRA-CLEAN TOP ANNOUNCEMENT MICRO-STRIP
+       ========================================================= -->
+  <div id="promo-strip" class="bg-neutral-950 text-white/90 text-[10.5px] tracking-[0.14em] uppercase transition-all duration-300 relative z-50">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-8 h-8 flex items-center justify-between">
+      <!-- Left -->
+      <div class="hidden sm:flex items-center gap-2 text-white/80">
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Free Shipping Worldwide</span>
+      </div>
+
+      <!-- Center -->
+      <div class="mx-auto sm:mx-0 text-center font-normal tracking-[0.1em] text-white/95 truncate">
+        Up to <span class="text-white font-semibold">12% off</span> on selected tech <span class="hidden md:inline text-white/40 mx-1.5">—</span> <span class="text-white/75 normal-case tracking-normal text-[11px]">Limited time only.</span>
+      </div>
+
+      <!-- Right -->
+      <div class="flex items-center gap-5 text-[10.5px] tracking-[0.1em] text-white/75">
+        <a href="#footer" class="hidden md:inline hover:text-white transition-colors">Contact</a>
+        <a href="#editorial" class="hidden md:inline hover:text-white transition-colors">About</a>
+        <button onclick="dismissPromo()" aria-label="Dismiss announcement" class="text-white/50 hover:text-white transition-colors p-1 -mr-1 rounded-full">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. UPGRADED MODERN ULTRA-CLEAN GLASSMORPHIC NAVBAR
+       ========================================================= -->
+  <header id="main-nav-wrapper" class="sticky top-0 z-40 w-full px-0 transition-all duration-300">
+    <div id="main-nav-inner" class=" mx-auto w-full bg-white/80 backdrop-blur-xl border-b border-neutral-200/70 px-4 sm:px-8 lg:px-12 h-[68px] flex items-center justify-between">
+      
+      <!-- Left: Mobile Hamburger + Minimalist Brand Wordmark -->
+      <div class="flex items-center gap-3">
+        <button onclick="toggleMobileMenu()" aria-label="Open menu" class="lg:hidden p-2 -ml-2 rounded-full text-neutral-700 hover:bg-neutral-100 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h11.25"/>
+          </svg>
+        </button>
+
+        <a href="#" class="font-display text-[18px] sm:text-[19px] font-medium tracking-[0.28em] text-neutral-950 uppercase select-none flex items-center gap-1.5">
+          ELECTOVA
+        </a>
+      </div>
+
+      <!-- Center: Ultra-Clean Segmented Pill Navigation -->
+      <nav aria-label="Main Navigation" class="hidden lg:flex items-center bg-neutral-100/85 border border-neutral-200/70 rounded-full p-1 gap-0.5">
+        <a href="#" data-nav="all" onclick="filterNav(event, 'all')" class="nav-pill active px-4 py-1.5 rounded-full text-[12.5px] font-medium bg-white text-neutral-950 shadow-sm transition-all">
+          Home
+        </a>
+        <a href="#ready-to-wear" data-nav="devices" onclick="filterNav(event, 'devices')" class="nav-pill px-4 py-1.5 rounded-full text-[12.5px] font-normal text-neutral-600 hover:text-neutral-950 transition-all">
+          Devices
+        </a>
+        <a href="#ready-to-wear" data-nav="audio" onclick="filterNav(event, 'audio')" class="nav-pill px-4 py-1.5 rounded-full text-[12.5px] font-normal text-neutral-600 hover:text-neutral-950 transition-all">
+          Audio
+        </a>
+        <a href="#smartphones" data-nav="cameras" onclick="filterNav(event, 'cameras')" class="nav-pill px-4 py-1.5 rounded-full text-[12.5px] font-normal text-neutral-600 hover:text-neutral-950 transition-all">
+          Cameras
+        </a>
+        <a href="#editorial" data-nav="brands" onclick="filterNav(event, 'brands')" class="nav-pill px-4 py-1.5 rounded-full text-[12.5px] font-normal text-neutral-600 hover:text-neutral-950 transition-all">
+          Brands
+        </a>
+        <a href="#editorial" data-nav="new" onclick="filterNav(event, 'new')" class="nav-pill px-4 py-1.5 rounded-full text-[12.5px] font-normal text-neutral-600 hover:text-neutral-950 transition-all inline-flex items-center gap-1.5">
+          <span>New</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+        </a>
+      </nav>
+
+      <!-- Right: Sleek Search Pill + Clean Action Icons -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Spotlight Search Pill Button -->
+        <button onclick="openSearchModal()" class="group flex items-center gap-2.5 bg-neutral-100/90 hover:bg-neutral-200/75 border border-neutral-200/80 text-neutral-500 hover:text-neutral-900 rounded-full px-3 sm:px-3.5 py-1.5 text-xs transition-all">
+          <svg class="w-3.5 h-3.5 text-neutral-600 group-hover:text-neutral-950 transition" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <path stroke-linecap="round" d="M20 20l-3.8-3.8"></path>
+          </svg>
+          <span class="hidden md:inline font-normal text-[12px] pr-1">Search</span>
+          <kbd class="hidden xl:inline-block text-[10px] font-sans bg-white text-neutral-400 border border-neutral-200/90 rounded px-1.5 py-0.5 leading-none">⌘K</kbd>
+        </button>
+
+        <!-- Account Icon -->
+        <button onclick="showToast('Signed in as Guest Member • Tier 01')" aria-label="Account" class="p-2 rounded-full text-neutral-700 hover:text-neutral-950 hover:bg-neutral-100 transition">
+          <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="3.75"/>
+            <path stroke-linecap="round" d="M5.25 19.5c1.5-3.2 4-4.75 6.75-4.75s5.25 1.55 6.75 4.75"/>
+          </svg>
+        </button>
+
+        <!-- Wishlist Icon with Counter -->
+        <button onclick="toggleWishlistFilter()" aria-label="Wishlist" class="relative p-2 rounded-full text-neutral-700 hover:text-neutral-950 hover:bg-neutral-100 transition">
+          <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
+          </svg>
+          <span id="wishlist-badge" class="hidden absolute top-1 right-1 min-w-[15px] h-[15px] px-1 rounded-full bg-rose-500 text-white text-[9px] font-semibold flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Shopping Bag Pill / Icon with Live Count -->
+        <button onclick="toggleCartDrawer(true)" aria-label="Shopping Bag" class="flex items-center gap-2 pl-2.5 pr-3 py-1.5 rounded-full bg-neutral-950 hover:bg-neutral-800 text-white transition shadow-sm">
+          <svg class="w-[16px] h-[16px]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/>
+          </svg>
+          <span id="cart-badge" class="text-[11.5px] font-medium leading-none">2</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- =========================================================
+       3. HERO SECTION (EXACT MATCH TO REFERENCE LAYOUT & WAVE)
+       ========================================================= -->
+  <section class="relative hero-studio-bg overflow-hidden pt-8 sm:pt-12 lg:pt-14 pb-24 sm:pb-32 lg:pb-40">
+    <!-- Subtle diagonal window light beam -->
+    <div class="absolute inset-0 studio-beam"></div>
+
+    <div class="relative z-10 max-w-[1200px] mx-auto px-6 sm:px-10 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-4 min-h-[430px] sm:min-h-[500px]">
+        
+        <!-- Left Hero Typography & Dark CTA -->
+        <div class="lg:col-span-5 pt-2 lg:pt-0 lg:-mt-16 z-20">
+          <h1 class="font-display font-light text-white text-[42px] sm:text-[54px] lg:text-[60px] leading-[1.03] tracking-[0.05em] uppercase select-none">
+            NEW<br/>COLLECTION
+          </h1>
+
+          <div class="mt-8 sm:mt-10">
+            <a href="#ready-to-wear" class="bg-[#141414] hover:bg-black text-white text-[13px] font-normal tracking-wide px-10 py-3.5 rounded-[3px] inline-flex items-center gap-3.5 transition-all duration-300 shadow-lg shadow-black/15 hover:gap-5">
+              <span>Shop Now</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h15m0 0l-5.25-5.25M19.5 12l-5.25 5.25"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Center-Right: 3 Layered Studio Pro Smartphones + Right Editorial Callout -->
+        <div class="lg:col-span-7 relative flex items-center justify-center lg:justify-end min-h-[370px] sm:min-h-[470px]">
+          
+          <!-- 3 Overlapping Flagship Phones Stage -->
+          <div class="hero-phones-stage relative w-[330px] sm:w-[460px] lg:w-[520px] h-[390px] sm:h-[490px] lg:mr-28 select-none">
+            
+            <!-- PHONE 1 (BACK RIGHT/TOP): SILVER / WHITE TITANIUM PRO -->
+            <div onclick="openQuickView(1)" title="Click to view iPhone Pro Silver" class="hero-phone-1 hero-phone-silver cursor-pointer absolute right-[12px] sm:right-[24px] top-[-6px] sm:top-[-12px] w-[185px] sm:w-[245px] h-[340px] sm:h-[440px] rotate-[6.5deg] drop-shadow-[0_26px_38px_rgba(20,30,45,0.34)]">
+              <svg viewBox="0 0 260 470" class="w-full h-full overflow-visible">
+                <defs>
+                  <!-- Silver Metallic Frame -->
+                  <linearGradient id="silverFrame" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#f7f9fb"/>
+                    <stop offset="30%" stop-color="#cfd5dc"/>
+                    <stop offset="65%" stop-color="#eef1f4"/>
+                    <stop offset="100%" stop-color="#9aa3ae"/>
+                  </linearGradient>
+                  <!-- Frosted Silver Back -->
+                  <linearGradient id="silverBack" x1="15%" y1="0%" x2="85%" y2="100%">
+                    <stop offset="0%" stop-color="#e3e7ec"/>
+                    <stop offset="45%" stop-color="#ccd2d9"/>
+                    <stop offset="100%" stop-color="#b4bcc6"/>
+                  </linearGradient>
+                  <!-- Silver Camera Island -->
+                  <linearGradient id="silverIsland" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#eef1f5" stop-opacity="0.9"/>
+                    <stop offset="100%" stop-color="#b9c1cb" stop-opacity="0.95"/>
+                  </linearGradient>
+                  <!-- Sapphire Lens Gradient -->
+                  <radialGradient id="sapphireLens" cx="38%" cy="35%" r="60%">
+                    <stop offset="0%" stop-color="#2b3f5c"/>
+                    <stop offset="35%" stop-color="#0d131d"/>
+                    <stop offset="78%" stop-color="#05070a"/>
+                    <stop offset="100%" stop-color="#1b2432"/>
+                  </radialGradient>
+                </defs>
+                <!-- Outer Titanium Chassis + Clear Case Rim Highlight -->
+                <rect x="4" y="4" width="252" height="462" rx="46" fill="url(#silverFrame)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2"/>
+                <rect x="11" y="11" width="238" height="448" rx="40" fill="url(#silverBack)" stroke="#9fa8b3" stroke-width="1"/>
+                <!-- Subtle Clear Case MagSafe Ring -->
+                <circle cx="130" cy="258" r="56" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="10"/>
+                <!-- Camera Plateau (Wide Pro Rectangular Visor/Island) -->
+                <rect x="24" y="24" width="198" height="126" rx="30" fill="url(#silverIsland)" stroke="#ffffff" stroke-opacity="0.75" stroke-width="1.8"/>
+                <!-- Lens 1 Top Left -->
+                <g transform="translate(58, 56)">
+                  <circle cx="0" cy="0" r="24" fill="#d8dde3" stroke="#8a939e" stroke-width="1.5"/>
+                  <circle cx="0" cy="0" r="20" fill="url(#sapphireLens)"/>
+                  <circle cx="0" cy="0" r="9" fill="#090d14" stroke="#24344d" stroke-width="1.5"/>
+                  <circle cx="-6" cy="-6" r="3.5" fill="#7cb2ff" fill-opacity="0.55"/>
+                  <circle cx="5" cy="5" r="2" fill="#ffffff" fill-opacity="0.3"/>
+                </g>
+                <!-- Lens 2 Bottom Left -->
+                <g transform="translate(58, 114)">
+                  <circle cx="0" cy="0" r="24" fill="#d8dde3" stroke="#8a939e" stroke-width="1.5"/>
+                  <circle cx="0" cy="0" r="20" fill="url(#sapphireLens)"/>
+                  <circle cx="0" cy="0" r="9" fill="#090d14" stroke="#24344d" stroke-width="1.5"/>
+                  <circle cx="-6" cy="-6" r="3.5" fill="#7cb2ff" fill-opacity="0.55"/>
+                </g>
+                <!-- Lens 3 Middle Right -->
+                <g transform="translate(112, 85)">
+                  <circle cx="0" cy="0" r="24" fill="#d8dde3" stroke="#8a939e" stroke-width="1.5"/>
+                  <circle cx="0" cy="0" r="20" fill="url(#sapphireLens)"/>
+                  <circle cx="0" cy="0" r="9" fill="#090d14" stroke="#24344d" stroke-width="1.5"/>
+                  <circle cx="-6" cy="-6" r="3.5" fill="#7cb2ff" fill-opacity="0.55"/>
+                </g>
+                <!-- Flash (Top Right of Island) -->
+                <circle cx="194" cy="52" r="9.5" fill="#f7f4eb" stroke="#cdd3da" stroke-width="1.5"/>
+                <circle cx="194" cy="52" r="5" fill="#fffbeb"/>
+                <!-- Mic & LiDAR (Bottom Right of Island) -->
+                <circle cx="194" cy="116" r="9.5" fill="#181c22" stroke="#8f98a3" stroke-width="1"/>
+                <circle cx="176" cy="84" r="2.3" fill="#2c323b"/>
+              </svg>
+            </div>
+
+            <!-- PHONE 2 (MIDDLE LEFT): SIERRA SKY BLUE PRO -->
+            <div onclick="openQuickView(5)" title="Click to view iPhone Pro Blue" class="hero-phone-1 hero-phone-blue cursor-pointer absolute left-[4px] sm:left-[18px] top-[98px] sm:top-[116px] w-[185px] sm:w-[245px] h-[340px] sm:h-[440px] rotate-[4deg] drop-shadow-[0_28px_40px_rgba(17,28,48,0.40)]">
+              <svg viewBox="0 0 260 470" class="w-full h-full overflow-visible">
+                <defs>
+                  <linearGradient id="blueFrame" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#c3daf7"/>
+                    <stop offset="40%" stop-color="#7fa4d4"/>
+                    <stop offset="80%" stop-color="#a8c5eb"/>
+                    <stop offset="100%" stop-color="#587aa8"/>
+                  </linearGradient>
+                  <linearGradient id="blueBack" x1="10%" y1="0%" x2="90%" y2="100%">
+                    <stop offset="0%" stop-color="#9cbbe4"/>
+                    <stop offset="50%" stop-color="#83a7d8"/>
+                    <stop offset="100%" stop-color="#6c90c3"/>
+                  </linearGradient>
+                  <linearGradient id="blueIsland" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#b4cff2" stop-opacity="0.92"/>
+                    <stop offset="100%" stop-color="#799dce" stop-opacity="0.95"/>
+                  </linearGradient>
+                </defs>
+                <!-- Chassis -->
+                <rect x="4" y="4" width="252" height="462" rx="46" fill="url(#blueFrame)" stroke="#dcedff" stroke-opacity="0.75" stroke-width="2"/>
+                <rect x="11" y="11" width="238" height="448" rx="40" fill="url(#blueBack)" stroke="#688bbe" stroke-width="1"/>
+                <!-- Subtle MagSafe Ring -->
+                <circle cx="130" cy="260" r="56" fill="none" stroke="#b9d4f6" stroke-opacity="0.45" stroke-width="10"/>
+                <!-- Camera Island -->
+                <rect x="24" y="24" width="198" height="126" rx="30" fill="url(#blueIsland)" stroke="#d9ebff" stroke-opacity="0.7" stroke-width="1.6"/>
+                <!-- Side Volume Buttons -->
+                <rect x="1" y="115" width="3" height="34" rx="1.5" fill="#6b8ec0"/>
+                <rect x="1" y="160" width="3" height="34" rx="1.5" fill="#6b8ec0"/>
+                <!-- 3 Sapphire Lenses -->
+                <g transform="translate(58, 56)">
+                  <circle cx="0" cy="0" r="24" fill="#9ab9e3" stroke="#5b7cab" stroke-width="1.5"/>
+                  <circle cx="0" cy="0" r="20" fill="url(#sapphireLens)"/>
+                  <circle cx="0" cy="0" r="9" fill="#070b12" stroke="#2c4469" stroke-width="1.5"/>
+                  <circle cx="-6" cy="-6" r="3.5" fill="#8cc0ff" fill-opacity="0.65"/>
+                </g>
+                <g transform="translate(58, 114)">
+                  <circle cx="0" cy="0" r="24" fill="#9ab9e3" stroke="#5b7cab" stroke-width="1.5"/>
+                  <circle cx="0" cy="0" r="20" fill="url(#sapphireLens)"/>
+                  <circle cx="0" cy="0" r="9" fill="#070b12" stroke="#2c4469" stroke-width="1.5"/>
+                  <circle cx="-6" cy="-6" r="3.5" fill="#8cc0ff" fill-opacity="0.65"/>
+                </g>
+                <g transform="translate(112, 85)">
+                  <circle cx="0" cy="0" r="24" fill="#9ab9e3" stroke="#5b7cab" stroke-width="1.5"/>
+                  <circle cx="0" cy="0" r="20" fill="url(#sapphireLens)"/>
+                  <circle cx="0" cy="0" r="9" fill="#070b12" stroke="#2c4469" stroke-width="1.5"/>
+                  <circle cx="-6" cy="-6" r="3.5" fill="#8cc0ff" fill-opacity="0.65"/>
+                </g>
+                <!-- TrueTone Flash & LiDAR -->
+                <circle cx="194" cy="52" r="9.5" fill="#fdf6e2" stroke="#9ab8e2" stroke-width="1.5"/>
+                <circle cx="194" cy="116" r="9.5" fill="#2c3e57"/>
+                <circle cx="176" cy="84" r="2.3" fill="#3a5170"/>
+              </svg>
+            </div>
+
+            <!-- PHONE 3 (FRONT BOTTOM): DEEP AUBERGINE PURPLE PRO -->
+            <div onclick="openQuickView(8)" title="Click to view iPhone Pro Deep Purple" class="hero-phone-1 hero-phone-purple cursor-pointer absolute right-[0px] sm:right-[10px] top-[185px] sm:top-[222px] w-[195px] sm:w-[258px] h-[340px] sm:h-[440px] rotate-[4deg] drop-shadow-[0_30px_45px_rgba(18,8,24,0.52)]">
+              <svg viewBox="0 0 260 470" class="w-full h-full overflow-visible">
+                <defs>
+                  <linearGradient id="purpleFrame" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#96748e"/>
+                    <stop offset="35%" stop-color="#56354d"/>
+                    <stop offset="70%" stop-color="#75506c"/>
+                    <stop offset="100%" stop-color="#351d2f"/>
+                  </linearGradient>
+                  <linearGradient id="purpleBack" x1="15%" y1="0%" x2="85%" y2="100%">
+                    <stop offset="0%" stop-color="#5f3d56"/>
+                    <stop offset="48%" stop-color="#4b2c43"/>
+                    <stop offset="100%" stop-color="#371e31"/>
+                  </linearGradient>
+                  <linearGradient id="purpleIsland" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#694560"/>
+                    <stop offset="100%" stop-color="#43253b"/>
+                  </linearGradient>
+                </defs>
+                <!-- Metallic Purple Chassis -->
+                <rect x="4" y="4" width="252" height="462" rx="46" fill="url(#purpleFrame)" stroke="#b392ab" stroke-opacity="0.55" stroke-width="2"/>
+                <rect x="11" y="11" width="238" height="448" rx="40" fill="url(#purpleBack)" stroke="#381f32" stroke-width="1"/>
+                <!-- Camera Island -->
+                <rect x="24" y="24" width="198" height="132" rx="30" fill="url(#purpleIsland)" stroke="#8b6883" stroke-opacity="0.55" stroke-width="1.6"/>
+                <!-- 3 Large Dark Sapphire Lenses -->
+                <g transform="translate(58, 58)">
+                  <circle cx="0" cy="0" r="25" fill="#593850" stroke="#2c1626" stroke-width="1.6"/>
+                  <circle cx="0" cy="0" r="21" fill="url(#sapphireLens)"/>
+                  <circle cx="0" cy="0" r="9.5" fill="#07090e" stroke="#28354a" stroke-width="1.5"/>
+                  <circle cx="-6" cy="-6" r="3.5" fill="#9ec5ff" fill-opacity="0.5"/>
+                </g>
+                <g transform="translate(58, 118)">
+                  <circle cx="0" cy="0" r="25" fill="#593850" stroke="#2c1626" stroke-width="1.6"/>
+                  <circle cx="0" cy="0" r="21" fill="url(#sapphireLens)"/>
+                  <circle cx="0" cy="0" r="9.5" fill="#07090e" stroke="#28354a" stroke-width="1.5"/>
+                  <circle cx="-6" cy="-6" r="3.5" fill="#9ec5ff" fill-opacity="0.5"/>
+                </g>
+                <g transform="translate(114, 88)">
+                  <circle cx="0" cy="0" r="25" fill="#593850" stroke="#2c1626" stroke-width="1.6"/>
+                  <circle cx="0" cy="0" r="21" fill="url(#sapphireLens)"/>
+                  <circle cx="0" cy="0" r="9.5" fill="#07090e" stroke="#28354a" stroke-width="1.5"/>
+                  <circle cx="-6" cy="-6" r="3.5" fill="#9ec5ff" fill-opacity="0.5"/>
+                </g>
+                <!-- Bright Pearl Flash (Top Right) -->
+                <circle cx="195" cy="54" r="10.5" fill="#fffdf7" stroke="#d8c6d4" stroke-width="2"/>
+                <!-- Dark LiDAR Sensor (Bottom Right) -->
+                <circle cx="195" cy="120" r="10" fill="#1b1018" stroke="#5e3d55" stroke-width="1"/>
+                <circle cx="177" cy="87" r="2.4" fill="#22131e"/>
+              </svg>
+            </div>
+
+          </div>
+
+          <!-- Right Editorial Callout ("22/23 SMARTWATCHES BUILT FOR WHAT'S NEXT") -->
+          <div class="hidden sm:block absolute right-0 lg:-right-4 top-[26%] lg:top-[25%] text-left z-20 select-none">
+            <div class="font-display font-extralight text-white/95 text-[36px] lg:text-[44px] leading-none tracking-[0.04em]">
+              22/23
+            </div>
+            <div class="font-display font-light text-white/90 text-[15px] lg:text-[17px] tracking-[0.09em] uppercase mt-1.5">
+              SMARTWATCHES
+            </div>
+            <div class="font-sans font-light text-white/75 text-[10.5px] lg:text-[11.5px] tracking-[0.09em] uppercase mt-0.5">
+              BUILT FOR WHAT'S NEXT
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ASYMMETRIC SMOOTH WHITE/OFF-WHITE BOTTOM WAVE DIVIDER (Clips Bottom of Phones Cleanly) -->
+    <div class="absolute bottom-[-1px] left-0 w-full overflow-hidden leading-none z-20 pointer-events-none">
+      <svg viewBox="0 0 1440 210" preserveAspectRatio="none" class="w-full h-[95px] sm:h-[145px] lg:h-[185px] block">
+        <!-- Starts high on the left, slopes smoothly down under the purple phone on right, lifts gently at far right edge -->
+        <path d="M0,18 C360,82 830,186 1165,196 C1305,200 1390,185 1440,166 L1440,215 L0,215 Z" fill="#f7f7f7"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. SECTION 1: "READY-TO-WEAR" PRODUCT GRID
+       ========================================================= -->
+  <main class="bg-[#f7f7f7] relative z-20">
+    <section id="ready-to-wear" class="max-w-[1140px] mx-auto px-6 sm:px-10 pt-4 sm:pt-6 pb-14 sm:pb-20">
+      
+      <!-- Section Header -->
+      <div class="flex items-end justify-between mb-7 sm:mb-9">
+        <h2 class="font-display font-light text-[28px] sm:text-[36px] lg:text-[40px] tracking-[0.03em] text-neutral-900 uppercase leading-none">
+          READY-TO-WEAR
+        </h2>
+        <button onclick="openSearchModal('')" class="group text-[12px] text-neutral-600 hover:text-neutral-950 inline-flex items-center gap-2 transition pb-1">
+          <span>See more</span>
+          <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h15m0 0l-4.5-4.5M19.5 12l-4.5 4.5"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- 4-Column Product Grid (Rendered Dynamically for Interactive Cart/Wishlist + Ultra Crisp Studio SVGs) -->
+      <div id="grid-ready-to-wear" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+        <!-- Populated via JS on load -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. SECTION 2: ASYMMETRIC EDITORIAL "NEW COLLECTION"
+         ========================================================= -->
+    <section id="editorial" class="max-w-[1140px] mx-auto px-6 sm:px-10 py-8 sm:py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-9 items-stretch">
+        
+        <!-- Left Column (5 Cols): Cool Grey Studio Box with 2 Space Black Pro Laptops -->
+        <div onclick="openQuickView(9)" class="lg:col-span-5 bg-[#d6dae2] rounded-[2px] aspect-[4/4.35] flex items-center justify-center p-6 sm:p-8 relative overflow-hidden group cursor-pointer">
+          <div class="w-full h-full flex items-center justify-center transition-transform duration-500 group-hover:scale-[1.03]">
+            <!-- Studio Dual Space-Black MacBook Pro Illustration -->
+            <svg viewBox="0 0 420 420" class="w-full h-full drop-shadow-[0_22px_28px_rgba(15,20,30,0.22)]">
+              <defs>
+                <linearGradient id="mbLid" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#3a3d45"/>
+                  <stop offset="55%" stop-color="#22242a"/>
+                  <stop offset="100%" stop-color="#15171c"/>
+                </linearGradient>
+                <linearGradient id="mbBase" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#484c56"/>
+                  <stop offset="50%" stop-color="#26282f"/>
+                  <stop offset="100%" stop-color="#141519"/>
+                </linearGradient>
+                <linearGradient id="ribbonGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#9ca3af"/>
+                  <stop offset="50%" stop-color="#374151"/>
+                  <stop offset="100%" stop-color="#111827"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Floor Contact Shadows -->
+              <ellipse cx="275" cy="245" rx="115" ry="16" fill="#0f172a" fill-opacity="0.18" transform="rotate(-10 275 245)"/>
+              <ellipse cx="165" cy="348" rx="132" ry="18" fill="#0f172a" fill-opacity="0.24" transform="rotate(-11 165 348)"/>
+
+              <!-- BACK LAPTOP (Angled Back View Showing Sleek Space Black Lid) -->
+              <g transform="translate(135, 62) rotate(-8)">
+                <!-- Base sticking out right -->
+                <polygon points="150,162 248,144 256,150 148,170" fill="url(#mbBase)"/>
+                <!-- Back Aluminum Lid -->
+                <path d="M12,18 Q12,8 22,8 L182,4 Q192,4 195,14 L218,158 L28,172 Z" fill="url(#mbLid)" stroke="#525662" stroke-width="1"/>
+                <!-- Glossy Dark Emblem Center -->
+                <circle cx="114" cy="88" r="11" fill="#121317"/>
+                <path d="M115,73 C118,70 121,71 120,75 C117,76 115,75 115,73 Z" fill="#121317"/>
+              </g>
+
+              <!-- FRONT LAPTOP (Open Display with Iconic Geometric Pro Dark Ribbon Wallpaper) -->
+              <g transform="translate(24, 152)">
+                <!-- Screen Lid Outer Bezel -->
+                <path d="M26,28 Q25,16 36,14 L218,0 Q229,-1 231,10 L248,146 L44,166 Z" fill="#111216" stroke="#3f434c" stroke-width="1.5"/>
+                <!-- Inner Screen Display -->
+                <polygon points="34,22 223,7 239,138 49,156" fill="#07080a"/>
+                <!-- Pro Ribbon Wallpaper Curves (Matching Reference MacBook Pro Screen) -->
+                <g clip-path="url(#screenClip)">
+                  <path d="M48,75 L155,64 C178,62 180,92 156,95 L88,102 C65,105 68,136 92,134 L232,119" fill="none" stroke="url(#ribbonGlow)" stroke-width="18" stroke-linecap="round"/>
+                  <path d="M48,75 L155,64 C178,62 180,92 156,95 L88,102 C65,105 68,136 92,134 L232,119" fill="none" stroke="#e5e7eb" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M55,44 L196,30 C215,28 218,54 198,57 L135,63" fill="none" stroke="#4b5563" stroke-opacity="0.55" stroke-width="14" stroke-linecap="round"/>
+                </g>
+                <!-- Camera Notch -->
+                <polygon points="120,14 142,12 141,17 121,19" fill="#050507"/>
+                <!-- Lower Keyboard Deck in Perspective -->
+                <polygon points="44,166 248,146 286,184 8,214" fill="url(#mbBase)" stroke="#525763" stroke-width="0.9"/>
+                <!-- Recessed Black Keyboard Well -->
+                <polygon points="46,172 238,153 255,172 34,195" fill="#111216"/>
+                <!-- Subtle Key Grid Lines -->
+                <line x1="42" y1="179" x2="244" y2="159" stroke="#2d3039" stroke-width="1.2"/>
+                <line x1="38" y1="186" x2="249" y2="165" stroke="#2d3039" stroke-width="1.2"/>
+                <!-- Trackpad -->
+                <polygon points="112,189 178,182 188,194 114,202" fill="#22252c" stroke="#393d47" stroke-width="0.7"/>
+                <!-- Front Lip Thickness -->
+                <polygon points="8,214 286,184 285,190 9,220" fill="#181a20"/>
+              </g>
+            </svg>
+          </div>
+
+          <span class="absolute bottom-4 left-4 bg-white/85 backdrop-blur-md text-[10.5px] uppercase tracking-wider px-3 py-1 rounded-full text-neutral-800 opacity-0 group-hover:opacity-100 transition">
+            Explore Pro Laptops →
+          </span>
+        </div>
+
+        <!-- Right Column (7 Cols): Stacked Heading + Split Bottom Row -->
+        <div class="lg:col-span-7 flex flex-col justify-between">
+          
+          <!-- Top Header Row -->
+          <div class="flex items-start justify-between pt-1">
+            <h2 class="font-display font-light text-[30px] sm:text-[38px] lg:text-[42px] leading-[1.06] tracking-[0.03em] text-neutral-900 uppercase">
+              NEW<br/>COLLECTION
+            </h2>
+            <a href="#smartphones" class="group text-[12px] text-neutral-600 hover:text-neutral-950 inline-flex items-center gap-2 transition mt-2">
+              <span>See more</span>
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h15m0 0l-4.5-4.5M19.5 12l-4.5 4.5"/>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Bottom Asymmetric Split (4-Phone Lineup Box + Editorial Paragraph) -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-7 sm:gap-8 items-center mt-8 lg:mt-0">
+            
+            <!-- Bottom-Left: Square Grey Studio Card with 4 Colorway Smartphones -->
+            <div onclick="openQuickView(5)" class="sm:col-span-6 bg-[#e1e3e7] rounded-[2px] aspect-[4/3.5] sm:aspect-square flex items-end justify-center p-5 overflow-hidden group cursor-pointer relative">
+              <svg viewBox="0 0 300 260" class="w-full h-full transition-transform duration-500 group-hover:scale-105">
+                <!-- Floor Shadow -->
+                <ellipse cx="152" cy="242" rx="118" ry="10" fill="#000" fill-opacity="0.18"/>
+                
+                <!-- 1. Space Black Phone (Leftmost) -->
+                <g transform="translate(26, 36)">
+                  <rect x="0" y="0" width="82" height="198" rx="15" fill="#1e2024" stroke="#444851" stroke-width="1.5"/>
+                  <rect x="7" y="7" width="38" height="40" rx="9" fill="#2a2d33"/>
+                  <circle cx="18" cy="18" r="7" fill="#0c0e12" stroke="#484c56" stroke-width="1"/>
+                  <circle cx="18" cy="35" r="7" fill="#0c0e12" stroke="#484c56" stroke-width="1"/>
+                  <circle cx="33" cy="26.5" r="7" fill="#0c0e12" stroke="#484c56" stroke-width="1"/>
+                </g>
+
+                <!-- 2. Silver / White Phone -->
+                <g transform="translate(68, 40)">
+                  <rect x="0" y="0" width="84" height="195" rx="15" fill="#eaedf1" stroke="#b9c0ca" stroke-width="1.5"/>
+                  <rect x="7" y="7" width="38" height="40" rx="9" fill="#dfe3e9" stroke="#ffffff" stroke-width="1"/>
+                  <circle cx="18" cy="18" r="7" fill="#141820" stroke="#9aa2ae" stroke-width="1"/>
+                  <circle cx="18" cy="35" r="7" fill="#141820" stroke="#9aa2ae" stroke-width="1"/>
+                  <circle cx="33" cy="26.5" r="7" fill="#141820" stroke="#9aa2ae" stroke-width="1"/>
+                </g>
+
+                <!-- 3. Soft Rose Pink Phone -->
+                <g transform="translate(114, 44)">
+                  <rect x="0" y="0" width="86" height="192" rx="15" fill="#f5a9c4" stroke="#e088a8" stroke-width="1.5"/>
+                  <rect x="7" y="7" width="39" height="40" rx="9" fill="#f097b7" stroke="#ffd0e1" stroke-width="1"/>
+                  <circle cx="18" cy="18" r="7" fill="#181218" stroke="#d47899" stroke-width="1"/>
+                  <circle cx="18" cy="35" r="7" fill="#181218" stroke="#d47899" stroke-width="1"/>
+                  <circle cx="33" cy="26.5" r="7" fill="#181218" stroke="#d47899" stroke-width="1"/>
+                </g>
+
+                <!-- 4. Deep Aubergine Purple Phone (Front Right) -->
+                <g transform="translate(164, 48)">
+                  <rect x="0" y="0" width="96" height="188" rx="16" fill="#462b3f" stroke="#6d4964" stroke-width="1.5"/>
+                  <rect x="8" y="8" width="42" height="43" rx="10" fill="#53344b" stroke="#7d5874" stroke-width="1"/>
+                  <circle cx="20" cy="20" r="7.5" fill="#0d090f" stroke="#361f30" stroke-width="1"/>
+                  <circle cx="20" cy="38" r="7.5" fill="#0d090f" stroke="#361f30" stroke-width="1"/>
+                  <circle cx="37" cy="29" r="7.5" fill="#0d090f" stroke="#361f30" stroke-width="1"/>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Bottom-Right: Editorial Copy (Positioned Higher/Middle-Aligned as in Reference) -->
+            <div class="sm:col-span-6 sm:-mt-16 lg:-mt-20">
+              <p class="text-[13px] sm:text-[13.5px] leading-[1.72] text-neutral-500 font-light max-w-[290px]">
+                Premium devices for a smarter tomorrow. From powerful laptops to next-gen smartphones, our collection brings together the best in technology, design and performance.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. SECTION 3: "SMARTPHONES FOR YOU" PRODUCT GRID
+         ========================================================= -->
+    <section id="smartphones" class="max-w-[1140px] mx-auto px-6 sm:px-10 pt-10 sm:pt-14 pb-20 sm:pb-28">
+      
+      <!-- Section Header -->
+      <div class="flex items-end justify-between mb-7 sm:mb-9">
+        <h2 class="font-display font-light text-[28px] sm:text-[36px] lg:text-[40px] tracking-[0.03em] text-neutral-900 uppercase leading-none">
+          SMARTPHONES FOR YOU
+        </h2>
+        <button onclick="openSearchModal('Phone')" class="group text-[12px] text-neutral-600 hover:text-neutral-950 inline-flex items-center gap-2 transition pb-1">
+          <span>See more</span>
+          <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h15m0 0l-4.5-4.5M19.5 12l-4.5 4.5"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- 4-Column Smartphones Grid -->
+      <div id="grid-smartphones" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+        <!-- Populated via JS on load -->
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       7. ULTRA-CLEAN MINIMALIST FOOTER (Matches Upgraded Navbar)
+       ========================================================= -->
+  <footer id="footer" class="bg-white border-t border-neutral-200/80 text-neutral-600">
+    <div class="max-w-[1140px] mx-auto px-6 sm:px-10 py-14 sm:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-neutral-100">
+        <div class="md:col-span-5">
+          <a href="#" class="font-display text-[19px] font-medium tracking-[0.28em] text-neutral-950 uppercase">
+            ELECTOVA
+          </a>
+          <p class="mt-4 text-[13px] leading-relaxed text-neutral-500 max-w-xs font-light">
+            Curated flagship electronics, precision audio, and next-generation wearables engineered for modern living.
+          </p>
+        </div>
+
+        <div class="md:col-span-2 space-y-2.5 text-[12.5px]">
+          <div class="text-[11px] font-medium uppercase tracking-[0.14em] text-neutral-900 mb-3">Shop</div>
+          <a href="#ready-to-wear" class="block hover:text-neutral-950 transition">Ready-to-Wear</a>
+          <a href="#smartphones" class="block hover:text-neutral-950 transition">Smartphones</a>
+          <a href="#editorial" class="block hover:text-neutral-950 transition">Pro Laptops</a>
+          <a href="#ready-to-wear" class="block hover:text-neutral-950 transition">Audio & Gaming</a>
+        </div>
+
+        <div class="md:col-span-2 space-y-2.5 text-[12.5px]">
+          <div class="text-[11px] font-medium uppercase tracking-[0.14em] text-neutral-900 mb-3">Support</div>
+          <button onclick="showToast('Worldwide Express Shipping is complimentary on all orders.')" class="block text-left hover:text-neutral-950 transition">Shipping & Returns</button>
+          <button onclick="showToast('All devices include 2-Year Electova Care+ Protection.')" class="block text-left hover:text-neutral-950 transition">Warranty</button>
+          <button onclick="showToast('Support concierge available 24/7 at hello@electova.store')" class="block text-left hover:text-neutral-950 transition">Contact Us</button>
+        </div>
+
+        <div class="md:col-span-3">
+          <div class="text-[11px] font-medium uppercase tracking-[0.14em] text-neutral-900 mb-3">Private Releases</div>
+          <form onsubmit="handleNewsletter(event)" class="flex items-center border-b border-neutral-300 focus-within:border-neutral-950 pb-2 transition">
+            <input id="newsletter-email" type="email" required placeholder="Enter your email" class="w-full bg-transparent text-[12.5px] text-neutral-900 placeholder-neutral-400 focus:outline-none" />
+            <button type="submit" class="text-[11.5px] uppercase tracking-wider font-medium text-neutral-900 hover:opacity-70 pl-3">
+              Join →
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11.5px] text-neutral-400">
+        <p>© 2026 ELECTOVA INC. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <span>Privacy Policy</span>
+          <span>Terms of Service</span>
+          <span>Global Store (USD $)</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       8. INTERACTIVE MODALS: SEARCH (⌘K), QUICK VIEW, CART DRAWER, MOBILE MENU
+       ========================================================= -->
+
+  <!-- Spotlight Search Modal -->
+  <div id="search-modal" class="fixed inset-0 z-50 hidden items-start justify-center pt-20 sm:pt-28 px-4">
+    <div onclick="closeSearchModal()" class="fixed inset-0 bg-neutral-950/40 backdrop-blur-sm transition-opacity"></div>
+    <div class="relative z-10 w-full max-w-xl bg-white rounded-2xl shadow-2xl border border-neutral-200/80 overflow-hidden">
+      <div class="flex items-center px-5 py-4 border-b border-neutral-100 gap-3">
+        <svg class="w-4 h-4 text-neutral-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7.5"></circle>
+          <path stroke-linecap="round" d="M20 20l-3.8-3.8"></path>
+        </svg>
+        <input id="search-input" oninput="renderSearchResults(this.value)" type="text" placeholder="Search devices, smartphones, audio..." class="w-full text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none" />
+        <button onclick="closeSearchModal()" class="text-[11px] bg-neutral-100 hover:bg-neutral-200 text-neutral-600 px-2.5 py-1 rounded-md transition">ESC</button>
+      </div>
+      <div id="search-results" class="max-h-[360px] overflow-y-auto p-3 divide-y divide-neutral-100"></div>
+    </div>
+  </div>
+
+  <!-- Product Quick View Modal -->
+  <div id="quickview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeQuickView()" class="fixed inset-0 bg-neutral-950/45 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-2xl bg-white rounded-2xl shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2">
+      <button onclick="closeQuickView()" aria-label="Close modal" class="absolute top-4 right-4 z-20 p-2 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+      <div id="qv-image" class="bg-[#f8f8f9] p-10 flex items-center justify-center aspect-square"></div>
+      <div class="p-7 sm:p-8 flex flex-col justify-between">
+        <div>
+          <span id="qv-category" class="text-[10.5px] tracking-[0.16em] uppercase text-neutral-400 font-medium">FLAGSHIP SERIES</span>
+          <h3 id="qv-title" class="font-display text-2xl font-normal text-neutral-950 mt-1"></h3>
+          <p id="qv-price" class="text-lg font-medium text-neutral-900 mt-2"></p>
+          <p id="qv-desc" class="text-[13px] leading-relaxed text-neutral-500 mt-4 font-light"></p>
+          <div class="mt-5 pt-5 border-t border-neutral-100 flex items-center gap-2 text-[11.5px] text-emerald-600">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span>In Stock — Free Express Worldwide Delivery</span>
+          </div>
+        </div>
+        <div class="mt-7 flex items-center gap-3">
+          <button id="qv-add-btn" class="flex-1 bg-neutral-950 hover:bg-neutral-800 text-white text-[13px] font-medium py-3.5 px-6 rounded-full transition">
+            Add to Bag
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Shopping Bag Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-neutral-950/40 backdrop-blur-xs"></div>
+    <aside class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl z-10 flex flex-col justify-between">
+      <div class="px-6 py-5 border-b border-neutral-100 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <h3 class="font-display text-base font-medium tracking-wider uppercase text-neutral-950">Your Bag</h3>
+          <span id="drawer-count" class="text-xs bg-neutral-100 text-neutral-700 px-2 py-0.5 rounded-full">2</span>
+        </div>
+        <button onclick="toggleCartDrawer(false)" class="p-2 rounded-full hover:bg-neutral-100 text-neutral-600 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="cart-items-list" class="flex-1 overflow-y-auto px-6 py-4 divide-y divide-neutral-100"></div>
+
+      <div class="p-6 border-t border-neutral-100 bg-neutral-50/70">
+        <div class="flex items-center justify-between text-xs text-neutral-500 mb-2">
+          <span>Worldwide Express Shipping</span>
+          <span class="text-emerald-600 font-medium">FREE</span>
+        </div>
+        <div class="flex items-center justify-between text-base font-medium text-neutral-950 mb-5">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$1,448</span>
+        </div>
+        <button onclick="checkoutOrder()" class="w-full bg-neutral-950 hover:bg-black text-white text-[13px] font-medium py-3.5 rounded-full transition flex items-center justify-center gap-2">
+          <span>Proceed to Checkout</span>
+          <span>→</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div onclick="toggleMobileMenu()" class="fixed inset-0 bg-neutral-950/40 backdrop-blur-xs"></div>
+    <div class="fixed left-0 top-0 bottom-0 w-72 bg-white shadow-2xl z-10 p-6 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between pb-5 border-b border-neutral-100">
+          <span class="font-display text-base font-medium tracking-[0.26em]">ELECTOVA</span>
+          <button onclick="toggleMobileMenu()" class="p-1.5 rounded-full hover:bg-neutral-100">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+        <nav class="mt-6 flex flex-col gap-1 text-sm">
+          <a onclick="toggleMobileMenu()" href="#" class="px-3 py-2.5 rounded-xl bg-neutral-100 font-medium text-neutral-950">Home</a>
+          <a onclick="toggleMobileMenu()" href="#ready-to-wear" class="px-3 py-2.5 rounded-xl text-neutral-600 hover:bg-neutral-50">Devices</a>
+          <a onclick="toggleMobileMenu()" href="#ready-to-wear" class="px-3 py-2.5 rounded-xl text-neutral-600 hover:bg-neutral-50">Audio</a>
+          <a onclick="toggleMobileMenu()" href="#smartphones" class="px-3 py-2.5 rounded-xl text-neutral-600 hover:bg-neutral-50">Cameras</a>
+          <a onclick="toggleMobileMenu()" href="#editorial" class="px-3 py-2.5 rounded-xl text-neutral-600 hover:bg-neutral-50">Brands</a>
+          <a onclick="toggleMobileMenu()" href="#editorial" class="px-3 py-2.5 rounded-xl text-neutral-600 hover:bg-neutral-50 flex items-center justify-between">
+            <span>New Collection</span>
+            <span class="text-[10px] bg-neutral-900 text-white px-2 py-0.5 rounded-full">22/23</span>
+          </a>
+        </nav>
+      </div>
+      <div class="text-xs text-neutral-400 border-t border-neutral-100 pt-4">
+        Free Worldwide Express Delivery
+      </div>
+    </div>
+  </div>
+
+  <!-- Clean Minimal Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 bg-neutral-950 text-white text-[12.5px] px-5 py-3 rounded-full shadow-xl flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-msg">Added to your bag</span>
+  </div>
+
+  <!-- =========================================================
+       9. STUDIO HARDWARE SVG ARTWORK & E-COMMERCE LOGIC
+       ========================================================= -->
+  <script>
+    // Studio-grade crisp SVG illustrations matching every single product in the reference image
+    const PRODUCT_SVGS = {
+      // 1. Apple Watch Ultra 2 (Angled Titanium Case + Vibrant Orange Ribbed Band + Dark Navy Backing)
+      watchUltra: `
+        <svg viewBox="0 0 220 220" class="w-4/5 h-4/5 overflow-visible">
+          <defs>
+            <linearGradient id="titaniumCase" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#d7d5d0"/>
+              <stop offset="50%" stop-color="#9b9993"/>
+              <stop offset="100%" stop-color="#5d5c58"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="112" cy="186" rx="58" ry="11" fill="#000" fill-opacity="0.14"/>
+          <!-- Back/Right Dark Navy Loop Band -->
+          <path d="M115,48 C158,42 182,78 175,124 C168,162 136,184 96,176 C78,172 68,158 68,144 L88,136 C92,150 106,156 122,152 C145,146 156,120 152,92 C148,70 132,58 108,62 Z" fill="#131c2e"/>
+          <!-- Vibrant Orange Ribbed Top & Bottom Alpine Loop -->
+          <path d="M76,56 C92,32 128,28 152,46 C164,55 170,68 171,82 L148,88 C145,70 134,56 116,54 C102,53 92,60 86,70 Z" fill="#ff6b00"/>
+          <!-- Orange Band Rib Ridges -->
+          <path d="M98,40 L108,54 M114,36 L121,53 M130,38 L134,56 M145,45 L144,64 M156,57 L150,74" stroke="#d45200" stroke-width="3.2" stroke-linecap="round"/>
+          <!-- Lower Orange Band Curve -->
+          <path d="M58,132 C62,162 86,180 114,176 C126,174 136,168 144,158 L125,145 C116,153 102,156 90,150 C80,145 75,135 73,124 Z" fill="#ff6b00"/>
+          <path d="M68,148 L82,140 M79,161 L91,149 M94,170 L102,154 M112,173 L114,155" stroke="#d45200" stroke-width="3.2" stroke-linecap="round"/>
+          <!-- Angled Titanium Watch Body -->
+          <g transform="translate(84, 102) rotate(-22)">
+            <rect x="-40" y="-48" width="80" height="96" rx="20" fill="url(#titaniumCase)" stroke="#e5e4e0" stroke-width="1.5"/>
+            <!-- Digital Crown Guard & Orange Action Button -->
+            <rect x="38" y="-22" width="7" height="22" rx="3" fill="#b4b2ac" stroke="#787670" stroke-width="1"/>
+            <rect x="40" y="-19" width="5" height="14" rx="2" fill="#ff6b00"/>
+            <!-- OLED Sapphire Watch Face -->
+            <rect x="-33" y="-41" width="66" height="82" rx="15" fill="#080b10" stroke="#2c323d" stroke-width="1.5"/>
+            <!-- Watch Complications (Cyan/Green Sport Rings & Dials) -->
+            <circle cx="-14" cy="-16" r="9" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+            <path d="M-14,-25 A9,9 0 1,1 -22,-12" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="14" cy="-16" r="9" fill="none" stroke="#34d399" stroke-width="2"/>
+            <circle cx="0" cy="4" r="13" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="2 2"/>
+            <line x1="0" y1="4" x2="8" y2="-4" stroke="#ff6b00" stroke-width="2" stroke-linecap="round"/>
+            <line x1="0" y1="4" x2="-6" y2="2" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="-13" cy="24" r="7" fill="none" stroke="#38bdf8" stroke-width="2"/>
+            <circle cx="13" cy="24" r="7" fill="none" stroke="#f97316" stroke-width="2"/>
+          </g>
+        </svg>
+      `,
+
+      // 2. AirPods Max (Sage Green Anodized Aluminum + Knit Canopy Headband)
+      airpodsMax: `
+        <svg viewBox="0 0 220 220" class="w-4/5 h-4/5 overflow-visible">
+          <defs>
+            <linearGradient id="sageCup" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#b5beab"/>
+              <stop offset="50%" stop-color="#8b9681"/>
+              <stop offset="100%" stop-color="#5e6856"/>
+            </linearGradient>
+            <linearGradient id="sageCushion" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#7c8673"/>
+              <stop offset="100%" stop-color="#4e5647"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="112" cy="190" rx="64" ry="11" fill="#000" fill-opacity="0.14"/>
+          <!-- Breathable Sage Headband Arch -->
+          <path d="M52,112 C48,46 80,26 112,26 C144,26 174,48 170,112" fill="none" stroke="#9aa391" stroke-width="12" stroke-linecap="round"/>
+          <path d="M64,62 C80,34 142,34 158,62" fill="none" stroke="#bac3b0" stroke-width="5" stroke-linecap="round"/>
+          <!-- Stainless Steel Telescoping Arms -->
+          <line x1="53" y1="102" x2="57" y2="122" stroke="#d4d7d2" stroke-width="5" stroke-linecap="round"/>
+          <line x1="169" y1="102" x2="163" y2="122" stroke="#d4d7d2" stroke-width="5" stroke-linecap="round"/>
+          <!-- Left Earcup (Angled Inward) -->
+          <g transform="translate(76, 144) rotate(-26)">
+            <!-- Plush Cushion -->
+            <rect x="-18" y="-36" width="38" height="72" rx="19" fill="url(#sageCushion)"/>
+            <!-- Anodized Sage Outer Shell -->
+            <rect x="-30" y="-38" width="36" height="76" rx="18" fill="url(#sageCup)" stroke="#c7d0bd" stroke-width="1"/>
+          </g>
+          <!-- Right Earcup (Angled Inward) -->
+          <g transform="translate(142, 144) rotate(24)">
+            <!-- Inner Mesh Cushion -->
+            <rect x="-22" y="-36" width="38" height="72" rx="19" fill="url(#sageCushion)"/>
+            <ellipse cx="-8" cy="0" rx="8" ry="22" fill="#394034"/>
+            <!-- Anodized Sage Outer Shell -->
+            <rect x="-6" y="-38" width="38" height="76" rx="19" fill="url(#sageCup)" stroke="#c7d0bd" stroke-width="1"/>
+          </g>
+        </svg>
+      `,
+
+      // 3. PlayStation 5 + DualSense Controller
+      ps5: `
+        <svg viewBox="0 0 220 220" class="w-4/5 h-4/5 overflow-visible">
+          <ellipse cx="142" cy="188" rx="44" ry="7" fill="#000" fill-opacity="0.14"/>
+          <ellipse cx="78" cy="192" rx="34" ry="6" fill="#000" fill-opacity="0.15"/>
+          <!-- Vertical PS5 Console -->
+          <g transform="translate(114, 24)">
+            <!-- Horizontal Stand Ring -->
+            <ellipse cx="32" cy="162" rx="32" ry="4.5" fill="#1f232a"/>
+            <!-- Black Glossy Center Core -->
+            <path d="M22,8 L48,2 L48,160 L22,160 Z" fill="#0d1015"/>
+            <!-- Subtle Blue Power Glow -->
+            <line x1="25" y1="14" x2="25" y2="75" stroke="#3b82f6" stroke-width="1.6"/>
+            <!-- Left White Faceplate (Top & Bottom Slim Split) -->
+            <path d="M6,10 L24,6 L24,78 L6,82 Z" fill="#f3f5f8" stroke="#dcdfe5" stroke-width="0.8"/>
+            <path d="M6,85 L24,81 L24,161 L6,159 Z" fill="#eef1f5" stroke="#d5d9e0" stroke-width="0.8"/>
+            <!-- Right White Faceplate & Disc Bulge -->
+            <path d="M36,4 L58,12 L56,79 L36,76 Z" fill="#ffffff" stroke="#e2e5eb" stroke-width="0.8"/>
+            <path d="M36,79 L62,83 L59,161 L36,161 Z" fill="#f7f9fb" stroke="#dcdfe6" stroke-width="0.8"/>
+            <!-- Disc Slot Line -->
+            <line x1="53" y1="108" x2="53" y2="146" stroke="#1e293b" stroke-width="1.4"/>
+          </g>
+          <!-- DualSense Wireless Controller (Front Left) -->
+          <g transform="translate(38, 142)">
+            <!-- Black Lower Grips & Analog Sticks -->
+            <path d="M16,22 L28,16 L54,16 L66,22 L72,44 C73,49 66,50 62,44 L52,30 L30,30 L20,44 C16,50 9,49 10,44 Z" fill="#14171d"/>
+            <!-- White Upper Shell -->
+            <path d="M18,12 C22,5 30,5 41,5 C52,5 60,5 64,12 L73,36 C74,41 69,44 65,39 L56,25 L26,25 L17,39 C13,44 8,41 9,36 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.9"/>
+            <!-- Touchpad -->
+            <polygon points="29,7 53,7 50,18 32,18" fill="#eef2f6" stroke="#94a3b8" stroke-width="0.7"/>
+            <!-- Thumbsticks -->
+            <circle cx="31" cy="23" r="4.5" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+            <circle cx="51" cy="23" r="4.5" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+          </g>
+        </svg>
+      `,
+
+      // 4. Samsung Galaxy S24 Ultra (Sharp Rectangular Titanium Silver/Grey Front + Back + Stylus Hint)
+      s24Ultra: `
+        <svg viewBox="0 0 220 220" class="w-4/5 h-4/5 overflow-visible">
+          <defs>
+            <linearGradient id="s24Back" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e3e7ee"/>
+              <stop offset="55%" stop-color="#c3cbd6"/>
+              <stop offset="100%" stop-color="#9ca6b4"/>
+            </linearGradient>
+            <linearGradient id="s24Prism" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#94a3b8"/>
+              <stop offset="45%" stop-color="#334155"/>
+              <stop offset="100%" stop-color="#0f172a"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="112" cy="192" rx="56" ry="8" fill="#000" fill-opacity="0.14"/>
+          <!-- Back Titanium S24 Ultra (Left) -->
+          <g transform="translate(52, 28)">
+            <rect x="0" y="0" width="66" height="156" rx="4" fill="url(#s24Back)" stroke="#8b95a5" stroke-width="1.2"/>
+            <!-- Individual Metallic Camera Rings -->
+            <circle cx="17" cy="18" r="7" fill="#0f172a" stroke="#f8fafc" stroke-width="1.6"/>
+            <circle cx="17" cy="36" r="7" fill="#0f172a" stroke="#f8fafc" stroke-width="1.6"/>
+            <circle cx="17" cy="54" r="7" fill="#0f172a" stroke="#f8fafc" stroke-width="1.6"/>
+            <circle cx="33" cy="27" r="4.5" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.2"/>
+            <circle cx="33" cy="45" r="4.5" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.2"/>
+            <circle cx="33" cy="14" r="2.2" fill="#fef3c7"/>
+          </g>
+          <!-- S-Pen Subtle Diagonal Spine -->
+          <line x1="108" y1="184" x2="122" y2="96" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+          <!-- Front Angled S24 Ultra Display (Right) -->
+          <g transform="translate(110, 30)">
+            <polygon points="0,4 56,0 56,154 0,150" fill="#111827" stroke="#64748b" stroke-width="1.3"/>
+            <!-- Geometric Dark Crystal Wallpaper -->
+            <polygon points="3,7 53,3 53,151 3,147" fill="url(#s24Prism)"/>
+            <polygon points="3,55 36,24 53,78 18,125" fill="#e2e8f0" fill-opacity="0.28"/>
+            <polygon points="18,125 53,78 53,151 3,147" fill="#090d16" fill-opacity="0.55"/>
+            <!-- Punch-hole Selfie Camera -->
+            <circle cx="28" cy="11" r="2" fill="#020617"/>
+          </g>
+        </svg>
+      `,
+
+      // 5. iPhone 15 Pro (Ice Blue / Natural Titanium Back & Dark Blue Titanium Display)
+      iphone15Pro: `
+        <svg viewBox="0 0 220 220" class="w-4/5 h-4/5 overflow-visible">
+          <defs>
+            <linearGradient id="ip15Screen" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#090d16"/>
+              <stop offset="50%" stop-color="#1d3b58"/>
+              <stop offset="100%" stop-color="#04070c"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="110" cy="190" rx="56" ry="8" fill="#000" fill-opacity="0.13"/>
+          <!-- Front Display (Right Behind) -->
+          <g transform="translate(96, 32)">
+            <rect x="0" y="0" width="68" height="148" rx="13" fill="url(#ip15Screen)" stroke="#475569" stroke-width="1.5"/>
+            <!-- Blue Titanium Glow Arc -->
+            <ellipse cx="34" cy="76" rx="28" ry="42" fill="#38bdf8" fill-opacity="0.22"/>
+            <!-- Dynamic Island -->
+            <rect x="23" y="6" width="22" height="5.5" rx="2.75" fill="#000000"/>
+          </g>
+          <!-- Back Ice Blue / Silver Pro (Left Front) -->
+          <g transform="translate(56, 32)">
+            <rect x="0" y="0" width="68" height="148" rx="13" fill="#cdd9ea" stroke="#9fb2cc" stroke-width="1.4"/>
+            <rect x="5" y="5" width="33" height="34" rx="8" fill="#dce6f5" stroke="#ffffff" stroke-width="0.9"/>
+            <circle cx="14" cy="14" r="6" fill="#0f172a" stroke="#94a3b8" stroke-width="1"/>
+            <circle cx="14" cy="29" r="6" fill="#0f172a" stroke="#94a3b8" stroke-width="1"/>
+            <circle cx="28" cy="21.5" r="6" fill="#0f172a" stroke="#94a3b8" stroke-width="1"/>
+            <!-- Minimal Apple Emblem -->
+            <circle cx="34" cy="75" r="5.5" fill="#9fb2cc"/>
+          </g>
+        </svg>
+      `,
+
+      // 6. Google Pixel 8 Pro (Bay Sky Blue with Polished Horizontal Aluminum Camera Visor)
+      pixel8Pro: `
+        <svg viewBox="0 0 220 220" class="w-4/5 h-4/5 overflow-visible">
+          <defs>
+            <linearGradient id="visorMetal" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#d6e2f0"/>
+              <stop offset="50%" stop-color="#f8fafc"/>
+              <stop offset="100%" stop-color="#9fb2c8"/>
+            </linearGradient>
+            <linearGradient id="pixelWall" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#bae6fd"/>
+              <stop offset="55%" stop-color="#60a5fa"/>
+              <stop offset="100%" stop-color="#dbeafe"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="110" cy="190" rx="56" ry="8" fill="#000" fill-opacity="0.13"/>
+          <!-- Back Bay Blue Phone (Left) -->
+          <g transform="translate(54, 32)">
+            <rect x="0" y="0" width="68" height="148" rx="13" fill="#9ac2e8" stroke="#7ba8d4" stroke-width="1.3"/>
+            <!-- Signature Horizontal Metallic Visor -->
+            <rect x="-1" y="18" width="70" height="20" rx="4" fill="url(#visorMetal)" stroke="#8fa6c0" stroke-width="0.9"/>
+            <!-- Pill Camera Cutout -->
+            <rect x="8" y="22" width="36" height="12" rx="6" fill="#0f172a"/>
+            <circle cx="15" cy="28" r="3.5" fill="#1e293b"/>
+            <circle cx="26" cy="28" r="3.5" fill="#1e293b"/>
+            <circle cx="37" cy="28" r="3.5" fill="#1e293b"/>
+            <!-- Flash & Temp Sensor -->
+            <circle cx="55" cy="25" r="2.8" fill="#fef9c3"/>
+            <circle cx="55" cy="32" r="2.2" fill="#64748b"/>
+          </g>
+          <!-- Front Display Angled (Right) -->
+          <g transform="translate(106, 33)">
+            <polygon points="0,2 56,-2 56,148 0,145" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+            <polygon points="3,5 53,2 53,145 3,142" fill="url(#pixelWall)"/>
+            <!-- Mineral Feather Wallpaper Shapes -->
+            <polygon points="8,95 48,42 53,115 16,138" fill="#ffffff" fill-opacity="0.48"/>
+            <circle cx="28" cy="10" r="2.1" fill="#0f172a"/>
+          </g>
+        </svg>
+      `,
+
+      // 8. iPhone 14 / Pro Lilac & Deep Purple Pair
+      iphone14Purple: `
+        <svg viewBox="0 0 220 220" class="w-4/5 h-4/5 overflow-visible">
+          <ellipse cx="112" cy="190" rx="54" ry="8" fill="#000" fill-opacity="0.14"/>
+          <!-- Left Lilac Purple iPhone -->
+          <g transform="translate(58, 34)">
+            <polygon points="0,3 54,0 54,145 0,142" fill="#a88db4" stroke="#886d94" stroke-width="1.3"/>
+            <rect x="5" y="7" width="26" height="29" rx="6" fill="#b79dc3"/>
+            <circle cx="12" cy="14" r="5" fill="#141018"/>
+            <circle cx="12" cy="28" r="5" fill="#141018"/>
+            <circle cx="24" cy="21" r="5" fill="#141018"/>
+          </g>
+          <!-- Right Deep Aubergine Purple iPhone -->
+          <g transform="translate(96, 32)">
+            <polygon points="0,0 64,5 64,148 0,145" fill="#4b2e44" stroke="#331c2e" stroke-width="1.4"/>
+            <rect x="6" y="7" width="29" height="32" rx="7" fill="#5b3952" stroke="#754d6b" stroke-width="0.9"/>
+            <circle cx="14" cy="15" r="5.5" fill="#0c080d"/>
+            <circle cx="14" cy="30" r="5.5" fill="#0c080d"/>
+            <circle cx="27" cy="22.5" r="5.5" fill="#0c080d"/>
+            <!-- Subtle Logo -->
+            <circle cx="33" cy="74" r="5" fill="#3a2134"/>
+          </g>
+        </svg>
+      `,
+
+      // 9. MacBook Pro 16" Space Black (QuickView Bonus Item from Editorial Card)
+      macbookPro: `
+        <svg viewBox="0 0 220 220" class="w-4/5 h-4/5 overflow-visible">
+          <ellipse cx="110" cy="172" rx="78" ry="10" fill="#000" fill-opacity="0.16"/>
+          <rect x="38" y="48" width="144" height="96" rx="6" fill="#14161b" stroke="#4b5563" stroke-width="1.5"/>
+          <rect x="44" y="54" width="132" height="84" fill="#090b0f"/>
+          <path d="M56,92 L125,84 C140,82 142,102 126,104 L78,110 C64,112 66,128 82,126 L166,118" fill="none" stroke="#6b7280" stroke-width="10" stroke-linecap="round"/>
+          <polygon points="20,152 200,152 184,144 36,144" fill="#272a33"/>
+          <rect x="20" y="152" width="180" height="5" rx="2" fill="#181a20"/>
+        </svg>
+      `
+    };
+
+    // Complete Product Catalog Matching Reference Titles & Prices
+    const PRODUCTS = [
+      // Section 1: READY-TO-WEAR
+      {
+        id: 1,
+        section: 'ready',
+        category: 'devices',
+        name: 'APPLE WATCH ULTRA 2',
+        price: 899,
+        svg: PRODUCT_SVGS.watchUltra,
+        desc: 'Aerospace-grade 49mm titanium case with dual-frequency precision GPS, 3000-nit sapphire display, and vibrant Alpine/Ocean band.'
+      },
+      {
+        id: 2,
+        section: 'ready',
+        category: 'audio',
+        name: 'AIRPODS MAX',
+        price: 549,
+        svg: PRODUCT_SVGS.airpodsMax,
+        desc: 'High-fidelity spatial audio with Active Noise Cancellation, anodized sage aluminum cups, and breathable knit mesh canopy.'
+      },
+      {
+        id: 3,
+        section: 'ready',
+        category: 'devices',
+        name: 'PLAYSTATION 5',
+        price: 499,
+        svg: PRODUCT_SVGS.ps5,
+        desc: 'Ultra-high speed SSD gaming console in sleek slim glacier white architecture paired with haptic DualSense wireless controller.'
+      },
+      {
+        id: 4,
+        section: 'ready',
+        category: 'cameras',
+        name: 'SAMSUNG GALAXY S24 ULTRA',
+        price: 1299,
+        svg: PRODUCT_SVGS.s24Ultra,
+        desc: 'Titanium exterior with built-in S Pen, 200MP ProVisual quad-telephoto camera array, and flat Corning Gorilla Armor display.'
+      },
+
+      // Section 3: SMARTPHONES FOR YOU
+      {
+        id: 5,
+        section: 'smartphones',
+        category: 'cameras',
+        name: 'IPHONE 15 PRO',
+        price: 999,
+        svg: PRODUCT_SVGS.iphone15Pro,
+        desc: 'Forged in aerospace-grade titanium with A17 Pro chip, customizable Action button, and flagship 48MP Pro camera system.'
+      },
+      {
+        id: 6,
+        section: 'smartphones',
+        category: 'cameras',
+        name: 'GOOGLE PIXEL 8 PRO',
+        price: 899,
+        svg: PRODUCT_SVGS.pixel8Pro,
+        desc: 'Iconic Bay blue matte glass back with polished aluminum camera bar, Google Tensor G3, and Super Actua 120Hz OLED display.'
+      },
+      {
+        id: 7,
+        section: 'smartphones',
+        category: 'cameras',
+        name: 'SAMSUNG GALAXY S24 ULTRA',
+        price: 1299,
+        svg: PRODUCT_SVGS.s24Ultra,
+        desc: 'Galaxy AI flagship smartphone crafted with Titanium Silver frame, quad-telephoto zoom lenses, and ultra-bright QHD+ AMOLED.'
+      },
+      {
+        id: 8,
+        section: 'smartphones',
+        category: 'new',
+        name: 'IPHONE 14',
+        price: 899,
+        svg: PRODUCT_SVGS.iphone14Purple,
+        desc: 'Precision ceramic shield glass in Deep Purple & Lilac finish with Photonic Engine low-light photography and all-day battery life.'
+      },
+
+      // Bonus Editorial Product
+      {
+        id: 9,
+        section: 'editorial',
+        category: 'brands',
+        name: 'MACBOOK PRO 16" M3 MAX',
+        price: 2499,
+        svg: PRODUCT_SVGS.macbookPro,
+        desc: 'Finished in anodized Space Black with Liquid Retina XDR display, 22-hour battery life, and desktop-class extreme studio performance.'
+      }
+    ];
+
+    // App State
+    let cart = [
+      { id: 1, qty: 1 },
+      { id: 2, qty: 1 }
+    ];
+    let wishlist = new Set();
+    let toastTimer = null;
+
+    // Format Currency ($1,299)
+    function formatUSD(amount) {
+      return '$' + amount.toLocaleString('en-US');
+    }
+
+    // Create Single Product Card HTML (Exact White Square Card + Clean Unboxed Text Below)
+    function createProductCardHTML(product) {
+      const wished = wishlist.has(product.id);
+      return `
+        <article class="product-card group cursor-pointer" onclick="openQuickView(${product.id})">
+          <!-- Pure White Studio Square Container -->
+          <div class="product-card-box bg-white aspect-square rounded-[2px] flex items-center justify-center p-6 sm:p-8 relative overflow-hidden">
+            
+            <!-- Subtle Top-Right Wishlist Button (Visible on Hover or When Wished) -->
+            <button
+              onclick="event.stopPropagation(); toggleWish(${product.id})"
+              aria-label="Save to Wishlist"
+              class="absolute top-3.5 right-3.5 z-10 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200 ${wished ? 'bg-rose-50 text-rose-500 opacity-100' : 'bg-neutral-100/80 text-neutral-500 opacity-0 group-hover:opacity-100 hover:bg-neutral-950 hover:text-white'}"
+            >
+              <svg class="w-4 h-4" fill="${wished ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
+              </svg>
+            </button>
+
+            <!-- Crisp Studio Product SVG -->
+            <div class="product-svg-wrap w-full h-full flex items-center justify-center">
+              ${product.svg}
+            </div>
+
+            <!-- Subtle Bottom Quick-Add Pill on Hover -->
+            <button
+              onclick="event.stopPropagation(); addToCart(${product.id})"
+              class="absolute bottom-3.5 left-1/2 -translate-x-1/2 translate-y-3 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 bg-neutral-950/90 hover:bg-black text-white text-[11px] tracking-wide px-4 py-2 rounded-full whitespace-nowrap shadow-md"
+            >
+              + Quick Add
+            </button>
+          </div>
+
+          <!-- Unboxed Minimal Title & Price Below Card -->
+          <div class="pt-3">
+            <h3 class="text-[11px] tracking-[0.04em] text-neutral-500 uppercase font-normal truncate">
+              ${product.name}
+            </h3>
+            <p class="text-[13.5px] font-medium text-neutral-900 mt-0.5">
+              ${formatUSD(product.price)}
+            </p>
+          </div>
+        </article>
+      `;
+    }
+
+    // Render Product Grids
+    function renderAllGrids() {
+      const readyGrid = document.getElementById('grid-ready-to-wear');
+      const phoneGrid = document.getElementById('grid-smartphones');
+
+      readyGrid.innerHTML = PRODUCTS
+        .filter(p => p.section === 'ready')
+        .map(createProductCardHTML)
+        .join('');
+
+      phoneGrid.innerHTML = PRODUCTS
+        .filter(p => p.section === 'smartphones')
+        .map(createProductCardHTML)
+        .join('');
+    }
+
+    // Navbar Active Pill State + Smooth Scroll
+    function filterNav(event, key) {
+      document.querySelectorAll('.nav-pill').forEach(el => {
+        el.classList.remove('bg-white', 'text-neutral-950', 'shadow-sm', 'font-medium');
+        el.classList.add('text-neutral-600', 'font-normal');
+      });
+      event.currentTarget.classList.add('bg-white', 'text-neutral-950', 'shadow-sm', 'font-medium');
+      event.currentTarget.classList.remove('text-neutral-600', 'font-normal');
+    }
+
+    // Dismiss Top Micro-Strip
+    function dismissPromo() {
+      const strip = document.getElementById('promo-strip');
+      strip.style.height = '0px';
+      strip.style.opacity = '0';
+      strip.style.overflow = 'hidden';
+      setTimeout(() => strip.remove(), 300);
+    }
+
+    // Sticky Glassmorphic Pill Transition on Scroll
+    window.addEventListener('scroll', () => {
+      const navWrapper = document.getElementById('main-nav-wrapper');
+      if (window.scrollY > 36) {
+        navWrapper.classList.add('nav-scrolled', 'pt-2.5', 'px-3', 'sm:px-6');
+      } else {
+        navWrapper.classList.remove('nav-scrolled', 'pt-2.5', 'px-3', 'sm:px-6');
+      }
+    });
+
+    // Wishlist Toggle
+    function toggleWish(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (wishlist.has(productId)) {
+        wishlist.delete(productId);
+        showToast(`Removed ${product.name} from Wishlist`);
+      } else {
+        wishlist.add(productId);
+        showToast(`Saved ${product.name} to Wishlist`);
+      }
+      updateWishlistBadge();
+      renderAllGrids();
+    }
+
+    function updateWishlistBadge() {
+      const badge = document.getElementById('wishlist-badge');
+      if (wishlist.size > 0) {
+        badge.textContent = wishlist.size;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function toggleWishlistFilter() {
+      if (wishlist.size === 0) {
+        showToast('Your Wishlist is empty — click the heart on any item to save it.');
+      } else {
+        openSearchModal('');
+        const resultsEl = document.getElementById('search-results');
+        const items = PRODUCTS.filter(p => wishlist.has(p.id));
+        resultsEl.innerHTML = items.map(item => searchRowHTML(item)).join('');
+      }
+    }
+
+    // Cart Operations
+    function addToCart(productId) {
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: productId, qty: 1 });
+      }
+      const product = PRODUCTS.find(p => p.id === productId);
+      updateCartUI();
+      showToast(`${product.name} added to your bag`);
+    }
+
+    function updateQty(productId, delta) {
+      const item = cart.find(c => c.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(c => c.id !== productId);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-badge').textContent = totalItems;
+      document.getElementById('drawer-count').textContent = totalItems;
+
+      const listEl = document.getElementById('cart-items-list');
+      if (cart.length === 0) {
+        listEl.innerHTML = `
+          <div class="py-16 text-center text-neutral-400 text-sm">
+            Your shopping bag is currently empty.
+          </div>
+        `;
+        document.getElementById('cart-subtotal').textContent = '$0';
+        return;
+      }
+
+      let subtotal = 0;
+      listEl.innerHTML = cart.map(entry => {
+        const p = PRODUCTS.find(prod => prod.id === entry.id);
+        subtotal += p.price * entry.qty;
+        return `
+          <div class="py-4 flex items-center gap-4">
+            <div class="w-16 h-16 bg-neutral-100 rounded-lg p-2 flex items-center justify-center shrink-0">
+              ${p.svg}
+            </div>
+            <div class="flex-1 min-w-0">
+              <h4 class="text-xs font-medium text-neutral-900 truncate">${p.name}</h4>
+              <p class="text-xs text-neutral-500 mt-0.5">${formatUSD(p.price)}</p>
+              <div class="mt-2 inline-flex items-center border border-neutral-200 rounded-full">
+                <button onclick="updateQty(${p.id}, -1)" class="px-2.5 py-0.5 text-xs text-neutral-600 hover:text-black">−</button>
+                <span class="px-2 text-xs font-medium text-neutral-900">${entry.qty}</span>
+                <button onclick="updateQty(${p.id}, 1)" class="px-2.5 py-0.5 text-xs text-neutral-600 hover:text-black">+</button>
+              </div>
+            </div>
+            <div class="text-xs font-medium text-neutral-900">
+              ${formatUSD(p.price * entry.qty)}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cart-subtotal').textContent = formatUSD(subtotal);
+    }
+
+    function toggleCartDrawer(open) {
+      const drawer = document.getElementById('cart-drawer');
+      if (open) {
+        updateCartUI();
+        drawer.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    function checkoutOrder() {
+      if (cart.length === 0) {
+        showToast('Add a device before proceeding to checkout.');
+        return;
+      }
+      toggleCartDrawer(false);
+      cart = [];
+      updateCartUI();
+      showToast('Order confirmed! Express dispatch details sent.');
+    }
+
+    // Quick View Modal
+    function openQuickView(productId) {
+      const p = PRODUCTS.find(item => item.id === productId);
+      if (!p) return;
+      document.getElementById('qv-image').innerHTML = p.svg;
+      document.getElementById('qv-title').textContent = p.name;
+      document.getElementById('qv-price').textContent = formatUSD(p.price);
+      document.getElementById('qv-desc').textContent = p.desc;
+      const btn = document.getElementById('qv-add-btn');
+      btn.onclick = () => {
+        addToCart(p.id);
+        closeQuickView();
+      };
+      const modal = document.getElementById('quickview-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeQuickView() {
+      const modal = document.getElementById('quickview-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Spotlight Search Modal (⌘K)
+    function searchRowHTML(item) {
+      return `
+        <div onclick="closeSearchModal(); openQuickView(${item.id})" class="flex items-center justify-between p-2.5 hover:bg-neutral-50 rounded-xl cursor-pointer transition">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 bg-neutral-100 rounded-lg p-1.5 flex items-center justify-center">
+              ${item.svg}
+            </div>
+            <div>
+              <div class="text-xs font-medium text-neutral-900">${item.name}</div>
+              <div class="text-[11px] text-neutral-400">${formatUSD(item.price)}</div>
+            </div>
+          </div>
+          <span class="text-[11px] text-neutral-400">View →</span>
+        </div>
+      `;
+    }
+
+    function openSearchModal(prefill = '') {
+      const modal = document.getElementById('search-modal');
+      const input = document.getElementById('search-input');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      input.value = prefill;
+      renderSearchResults(prefill);
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeSearchModal() {
+      const modal = document.getElementById('search-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderSearchResults(query) {
+      const q = query.trim().toLowerCase();
+      const filtered = PRODUCTS.filter(p =>
+        p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)
+      );
+      const container = document.getElementById('search-results');
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="py-10 text-center text-xs text-neutral-400">No matching devices found for "${query}"</div>`;
+        return;
+      }
+      container.innerHTML = filtered.map(searchRowHTML).join('');
+    }
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      const m = document.getElementById('mobile-drawer');
+      m.classList.toggle('hidden');
+    }
+
+    // Newsletter Submit
+    function handleNewsletter(e) {
+      e.preventDefault();
+      const emailInput = document.getElementById('newsletter-email');
+      showToast(`Subscribed ${emailInput.value} to private releases`);
+      emailInput.value = '';
+    }
+
+    // Clean Toast Notification
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    // Keyboard Shortcuts (⌘K / Ctrl+K for Search, ESC to Close)
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openSearchModal('');
+      } else if (e.key === 'Escape') {
+        closeSearchModal();
+        closeQuickView();
+        toggleCartDrawer(false);
+      }
+    });
+
+    // Initialize Page
+    window.onload = function () {
+      renderAllGrids();
+      updateCartUI();
+    };
+  </script>
+</body>
+</html>

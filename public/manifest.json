@@ -1,0 +1,22 @@
+{
+  "name": "Cakra Labs",
+  "short_name": "Cakra Labs",
+  "description": "Jasa pembuatan website dan aplikasi untuk bisnis",
+  "lang": "id",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f4f2",
+  "theme_color": "#f5f4f2",
+  "icons": [
+    {
+      "src": "/favicon.webp",
+      "sizes": "48x48",
+      "type": "image/webp"
+    },
+    {
+      "src": "/apple-touch-icon.webp",
+      "sizes": "180x180",
+      "type": "image/webp"
+    }
+  ]
+}

@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discver* — Explore the Beauty of Nature Like Never Before</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="assets/tailwind.js"></script>
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Display Serif) & Plus Jakarta Sans (Clean Geometric UI) -->
+  <link href="assets/fonts-0.css" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#FFFFFF',
+            surface: '#F7F8F6',
+            ink: '#141814',
+            sage: '#6B726B',
+            moss: '#4A6738',
+            fern: '#6D8C49',
+            line: '#EAECE8'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================
+       CUSTOM EDITORIAL STYLING & CREATIVE ANIMATIONS
+       ========================================================= */
+    :root {
+      --cursor-x: 50vw;
+      --cursor-y: 50vh;
+    }
+
+    body {
+      background-color: #FFFFFF;
+      color: #141814;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hide scrollbar for horizontal destination carousel while keeping scroll functionality */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Editorial Navigation Link Hover Underline */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 100%;
+      height: 1.5px;
+      background-color: #141814;
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    /* Line-by-line Masked Reveal Animations */
+    .reveal-mask {
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: bottom;
+    }
+    .reveal-line {
+      display: inline-block;
+      transform: translateY(112%);
+      opacity: 0;
+      transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease;
+    }
+    .is-visible .reveal-line {
+      transform: translateY(0%);
+      opacity: 1;
+    }
+
+    /* Staggered Scroll Entrance */
+    .scroll-fade-up {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .scroll-fade-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Atmospheric Mist Drift inside Hero */
+    @keyframes mistDrift {
+      0% {
+        transform: translate3d(-4%, 0, 0) scale(1.05);
+        opacity: 0.28;
+      }
+      50% {
+        transform: translate3d(4%, -1.5%, 0) scale(1.1);
+        opacity: 0.44;
+      }
+      100% {
+        transform: translate3d(-4%, 0, 0) scale(1.05);
+        opacity: 0.28;
+      }
+    }
+    .mist-layer {
+      animation: mistDrift 18s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Scroll Mouse Wheel Bounce */
+    @keyframes scrollWheel {
+      0% { transform: translateY(0); opacity: 1; }
+      70% { transform: translateY(7px); opacity: 0.2; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    .animate-wheel {
+      animation: scrollWheel 1.9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+
+    /* Soft Pulse for Interactive Hotspot Pins */
+    @keyframes hotspotPulse {
+      0% { transform: scale(1); opacity: 0.75; }
+      100% { transform: scale(2.3); opacity: 0; }
+    }
+    .hotspot-ring::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      animation: hotspotPulse 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    /* 3D Perspective Tilt Card Glare */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      will-change: transform;
+    }
+    .tilt-glare {
+      background: radial-gradient(
+        circle at var(--glare-x, 50%) var(--glare-y, 50%),
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(255, 255, 255, 0) 62%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .tilt-card:hover .tilt-glare {
+      opacity: 1;
+    }
+
+    /* Hero Scene Crossfade & Scale Transition */
+    .hero-svg-scene {
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Pill CTA Button Liquid Slide Effect */
+    .cta-pill-btn {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, background-color 0.35s ease, color 0.35s ease;
+    }
+    .cta-pill-btn:hover {
+      background-color: #141814;
+      color: #FFFFFF;
+      box-shadow: 0 18px 38px -10px rgba(0, 0, 0, 0.45);
+    }
+    .cta-pill-btn:hover .cta-arrow-circle {
+      background-color: #FFFFFF;
+      color: #141814;
+      transform: translateX(3px) rotate(-45deg);
+    }
+    .cta-arrow-circle {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* Custom Desktop Cursor Follower */
+    @media (hover: hover) and (pointer: fine) {
+      #custom-cursor {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+
+<body class="selection:bg-moss selection:text-white">
+
+  <!-- =========================================================
+       CUSTOM DESKTOP CURSOR FOLLOWER
+       ========================================================= -->
+  <div id="custom-cursor"
+       class="hidden fixed top-0 left-0 z-[90] pointer-events-none items-center justify-center -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full border border-ink/30 bg-white/10 backdrop-blur-[2px] transition-[width,height,background-color,border-color] duration-300 ease-out">
+    <span id="cursor-label" class="text-[10px] font-semibold tracking-widest uppercase text-white opacity-0 scale-75 transition-all duration-200">
+      Explore
+    </span>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION BANNER
+       ========================================================= -->
+  <div id="toast-box"
+       class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="flex items-center gap-3 px-5 py-3 rounded-full bg-ink text-white text-xs sm:text-sm font-medium shadow-2xl border border-white/10">
+      <span class="w-2 h-2 rounded-full bg-[#8AD867] animate-ping"></span>
+      <span id="toast-message">Updated</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       1. TOP NAVIGATION BAR
+       ========================================================= -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-transparent transition-colors duration-300" id="top-navbar">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-7 lg:px-10 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Left Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 lg:gap-9 text-[13px] font-medium text-ink/85">
+        <a href="#destinations" class="nav-link py-1" data-i18n="nav_dest">Destination</a>
+        <a href="#elevate" class="nav-link py-1" data-i18n="nav_pack">Package</a>
+        <a href="#destinations" onclick="filterByQuickTag('All Landscapes')" class="nav-link py-1" data-i18n="nav_price">Pricing</a>
+        <a href="#about-footer" class="nav-link py-1" data-i18n="nav_about">About Us</a>
+      </nav>
+
+      <!-- Mobile Quick Trigger Spacer -->
+      <div class="flex md:hidden items-center">
+        <button id="mobile-lang-btn"
+                onclick="toggleLanguage()"
+                class="px-2.5 py-1 rounded-full bg-ink text-white text-[11px] font-semibold tracking-wider">
+          EN
+        </button>
+      </div>
+
+      <!-- Center Brand Logo: Discver* -->
+      <a href="#" class="group flex items-start select-none md:absolute md:left-1/2 md:-translate-x-1/2">
+        <span class="font-serif text-[27px] sm:text-[31px] font-semibold tracking-[-0.02em] text-ink leading-none">
+          Discver
+        </span>
+        <svg class="w-3.5 h-3.5 text-fern ml-0.5 mt-0.5 transition-transform duration-500 group-hover:rotate-180" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 1L14.2 8.8L21.5 6.5L16.2 12L21.5 17.5L14.2 15.2L12 23L9.8 15.2L2.5 17.5L7.8 12L2.5 6.5L9.8 8.8L12 1Z"/>
+        </svg>
+      </a>
+
+      <!-- Right Actions: Language Pill, Let's Talk, Circular Menu -->
+      <div class="flex items-center gap-4 sm:gap-5">
+        <!-- Dark Pill Language Toggle (EN / ID) -->
+        <button id="lang-toggle-btn"
+                onclick="toggleLanguage()"
+                aria-label="Toggle Language"
+                class="hidden sm:flex items-center bg-ink text-white rounded-full p-1 w-[62px] h-[30px] relative transition-transform active:scale-95 shadow-sm"
+                title="Switch EN / ID">
+          <span id="lang-pill-knob"
+                class="w-6 h-5 rounded-full bg-white/20 absolute left-1 transition-transform duration-300"></span>
+          <span id="lang-label-en" class="w-1/2 text-center text-[10px] font-semibold tracking-wider z-10 text-white">EN</span>
+          <span id="lang-label-id" class="w-1/2 text-center text-[10px] font-semibold tracking-wider z-10 text-white/55">ID</span>
+        </button>
+
+        <!-- Underlined Let's Talk Button -->
+        <button onclick="openConciergeModal()"
+                class="hidden sm:inline-block text-[13px] font-medium text-ink underline underline-offset-4 decoration-ink/50 hover:decoration-ink transition-all"
+                data-i18n="nav_talk">
+          Let's Talk
+        </button>
+
+        <!-- Circular Dark Hamburger / Menu Button (=) -->
+        <button onclick="toggleMenuDrawer(true)"
+                aria-label="Open Navigation Menu"
+                class="magnetic-btn w-10 h-10 rounded-full bg-ink text-white flex flex-col items-center justify-center gap-[4px] hover:bg-moss transition-colors shadow-sm">
+          <span class="w-4 h-[1.5px] bg-white rounded-full transition-transform"></span>
+          <span class="w-4 h-[1.5px] bg-white rounded-full transition-transform"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       SLIDE-OVER EDITORIAL MENU OVERLAY
+       ========================================================= -->
+  <div id="menu-drawer" class="fixed inset-0 z-[80] pointer-events-none invisible">
+    <!-- Backdrop -->
+    <div id="menu-backdrop"
+         onclick="toggleMenuDrawer(false)"
+         class="absolute inset-0 bg-ink/45 backdrop-blur-sm opacity-0 transition-opacity duration-500"></div>
+
+    <!-- Drawer Panel -->
+    <aside id="menu-panel"
+           class="absolute right-0 top-0 h-full w-full max-w-md bg-ink text-white p-8 sm:p-11 flex flex-col justify-between translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+      <div class="flex items-center justify-between">
+        <span class="font-serif text-2xl tracking-tight">Discver<span class="text-fern">*</span></span>
+        <button onclick="toggleMenuDrawer(false)"
+                class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-ink transition-colors"
+                aria-label="Close Menu">
+          ✕
+        </button>
+      </div>
+
+      <div class="space-y-5 my-auto">
+        <p class="text-xs uppercase tracking-[0.25em] text-white/45" data-i18n="drawer_explore">Curated Navigation</p>
+        <nav class="flex flex-col space-y-3 font-serif text-4xl sm:text-5xl font-light">
+          <a href="#hero-section" onclick="toggleMenuDrawer(false)" class="hover:translate-x-3 hover:text-[#A8C97F] transition-all duration-300">01. Highland Atlas</a>
+          <a href="#search-bar-section" onclick="toggleMenuDrawer(false)" class="hover:translate-x-3 hover:text-[#A8C97F] transition-all duration-300">02. Trail Finder</a>
+          <a href="#destinations" onclick="toggleMenuDrawer(false)" class="hover:translate-x-3 hover:text-[#A8C97F] transition-all duration-300">03. Destinations</a>
+          <a href="#elevate" onclick="toggleMenuDrawer(false)" class="hover:translate-x-3 hover:text-[#A8C97F] transition-all duration-300">04. Experiences</a>
+          <button onclick="toggleMenuDrawer(false); openConciergeModal();" class="text-left hover:translate-x-3 hover:text-[#A8C97F] transition-all duration-300">05. Private Charter</button>
+        </nav>
+      </div>
+
+      <div class="pt-6 border-t border-white/15 flex items-center justify-between text-xs text-white/60">
+        <div>
+          <p class="text-white font-medium">Geneva • Bali • Queenstown</p>
+          <p>concierge@discver.travel</p>
+        </div>
+        <button onclick="toggleLanguage()" class="px-3.5 py-1.5 rounded-full border border-white/25 text-white hover:bg-white hover:text-ink transition-colors">
+          EN / ID
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =========================================================
+       2. HERO SECTION (ROUNDED VIEWPORT WITH 3D LAYERED PARALLAX)
+       ========================================================= -->
+  <main class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 pt-1 pb-20">
+    <section id="hero-section"
+             class="relative w-full h-[640px] sm:h-[720px] lg:h-[810px] rounded-[24px] sm:rounded-[30px] overflow-hidden bg-[#1D281D] shadow-[0_28px_70px_-20px_rgba(20,24,20,0.28)] select-none"
+             data-cursor="Explore">
+
+      <!-- =====================================================
+           UNIFIED SVG MULTI-PLANE 3D DEPTH STAGE
+           Guarantees pixel-accurate alignment between background sky,
+           giant serif 'DISCOVER' typography, drifting mist, and the
+           foreground cliff silhouette cutout across every screen size!
+           ===================================================== -->
+      <svg id="hero-parallax-svg"
+           class="w-full h-full block"
+           viewBox="0 0 1600 1000"
+           preserveAspectRatio="xMidYMid slice"
+           xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Soft edge feathering so the foreground cliff overlaps DISCOVER organically -->
+          <filter id="cliff-feather" x="-5%" y="-5%" width="110%" height="110%">
+            <feGaussianBlur stdDeviation="2.2" />
+          </filter>
+
+          <!-- Subtle shadow behind DISCOVER letters for legibility against misty clouds -->
+          <filter id="title-glow" x="-10%" y="-10%" width="120%" height="120%">
+            <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#0E1712" flood-opacity="0.22"/>
+          </filter>
+
+          <!-- Dynamic Foreground Mountain Silhouette Mask (Sculpted per slide in JS, initial Slide 0) -->
+          <mask id="foreground-ridge-mask">
+            <rect width="1600" height="1000" fill="black" />
+            <path id="ridge-mask-path"
+                  filter="url(#cliff-feather)"
+                  fill="white"
+                  d="M -80,1040 L -80,450 C 120,415 310,340 490,275 C 640,220 795,152 955,118 C 1035,102 1125,135 1215,178 C 1275,208 1315,310 1355,445 C 1425,650 1515,790 1680,865 L 1680,1040 Z" />
+          </mask>
+
+          <!-- Atmospheric Gradients for Depth & Contrast -->
+          <linearGradient id="sky-top-vignette" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1B262B" stop-opacity="0.38" />
+            <stop offset="38%" stop-color="#1B262B" stop-opacity="0.05" />
+            <stop offset="75%" stop-color="#0E160D" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#0A1109" stop-opacity="0.68" />
+          </linearGradient>
+
+          <radialGradient id="mist-glow" cx="50%" cy="32%" r="55%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.35" />
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <!-- PLANE 1: Distant Sky, Fjord & Full Landscape Background -->
+        <g id="layer-bg" style="transform-origin: 800px 500px; transition: transform 0.25s ease-out;">
+          <image id="hero-bg-img"
+                 href="assets/nature.jpg"
+                 x="-50" y="-40" width="1700" height="1080"
+                 preserveAspectRatio="xMidYMid slice" />
+          <rect x="-50" y="-40" width="1700" height="1080" fill="url(#sky-top-vignette)" />
+        </g>
+
+        <!-- PLANE 2: Subtle Atmospheric Drifting Mist Behind Text -->
+        <ellipse class="mist-layer" cx="620" cy="240" rx="680" ry="150" fill="url(#mist-glow)" />
+
+        <!-- PLANE 3: Giant Full-Width Editorial 'DISCOVER' Display Title -->
+        <g id="layer-title" style="transform-origin: 800px 210px; transition: transform 0.18s ease-out;">
+          <text id="hero-giant-word"
+                x="800"
+                y="265"
+                text-anchor="middle"
+                fill="#FFFFFF"
+                filter="url(#title-glow)"
+                font-family="'Cormorant Garamond', Georgia, serif"
+                font-weight="400"
+                font-size="305"
+                letter-spacing="8"
+                textLength="1510"
+                lengthAdjust="spacing">DISCOVER</text>
+        </g>
+
+        <!-- PLANE 4: Foreground Highland Cliff Ridge Overlapping Lower Part of 'DISCOVER' -->
+        <g id="layer-fg" style="transform-origin: 850px 560px; transition: transform 0.22s ease-out;">
+          <image id="hero-fg-img"
+                 href="assets/nature.jpg"
+                 x="-50" y="-40" width="1700" height="1080"
+                 preserveAspectRatio="xMidYMid slice"
+                 mask="url(#foreground-ridge-mask)" />
+          <!-- Bottom vignette anchored to foreground slope for crisp UI contrast -->
+          <rect x="-50" y="540" width="1700" height="500" fill="url(#sky-top-vignette)" opacity="0.65" mask="url(#foreground-ridge-mask)" />
+        </g>
+      </svg>
+
+      <!-- =====================================================
+           HERO EDITORIAL OVERLAY CONTENT
+           ===================================================== -->
+      <div class="absolute inset-0 z-20 flex flex-col justify-between p-5 sm:p-9 lg:p-12 pointer-events-none">
+
+        <!-- Upper-Middle Row: Center Slope Editorial Blurb + Right Glassmorphism Tags -->
+        <div class="mt-24 sm:mt-32 lg:mt-40 grid grid-cols-12 items-start gap-4">
+          <!-- Editorial Blurb positioned gracefully over the green slope -->
+          <div class="hidden sm:block col-span-8 sm:col-start-4 md:col-start-5 md:col-span-5 lg:col-start-5 lg:col-span-4">
+            <p id="hero-blurb"
+               class="text-[12px] lg:text-[13px] leading-[1.6] text-white/90 font-light drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] max-w-[300px]"
+               data-i18n="hero_blurb">
+              Discover beautiful landscapes and connect deeply with nature on our guided journeys. Take in breathtaking scenery and enjoy peaceful moments in the wild.
+            </p>
+          </div>
+
+          <!-- Right-side Subtle Frosted Glass Floating Tags -->
+          <div class="col-span-12 sm:col-span-4 lg:col-start-10 lg:col-span-3 flex sm:flex-col items-end justify-end gap-2 pointer-events-auto">
+            <div class="flex flex-wrap justify-end gap-1.5 max-w-[210px]">
+              <button onclick="filterByQuickTag('Highland Hills')"
+                      class="px-3 py-1 rounded-full text-[10px] tracking-wider uppercase text-white/90 bg-white/15 hover:bg-white/30 backdrop-blur-md border border-white/25 transition-all"
+                      data-i18n="tag_eco">
+                Eco Tour
+              </button>
+              <button onclick="filterByQuickTag('Coastal & Beach')"
+                      class="px-3 py-1 rounded-full text-[10px] tracking-wider uppercase text-white/90 bg-white/15 hover:bg-white/30 backdrop-blur-md border border-white/25 transition-all"
+                      data-i18n="tag_wild">
+                Wilderness
+              </button>
+              <button onclick="filterByQuickTag('Alpine Lakes')"
+                      class="px-3 py-1 rounded-full text-[10px] tracking-wider uppercase text-white/90 bg-white/15 hover:bg-white/30 backdrop-blur-md border border-white/25 transition-all"
+                      data-i18n="tag_guided">
+                Guided
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Middle-Left Headline + Magnetic Pill CTA -->
+        <div class="my-auto pt-6 sm:pt-8 max-w-xl pointer-events-auto">
+          <!-- Active Slide Location Tag -->
+          <div class="inline-flex items-center gap-2 px-3 py-1 mb-3 rounded-full bg-black/25 backdrop-blur-md border border-white/15 text-[11px] text-white/90 tracking-wide">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#A8E070]"></span>
+            <span id="hero-location-badge">Skye Highland Cliffs, Scotland</span>
+          </div>
+
+          <h1 class="font-serif font-light uppercase text-white text-[28px] sm:text-[38px] lg:text-[44px] leading-[1.08] tracking-[0.01em] drop-shadow-[0_4px_18px_rgba(0,0,0,0.35)]">
+            <span class="reveal-mask"><span class="reveal-line" data-i18n="hero_h1_1">EXPLORE THE</span></span><br />
+            <span class="reveal-mask"><span class="reveal-line" style="transition-delay: 90ms;" data-i18n="hero_h1_2">BEAUTY OF NATURE</span></span><br />
+            <span class="reveal-mask"><span class="reveal-line" style="transition-delay: 180ms;" data-i18n="hero_h1_3">LIKE NEVER BEFORE</span></span>
+          </h1>
+
+          <!-- Interactive Pill CTA Button -->
+          <div class="mt-6 sm:mt-7">
+            <a href="#destinations"
+               class="magnetic-btn cta-pill-btn inline-flex items-center gap-3.5 bg-white text-ink pl-1.5 pr-6 py-1.5 rounded-full shadow-lg group">
+              <span class="cta-arrow-circle w-9 h-9 rounded-full bg-ink text-white flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+              <span class="text-[11px] sm:text-[12px] font-semibold tracking-[0.1em] uppercase" data-i18n="hero_cta">
+                START YOUR JOURNEY
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Bottom Controls Bar: Slider Arrows & Dashes | Scroll Now | Floating Gallery Preview Card -->
+        <div class="relative flex items-end justify-between gap-4 pt-4 pointer-events-auto">
+
+          <!-- Bottom-Left Hero Slider Controls -->
+          <div class="flex items-center gap-3 sm:gap-4">
+            <button onclick="changeHeroSlide(-1)"
+                    aria-label="Previous Slide"
+                    class="magnetic-btn w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white flex items-center justify-center transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6 6l-6-6 6-6" />
+              </svg>
+            </button>
+
+            <!-- Animated Progress Dashes (— — — —) -->
+            <div id="hero-dashes" class="flex items-center gap-1.5">
+              <!-- Populated dynamically by JS -->
+            </div>
+
+            <button onclick="changeHeroSlide(1)"
+                    aria-label="Next Slide"
+                    class="magnetic-btn w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white flex items-center justify-center transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Bottom-Center Scroll Indicator -->
+          <a href="#search-bar-section"
+             class="hidden md:flex flex-col items-center gap-1.5 text-white/90 hover:text-white transition-opacity group absolute left-1/2 -translate-x-1/2 bottom-0">
+            <span class="w-5 h-8 rounded-full border-[1.5px] border-white/80 flex justify-center pt-1.5">
+              <span class="w-1 h-2 rounded-full bg-white animate-wheel"></span>
+            </span>
+            <span class="text-[11px] font-medium tracking-wider opacity-90 group-hover:opacity-100" data-i18n="scroll_now">
+              Scroll Now
+            </span>
+          </a>
+
+          <!-- Bottom-Right Floating Gallery Preview Card -->
+          <div class="hidden sm:block relative w-[230px] lg:w-[290px] rounded-[20px] p-1.5 bg-black/35 backdrop-blur-xl border border-white/20 shadow-2xl">
+            <div class="relative h-[132px] lg:h-[164px] w-full rounded-[15px] overflow-hidden">
+              <img id="hero-preview-card-img"
+                   src="assets/lake.jpg"
+                   onerror="this.src='https://placehold.co/600x400/2c3e28/ffffff?text=Highlands'"
+                   alt="Next Scenic View"
+                   class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"></div>
+
+              <!-- 3 Clickable Mini-Thumbnails Along Bottom Edge -->
+              <div id="hero-mini-thumbs" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 p-1 rounded-xl bg-black/45 backdrop-blur-md border border-white/20">
+                <!-- Rendered via JS -->
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. INTERACTIVE SEARCH & FILTER BAR
+         ========================================================= -->
+    <section id="search-bar-section" class="mt-10 sm:mt-14 px-2 sm:px-6 scroll-fade-up">
+      <div class="max-w-[1220px] mx-auto bg-white rounded-3xl sm:rounded-full py-3 sm:py-4 px-5 sm:px-8 border border-line shadow-[0_18px_50px_-24px_rgba(20,24,20,0.12)]">
+        <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-4 md:gap-0">
+
+          <!-- 1. City or Address Input + Quick Suggestions -->
+          <div class="relative md:col-span-4 flex items-center gap-3.5 md:pr-6 md:border-r border-line">
+            <svg class="w-4 h-4 text-ink shrink-0" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>
+            </svg>
+            <div class="w-full">
+              <input id="search-location-input"
+                     type="text"
+                     autocomplete="off"
+                     onfocus="toggleLocationSuggestions(true)"
+                     oninput="handleLiveSearchInput()"
+                     placeholder="City or address"
+                     data-i18n-placeholder="search_city"
+                     class="w-full text-[13px] sm:text-[14px] font-medium text-ink placeholder:text-ink/75 focus:outline-none bg-transparent" />
+            </div>
+
+            <!-- Quick Location Suggestions Popover -->
+            <div id="location-suggestions"
+                 class="hidden absolute left-0 top-12 z-40 w-64 bg-white rounded-2xl shadow-xl border border-line p-2 space-y-1">
+              <p class="px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-sage">Popular Regions</p>
+              <button onclick="selectQuickLocation('')" class="w-full text-left px-3 py-1.5 text-xs rounded-xl hover:bg-surface font-medium flex justify-between">
+                <span>All Destinations</span><span class="text-sage">Global</span>
+              </button>
+              <button onclick="selectQuickLocation('Australia')" class="w-full text-left px-3 py-1.5 text-xs rounded-xl hover:bg-surface flex justify-between">
+                <span>🇦🇺 Whitehaven, Australia</span><span class="text-sage">Beach</span>
+              </button>
+              <button onclick="selectQuickLocation('Swiss')" class="w-full text-left px-3 py-1.5 text-xs rounded-xl hover:bg-surface flex justify-between">
+                <span>🇨🇭 Lucerne, Switzerland</span><span class="text-sage">Alpine</span>
+              </button>
+              <button onclick="selectQuickLocation('Indonesia')" class="w-full text-left px-3 py-1.5 text-xs rounded-xl hover:bg-surface flex justify-between">
+                <span>🇮🇩 Sumba & Nusa Penida</span><span class="text-sage">Islands</span>
+              </button>
+              <button onclick="selectQuickLocation('Angel Falls')" class="w-full text-left px-3 py-1.5 text-xs rounded-xl hover:bg-surface flex justify-between">
+                <span>🇻🇪 Canaima, Venezuela</span><span class="text-sage">Falls</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Add Dates Interactive Selector -->
+          <div class="relative md:col-span-3 flex items-center gap-3.5 md:px-6 md:border-r border-line">
+            <svg class="w-4 h-4 text-ink shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="18" rx="3" />
+              <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18" />
+            </svg>
+            <button type="button"
+                    onclick="toggleDatePopover()"
+                    class="w-full text-left text-[13px] sm:text-[14px] font-medium text-ink/80 hover:text-ink focus:outline-none truncate">
+              <span id="selected-date-label" data-i18n="search_dates">Add Dates</span>
+            </button>
+
+            <!-- Sleek Custom Date Window Popover -->
+            <div id="date-popover"
+                 class="hidden absolute left-0 md:left-4 top-12 z-40 w-72 bg-white rounded-2xl shadow-xl border border-line p-4">
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-xs font-semibold text-ink">Select Travel Window</span>
+                <button onclick="setQuickDate('Flexible Dates')" class="text-[11px] text-moss hover:underline">Reset</button>
+              </div>
+              <div class="grid grid-cols-2 gap-2 mb-3">
+                <button onclick="setQuickDate('Dec 12 – Dec 18')" class="px-2.5 py-2 rounded-xl border border-line hover:border-ink text-xs font-medium text-left transition-colors">
+                  <span class="block text-[10px] text-sage">6 Nights</span>Dec 12 – 18
+                </button>
+                <button onclick="setQuickDate('Jan 08 – Jan 15')" class="px-2.5 py-2 rounded-xl border border-line hover:border-ink text-xs font-medium text-left transition-colors">
+                  <span class="block text-[10px] text-sage">7 Nights</span>Jan 08 – 15
+                </button>
+                <button onclick="setQuickDate('Feb 14 – Feb 20')" class="px-2.5 py-2 rounded-xl border border-line hover:border-ink text-xs font-medium text-left transition-colors">
+                  <span class="block text-[10px] text-sage">Romantic</span>Feb 14 – 20
+                </button>
+                <button onclick="setQuickDate('Spring 2027')" class="px-2.5 py-2 rounded-xl border border-line hover:border-ink text-xs font-medium text-left transition-colors">
+                  <span class="block text-[10px] text-sage">Season</span>Spring 2027
+                </button>
+              </div>
+              <label class="block text-[11px] text-sage mb-1">Or pick departure date:</label>
+              <input type="date"
+                     onchange="if(this.value) setQuickDate(this.value)"
+                     class="w-full px-3 py-1.5 rounded-xl border border-line text-xs text-ink focus:outline-none focus:border-ink" />
+            </div>
+          </div>
+
+          <!-- 3. Landscape Type Custom Animated Dropdown -->
+          <div class="relative md:col-span-4 flex items-center justify-between gap-3 md:px-6">
+            <div class="flex items-center gap-3.5 w-full">
+              <svg class="w-4 h-4 text-ink shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4" />
+                <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+              </svg>
+              <button type="button"
+                      onclick="toggleLandscapeDropdown()"
+                      class="w-full flex items-center justify-between text-[13px] sm:text-[14px] font-medium text-ink/85 hover:text-ink focus:outline-none">
+                <span id="selected-landscape-label" data-i18n="search_landscape">Landscape Type</span>
+                <svg id="landscape-chevron" class="w-4 h-4 text-ink/70 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Dropdown Menu -->
+            <div id="landscape-dropdown"
+                 class="hidden absolute left-0 md:left-6 top-12 z-40 w-60 bg-white rounded-2xl shadow-xl border border-line p-2 space-y-0.5">
+              <button onclick="selectLandscape('All Landscapes')" class="w-full text-left px-3.5 py-2 rounded-xl text-xs font-medium hover:bg-surface flex items-center justify-between">
+                <span>All Landscapes</span><span class="text-[10px] text-sage">6</span>
+              </button>
+              <button onclick="selectLandscape('Coastal & Beach')" class="w-full text-left px-3.5 py-2 rounded-xl text-xs font-medium hover:bg-surface flex items-center justify-between">
+                <span>Coastal & Beach</span><span class="text-[10px] text-sage">2</span>
+              </button>
+              <button onclick="selectLandscape('Highland Hills')" class="w-full text-left px-3.5 py-2 rounded-xl text-xs font-medium hover:bg-surface flex items-center justify-between">
+                <span>Highland Hills</span><span class="text-[10px] text-sage">2</span>
+              </button>
+              <button onclick="selectLandscape('Alpine Lakes')" class="w-full text-left px-3.5 py-2 rounded-xl text-xs font-medium hover:bg-surface flex items-center justify-between">
+                <span>Alpine Lakes</span><span class="text-[10px] text-sage">1</span>
+              </button>
+              <button onclick="selectLandscape('Waterfalls')" class="w-full text-left px-3.5 py-2 rounded-xl text-xs font-medium hover:bg-surface flex items-center justify-between">
+                <span>Waterfalls</span><span class="text-[10px] text-sage">1</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4. Large Circular Solid-Black Search Button (52px) -->
+          <div class="md:col-span-1 flex justify-end">
+            <button onclick="executeDestinationSearch()"
+                    aria-label="Search Destinations"
+                    class="magnetic-btn w-full md:w-[52px] h-[48px] md:h-[52px] rounded-full bg-ink hover:bg-moss text-white flex items-center justify-center gap-2 transition-colors shadow-md">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7" />
+                <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+              </svg>
+              <span class="md:hidden text-xs font-semibold uppercase tracking-wider">Search Journeys</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. RECOMMENDED DESTINATION SECTION
+         ========================================================= -->
+    <section id="destinations" class="mt-20 sm:mt-24 px-2 sm:px-6">
+      <!-- Header + Carousel Navigation Buttons -->
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-9 sm:mb-11 scroll-fade-up">
+        <div>
+          <h2 class="font-serif text-[34px] sm:text-[44px] lg:text-[48px] font-normal text-ink leading-[1.1] tracking-[-0.01em]"
+              data-i18n="rec_title">
+            Recommended Destination
+          </h2>
+          <!-- Active Filter Pill Indicator -->
+          <div id="active-filter-bar" class="hidden items-center gap-2 mt-2.5">
+            <span class="text-xs text-sage">Showing filtered results:</span>
+            <span id="active-filter-badge" class="px-3 py-0.5 rounded-full bg-surface border border-line text-xs font-medium text-ink"></span>
+            <button onclick="resetAllFilters()" class="text-xs text-moss font-medium hover:underline">Reset All</button>
+          </div>
+        </div>
+
+        <!-- Circular < and > Buttons -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="scrollCarousel(-1)"
+                  aria-label="Scroll Left"
+                  class="magnetic-btn w-11 h-11 rounded-full border border-line bg-white hover:bg-ink hover:text-white hover:border-ink text-ink flex items-center justify-center transition-all shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+          <button onclick="scrollCarousel(1)"
+                  aria-label="Scroll Right"
+                  class="magnetic-btn w-11 h-11 rounded-full border border-line bg-white hover:bg-ink hover:text-white hover:border-ink text-ink flex items-center justify-center transition-all shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Horizontal Draggable & Filterable Destination Cards Track -->
+      <div id="destinations-track"
+           class="flex gap-5 sm:gap-6 overflow-x-auto no-scrollbar pb-6 pt-1 snap-x snap-mandatory scroll-smooth">
+        <!-- Populated dynamically via JS for live filtering + 3D tilt interactivity -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. ELEVATE YOUR ADVENTURES SECTION (ASYMMETRIC 2-COLUMN)
+         ========================================================= -->
+    <section id="elevate" class="mt-24 sm:mt-32 px-2 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+        <!-- Left Column: Title, Intro, 2 Feature Blocks, Animated Counters -->
+        <div class="lg:col-span-6 lg:pr-8 scroll-fade-up">
+          <h2 class="font-serif text-[36px] sm:text-[46px] lg:text-[50px] font-normal text-ink leading-[1.08] tracking-[-0.01em]"
+              data-i18n="elevate_title">
+            Elevate Your Adventures
+          </h2>
+
+          <p class="mt-5 text-[14px] sm:text-[15px] leading-[1.7] text-sage max-w-md"
+             data-i18n="elevate_desc">
+            We are a travel agency that specializes in customizing trips according to your preferences, needs, and desires.
+          </p>
+
+          <!-- Two Side-by-Side Feature Blocks Matching Reference -->
+          <div class="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 gap-8">
+            <!-- Feature 1: Diving and Snorkeling -->
+            <div class="group">
+              <div class="w-11 h-11 rounded-full bg-surface border border-line flex items-center justify-center text-ink group-hover:bg-ink group-hover:text-white transition-colors duration-300">
+                <!-- Sun over Wave Icon -->
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" d="M12 4v2m-5.66.34l1.42 1.42M19.66 6.34l-1.42 1.42M4 13h16M7 17c1.5 1 3.5 1 5 0s3.5-1 5 0" />
+                  <path stroke-linecap="round" d="M8 13a4 4 0 0 1 8 0" />
+                </svg>
+              </div>
+              <h3 class="mt-5 text-[17px] font-semibold text-ink tracking-[-0.01em]" data-i18n="feat1_title">
+                Diving and Snorkeling
+              </h3>
+              <p class="mt-2.5 text-[13px] leading-[1.65] text-sage" data-i18n="feat1_desc">
+                The travel package includes lending services for diving and snorkeling equipment.
+              </p>
+            </div>
+
+            <!-- Feature 2: Professional Tour Guide -->
+            <div class="group">
+              <div class="w-11 h-11 rounded-full bg-surface border border-line flex items-center justify-center text-ink group-hover:bg-ink group-hover:text-white transition-colors duration-300">
+                <!-- Guide Icon -->
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <circle cx="12" cy="8" r="3.5" />
+                  <path d="M5.5 19.5c0-3.2 3-5.5 6.5-5.5s6.5 2.3 6.5 5.5v.5h-13v-.5z" />
+                </svg>
+              </div>
+              <h3 class="mt-5 text-[17px] font-semibold text-ink tracking-[-0.01em]" data-i18n="feat2_title">
+                Professional Tour Guide
+              </h3>
+              <p class="mt-2.5 text-[13px] leading-[1.65] text-sage" data-i18n="feat2_desc">
+                A professional tour guide is someone who can make your travel experience more enjoyable.
+              </p>
+            </div>
+          </div>
+
+          <!-- Animated Stat Counters -->
+          <div id="stats-counter-row" class="mt-12 pt-8 border-t border-line grid grid-cols-3 gap-4 max-w-lg">
+            <div>
+              <div class="font-serif text-3xl sm:text-4xl font-semibold text-ink">
+                <span class="stat-num" data-target="120">0</span>+
+              </div>
+              <p class="mt-1 text-xs text-sage" data-i18n="stat1_label">Curated Trails</p>
+            </div>
+            <div>
+              <div class="font-serif text-3xl sm:text-4xl font-semibold text-ink">
+                <span class="stat-num" data-target="98">0</span>%
+              </div>
+              <p class="mt-1 text-xs text-sage" data-i18n="stat2_label">Happy Explorers</p>
+            </div>
+            <div>
+              <div class="font-serif text-3xl sm:text-4xl font-semibold text-ink">
+                24/7
+              </div>
+              <p class="mt-1 text-xs text-sage" data-i18n="stat3_label">Expert Support</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Tall Rounded Visual Showcase Card with Interactive Hotspots & 3D Tilt -->
+        <div class="lg:col-span-6 scroll-fade-up">
+          <div id="showcase-tilt-card"
+               data-cursor="Explore"
+               class="tilt-card relative h-[470px] sm:h-[560px] rounded-[28px] overflow-hidden shadow-[0_26px_65px_-20px_rgba(20,24,20,0.22)] cursor-pointer group">
+
+            <img src="assets/highlands.jpg"
+                 onerror="this.src='https://placehold.co/900x1100/3f5e2a/ffffff?text=Emerald+Highlands'"
+                 alt="Sweeping Green Coastal Hills"
+                 class="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105" />
+
+            <!-- Soft Glare Overlay -->
+            <div class="tilt-glare absolute inset-0"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10"></div>
+
+            <!-- Top-Left Country Flag Pill (Australia) -->
+            <div class="absolute top-5 left-5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-ink text-xs font-semibold shadow-md">
+              <span class="text-sm leading-none">🇦🇺</span>
+              <span>Australia</span>
+            </div>
+
+            <!-- Top-Right Frosted Glass Category Pill (Beach) -->
+            <div class="absolute top-5 right-5 px-4 py-1.5 rounded-full bg-white/25 backdrop-blur-md border border-white/40 text-white text-xs font-medium">
+              Beach
+            </div>
+
+            <!-- Interactive Scenic Hotspot Pin 1 -->
+            <div class="absolute top-[46%] left-[34%] z-20 group/pin">
+              <button onclick="openBookingModal(0)"
+                      aria-label="View Summit Trail Point"
+                      class="hotspot-ring relative w-7 h-7 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-lg">
+                <span class="w-2 h-2 rounded-full bg-moss"></span>
+              </button>
+              <div class="pointer-events-none opacity-0 group-hover/pin:opacity-100 transition-all duration-300 translate-y-2 group-hover/pin:translate-y-0 absolute left-9 -top-3 w-48 p-3 rounded-2xl bg-white/95 backdrop-blur-md text-ink shadow-xl">
+                <p class="text-[11px] font-semibold">Panorama Ridge — 640m</p>
+                <p class="text-[10px] text-sage mt-0.5">Golden-hour private picnic & coastal lookout.</p>
+              </div>
+            </div>
+
+            <!-- Interactive Scenic Hotspot Pin 2 -->
+            <div class="absolute bottom-[28%] right-[26%] z-20 group/pin">
+              <button onclick="openBookingModal(3)"
+                      aria-label="View Valley Eco Camp"
+                      class="hotspot-ring relative w-7 h-7 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-lg">
+                <span class="w-2 h-2 rounded-full bg-moss"></span>
+              </button>
+              <div class="pointer-events-none opacity-0 group-hover/pin:opacity-100 transition-all duration-300 translate-y-2 group-hover/pin:translate-y-0 absolute right-9 -top-3 w-48 p-3 rounded-2xl bg-white/95 backdrop-blur-md text-ink shadow-xl">
+                <p class="text-[11px] font-semibold">Emerald Cove Sanctuary</p>
+                <p class="text-[10px] text-sage mt-0.5">Guided reef snorkeling & eco-catamaran anchorage.</p>
+              </div>
+            </div>
+
+            <!-- Bottom Caption Bar inside Showcase Card -->
+            <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between text-white">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.2em] text-white/75">Signature Expedition</p>
+                <h3 class="font-serif text-2xl sm:text-3xl font-normal mt-0.5">Whitsunday Highland & Reef</h3>
+              </div>
+              <button onclick="openBookingModal(0)"
+                      class="w-11 h-11 rounded-full bg-white text-ink flex items-center justify-center hover:bg-moss hover:text-white transition-colors shadow-lg">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
+                </svg>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. EDITORIAL CTA BANNER & CLEAN LUXURY FOOTER
+         ========================================================= -->
+    <section class="mt-28 sm:mt-36 px-2 sm:px-6 scroll-fade-up">
+      <div class="relative rounded-[28px] overflow-hidden bg-surface border border-line px-6 py-14 sm:px-14 sm:py-20 text-center">
+        <div class="max-w-2xl mx-auto">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white border border-line text-[11px] font-semibold uppercase tracking-[0.18em] text-moss">
+            2026 / 2027 Private Departures
+          </span>
+          <h2 class="mt-5 font-serif text-[34px] sm:text-[50px] text-ink leading-[1.08] font-normal" data-i18n="cta_banner_title">
+            Ready to Wander Where Silence Speaks?
+          </h2>
+          <p class="mt-4 text-sm sm:text-[15px] text-sage leading-relaxed" data-i18n="cta_banner_sub">
+            Every itinerary is crafted from scratch around light, season, and your pace of discovery. Speak with our nature curators today.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <button onclick="openConciergeModal()"
+                    class="magnetic-btn px-7 py-3.5 rounded-full bg-ink hover:bg-moss text-white text-xs font-semibold uppercase tracking-[0.12em] transition-colors shadow-lg"
+                    data-i18n="cta_banner_btn">
+              Design My Journey
+            </button>
+            <a href="#destinations"
+               class="px-7 py-3.5 rounded-full bg-white hover:bg-ink hover:text-white border border-line text-ink text-xs font-semibold uppercase tracking-[0.12em] transition-colors">
+              Explore All 6 Trails
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="about-footer" class="mt-20 pt-12 border-t border-line px-2 sm:px-6 text-sage">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12">
+        <div class="md:col-span-5">
+          <a href="#" class="inline-flex items-start text-ink">
+            <span class="font-serif text-3xl font-semibold tracking-tight">Discver</span>
+            <span class="text-fern text-xl ml-0.5">*</span>
+          </a>
+          <p class="mt-3 text-xs sm:text-[13px] leading-relaxed max-w-sm">
+            Bespoke low-impact expeditions across coastal cliffs, alpine lakes, and untouched archipelagos worldwide.
+          </p>
+        </div>
+
+        <div class="md:col-span-2 space-y-2 text-xs">
+          <p class="font-semibold text-ink uppercase tracking-wider mb-3">Destinations</p>
+          <button onclick="selectLandscape('Highland Hills')" class="block hover:text-ink">Scottish & Faroe Cliffs</button>
+          <button onclick="selectLandscape('Alpine Lakes')" class="block hover:text-ink">Swiss Alpine Lakes</button>
+          <button onclick="selectLandscape('Coastal & Beach')" class="block hover:text-ink">Indonesian Archipelagos</button>
+          <button onclick="selectLandscape('Waterfalls')" class="block hover:text-ink">South American Tepuis</button>
+        </div>
+
+        <div class="md:col-span-2 space-y-2 text-xs">
+          <p class="font-semibold text-ink uppercase tracking-wider mb-3">Company</p>
+          <a href="#elevate" class="block hover:text-ink">Our Philosophy</a>
+          <a href="#destinations" class="block hover:text-ink">Eco-Charter Fleet</a>
+          <button onclick="openConciergeModal()" class="block hover:text-ink">Private Concierge</button>
+        </div>
+
+        <div class="md:col-span-3 text-xs">
+          <p class="font-semibold text-ink uppercase tracking-wider mb-3">Field Dispatch</p>
+          <form onsubmit="handleNewsletter(event)" class="flex items-center gap-2 p-1 rounded-full border border-line bg-surface">
+            <input id="newsletter-email"
+                   type="email"
+                   required
+                   placeholder="Your email address"
+                   class="w-full bg-transparent px-3.5 py-2 text-xs text-ink focus:outline-none" />
+            <button type="submit"
+                    class="px-4 py-2 rounded-full bg-ink text-white text-[11px] font-semibold hover:bg-moss transition-colors shrink-0">
+              Join
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="py-6 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px]">
+        <p>© 2026 Discver* Luxury Nature Expeditions. Crafted with editorial precision.</p>
+        <div class="flex items-center gap-5">
+          <button onclick="toggleLanguage()" class="hover:text-ink">Language: EN / ID</button>
+          <a href="#hero-section" class="hover:text-ink">Back to Top ↑</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       INTERACTIVE BOOKING & ITINERARY MODAL
+       ========================================================= -->
+  <div id="booking-modal" class="fixed inset-0 z-[95] hidden items-center justify-center p-4">
+    <div onclick="closeBookingModal()" class="absolute inset-0 bg-ink/55 backdrop-blur-sm"></div>
+
+    <div class="relative z-10 w-full max-w-xl bg-white rounded-[28px] overflow-hidden shadow-2xl border border-line animate-[fadeIn_0.3s_ease]">
+      <!-- Modal Header Photo -->
+      <div class="relative h-52 sm:h-60 w-full">
+        <img id="modal-dest-img"
+             src=""
+             onerror="this.src='https://placehold.co/800x450/354f2b/ffffff?text=Discver+Expedition'"
+             alt="Selected Destination"
+             class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+
+        <button onclick="closeBookingModal()"
+                aria-label="Close Modal"
+                class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/45 hover:bg-black text-white flex items-center justify-center backdrop-blur-md transition-colors">
+          ✕
+        </button>
+
+        <div class="absolute bottom-4 left-6 right-6 text-white">
+          <div class="flex items-center gap-2 text-xs">
+            <span id="modal-dest-country" class="px-2.5 py-0.5 rounded-full bg-white text-ink font-semibold"></span>
+            <span id="modal-dest-rating" class="px-2.5 py-0.5 rounded-full bg-black/45 backdrop-blur-md text-[#FACC15] font-semibold"></span>
+          </div>
+          <h3 id="modal-dest-title" class="font-serif text-2xl sm:text-3xl mt-1.5"></h3>
+        </div>
+      </div>
+
+      <!-- Modal Form Body -->
+      <form id="booking-form" onsubmit="submitBookingForm(event)" class="p-6 sm:p-7 space-y-4">
+        <p id="modal-dest-desc" class="text-xs sm:text-[13px] text-sage leading-relaxed"></p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-sage mb-1">Preferred Date</label>
+            <input id="modal-date-input"
+                   type="date"
+                   required
+                   class="w-full px-3.5 py-2.5 rounded-xl border border-line text-xs font-medium text-ink focus:outline-none focus:border-ink" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-sage mb-1">Explorers</label>
+            <div class="flex items-center justify-between px-3 py-2 rounded-xl border border-line">
+              <button type="button" onclick="adjustGuests(-1)" class="w-6 h-6 rounded-full bg-surface hover:bg-ink hover:text-white text-xs font-bold transition-colors">−</button>
+              <span id="modal-guest-count" class="text-xs font-semibold text-ink">2 Guests</span>
+              <button type="button" onclick="adjustGuests(1)" class="w-6 h-6 rounded-full bg-surface hover:bg-ink hover:text-white text-xs font-bold transition-colors">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-sage mb-1">Full Name & Email</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input type="text" required placeholder="Your full name" class="w-full px-3.5 py-2.5 rounded-xl border border-line text-xs text-ink focus:outline-none focus:border-ink" />
+            <input type="email" required placeholder="you@domain.com" class="w-full px-3.5 py-2.5 rounded-xl border border-line text-xs text-ink focus:outline-none focus:border-ink" />
+          </div>
+        </div>
+
+        <!-- Price Breakdown & Confirm CTA -->
+        <div class="pt-3 border-t border-line flex items-center justify-between">
+          <div>
+            <span class="text-[11px] text-sage block">Estimated All-Inclusive Total</span>
+            <span id="modal-total-price" class="font-serif text-2xl sm:text-3xl font-semibold text-ink">$680</span>
+          </div>
+          <button type="submit"
+                  class="px-6 py-3 rounded-full bg-ink hover:bg-moss text-white text-xs font-semibold uppercase tracking-wider transition-colors shadow-md">
+            Confirm Reservation →
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       LET'S TALK CONCIERGE MODAL
+       ========================================================= -->
+  <div id="concierge-modal" class="fixed inset-0 z-[95] hidden items-center justify-center p-4">
+    <div onclick="closeConciergeModal()" class="absolute inset-0 bg-ink/55 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-md bg-white rounded-[28px] p-7 sm:p-8 shadow-2xl border border-line">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-surface text-[11px] font-semibold text-moss">Private Trip Designer</span>
+        <button onclick="closeConciergeModal()" class="w-8 h-8 rounded-full bg-surface hover:bg-ink hover:text-white text-xs transition-colors">✕</button>
+      </div>
+      <h3 class="font-serif text-3xl text-ink mt-3">Let's Craft Your Expedition</h3>
+      <p class="text-xs text-sage mt-1.5 leading-relaxed">Tell our expedition architects what kind of wilderness speaks to you, and we will prepare a bespoke lookbook within 24 hours.</p>
+
+      <form onsubmit="submitConciergeForm(event)" class="mt-5 space-y-3.5">
+        <input type="text" required placeholder="Your Name" class="w-full px-4 py-2.5 rounded-xl border border-line text-xs focus:outline-none focus:border-ink" />
+        <input type="email" required placeholder="Email or WhatsApp" class="w-full px-4 py-2.5 rounded-xl border border-line text-xs focus:outline-none focus:border-ink" />
+        <textarea rows="3" required placeholder="Dream destination, preferred season, or pace..." class="w-full px-4 py-2.5 rounded-xl border border-line text-xs focus:outline-none focus:border-ink"></textarea>
+        <button type="submit" class="w-full py-3 rounded-full bg-ink hover:bg-moss text-white text-xs font-semibold uppercase tracking-wider transition-colors">
+          Request Custom Lookbook
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION DATA, PARALLAX, SLIDER & INTERACTIVITY LOGIC
+       ========================================================= -->
+  <script>
+    // =========================================================
+    // 1. HERO SCENES DATA (WITH SCULPTED FOREGROUND RIDGE MASKS)
+    // =========================================================
+    const heroSlides = [
+      {
+        word: 'DISCOVER',
+        location: 'Skye Highland Cliffs, Scotland',
+        bg: 'assets/nature.jpg',
+        thumb: 'assets/nature.jpg',
+        // Sculpted SVG path allowing the green highland ridge to rise directly over C-O-V-E
+        ridgeMask: 'M -80,1040 L -80,450 C 120,415 310,340 490,275 C 640,220 795,152 955,118 C 1035,102 1125,135 1215,178 C 1275,208 1315,310 1355,445 C 1425,650 1515,790 1680,865 L 1680,1040 Z'
+      },
+      {
+        word: 'DISCOVER',
+        location: 'Pragser Emerald Valley, Dolomites',
+        bg: 'assets/lake.jpg',
+        thumb: 'assets/lake.jpg',
+        ridgeMask: 'M -80,1040 L -80,185 C 130,205 290,265 460,315 C 640,360 880,320 1090,210 C 1260,130 1450,115 1680,145 L 1680,1040 Z'
+      },
+      {
+        word: 'DISCOVER',
+        location: 'Sunlit Highland Meadows, Alps',
+        bg: 'assets/1469474968028-56623f02e42e.webp',
+        thumb: 'assets/1469474968028-56623f02e42e.webp',
+        ridgeMask: 'M -80,1040 L -80,310 C 180,220 390,145 595,165 C 790,185 960,265 1170,215 C 1340,175 1510,140 1680,190 L 1680,1040 Z'
+      },
+      {
+        word: 'DISCOVER',
+        location: 'Canaima Mist Falls, Highlands',
+        bg: 'assets/1432405972618-c60b0225b8f9.webp',
+        thumb: 'assets/1432405972618-c60b0225b8f9.webp',
+        ridgeMask: 'M -80,1040 L -80,290 C 140,250 350,180 560,155 C 770,135 980,225 1190,240 C 1380,250 1520,185 1680,175 L 1680,1040 Z'
+      }
+    ];
+
+    // =========================================================
+    // 2. CURATED RECOMMENDED DESTINATIONS DATA (6 RICH CARDS)
+    // =========================================================
+    const destinationsData = [
+      {
+        id: 0,
+        titleEn: 'Sunset Cruise in Whitehaven Beach',
+        titleId: 'Pelayaran Senja di Pantai Whitehaven',
+        descEn: "Discover a new way to travel that's fun, easy, and stress-free with private coastal sailing.",
+        descId: 'Nikmati cara baru menjelajah pantai pasir putih dengan kapal katamaran pribadi yang tenang.',
+        country: 'Australia',
+        flag: '🇦🇺',
+        rating: '4.5',
+        category: 'Coastal & Beach',
+        price: 340,
+        img: 'assets/1506744038136-46273834b3fb.webp'
+      },
+      {
+        id: 1,
+        titleEn: 'Picnic on Lake Lucerne Swiss',
+        titleId: 'Piknik Eksklusif di Danau Lucerne Swiss',
+        descEn: "Discover a new way to travel that's fun, easy, and stress-free amid emerald alpine peaks.",
+        descId: 'Bersantai di tepi danau zamrud dikelilingi pegunungan Alpen Swiss yang memukau.',
+        country: 'Switzerland',
+        flag: '🇨🇭',
+        rating: '4.8',
+        category: 'Alpine Lakes',
+        price: 420,
+        img: 'assets/1527668752968-14dc70a27c95.webp'
+      },
+      {
+        id: 2,
+        titleEn: 'Tour the Angel Falls Waterfall',
+        titleId: 'Ekspedisi Air Terjun Angel Falls',
+        descEn: "Discover a new way to travel that's fun, easy, and stress-free deep inside misty tepuis.",
+        descId: 'Jelajahi keajaiban air terjun tertinggi dunia di tengah lembah hijau tropis yang magis.',
+        country: 'Venezuela',
+        flag: '🇻🇪',
+        rating: '4.7',
+        category: 'Waterfalls',
+        price: 510,
+        img: 'assets/1432405972618-c60b0225b8f9.webp'
+      },
+      {
+        id: 3,
+        titleEn: 'Emerald Hills of Sumba Island',
+        titleId: 'Bukit Zamrud Pulau Sumba',
+        descEn: "Discover a new way to travel that's fun, easy, and stress-free across untouched savannas.",
+        descId: 'Saksikan hamparan bukit sabana hijau bergelombang menuju garis pantai tersembunyi.',
+        country: 'Indonesia',
+        flag: '🇮🇩',
+        rating: '4.9',
+        category: 'Highland Hills',
+        price: 290,
+        img: 'assets/highlands.jpg'
+      },
+      {
+        id: 4,
+        titleEn: 'Faroe Islands Dramatic Cliffs',
+        titleId: 'Tebing Dramatis Kepulauan Faroe',
+        descEn: "Discover a new way to travel that's fun, easy, and stress-free on Nordic ocean ridges.",
+        descId: 'Susuri punggung bukit hijau dramatis yang berpadu langsung dengan samudra Atlantik Utara.',
+        country: 'Denmark',
+        flag: '🇫🇴',
+        rating: '4.9',
+        category: 'Highland Hills',
+        price: 580,
+        img: 'assets/nature.jpg'
+      },
+      {
+        id: 5,
+        titleEn: 'Nusa Penida Coastal Ridge',
+        titleId: 'Punggung Bukit Pesisir Nusa Penida',
+        descEn: "Discover a new way to travel that's fun, easy, and stress-free with turquoise reef views.",
+        descId: 'Eksplorasi tebing karang hijau ikonik dengan panorama laut biru jernih dan terumbu alami.',
+        country: 'Indonesia',
+        flag: '🇮🇩',
+        rating: '4.8',
+        category: 'Coastal & Beach',
+        price: 260,
+        img: 'assets/1537996194471-e657df975ab4.webp'
+      }
+    ];
+
+    // =========================================================
+    // 3. BILINGUAL DICTIONARY (EN DEFAULT TO MATCH REFERENCE, ID TOGGLE)
+    // =========================================================
+    const translations = {
+      en: {
+        nav_dest: 'Destination',
+        nav_pack: 'Package',
+        nav_price: 'Pricing',
+        nav_about: 'About Us',
+        nav_talk: "Let's Talk",
+        drawer_explore: 'Curated Navigation',
+        hero_blurb: 'Discover beautiful landscapes and connect deeply with nature on our guided journeys. Take in breathtaking scenery and enjoy peaceful moments in the wild.',
+        tag_eco: 'Eco Tour',
+        tag_wild: 'Wilderness',
+        tag_guided: 'Guided',
+        hero_h1_1: 'EXPLORE THE',
+        hero_h1_2: 'BEAUTY OF NATURE',
+        hero_h1_3: 'LIKE NEVER BEFORE',
+        hero_cta: 'START YOUR JOURNEY',
+        scroll_now: 'Scroll Now',
+        search_city: 'City or address',
+        search_dates: 'Add Dates',
+        search_landscape: 'Landscape Type',
+        rec_title: 'Recommended Destination',
+        booking_now: 'Booking Now',
+        elevate_title: 'Elevate Your Adventures',
+        elevate_desc: 'We are a travel agency that specializes in customizing trips according to your preferences, needs, and desires.',
+        feat1_title: 'Diving and Snorkeling',
+        feat1_desc: 'The travel package includes lending services for diving and snorkeling equipment.',
+        feat2_title: 'Professional Tour Guide',
+        feat2_desc: 'A professional tour guide is someone who can make your travel experience more enjoyable.',
+        stat1_label: 'Curated Trails',
+        stat2_label: 'Happy Explorers',
+        stat3_label: 'Expert Support',
+        cta_banner_title: 'Ready to Wander Where Silence Speaks?',
+        cta_banner_sub: 'Every itinerary is crafted from scratch around light, season, and your pace of discovery. Speak with our nature curators today.',
+        cta_banner_btn: 'Design My Journey'
+      },
+      id: {
+        nav_dest: 'Destinasi',
+        nav_pack: 'Paket Wisata',
+        nav_price: 'Harga',
+        nav_about: 'Tentang Kami',
+        nav_talk: 'Hubungi Kami',
+        drawer_explore: 'Navigasi Ekspedisi',
+        hero_blurb: 'Temukan bentang alam memukau dan menyatu lebih dalam bersama alam lewat perjalanan terpandu kami. Nikmati panorama megah serta ketenangan sejati di alam bebas.',
+        tag_eco: 'Tur Eko',
+        tag_wild: 'Alam Liar',
+        tag_guided: 'Terpandu',
+        hero_h1_1: 'JELAJAHI',
+        hero_h1_2: 'KEINDAHAN ALAM',
+        hero_h1_3: 'YANG BELUM PERNAH ADA',
+        hero_cta: 'MULAI PERJALANANMU',
+        scroll_now: 'Gulir ke Bawah',
+        search_city: 'Kota atau destinasi',
+        search_dates: 'Pilih Tanggal',
+        search_landscape: 'Tipe Bentang Alam',
+        rec_title: 'Rekomendasi Destinasi',
+        booking_now: 'Pesan Sekarang',
+        elevate_title: 'Tingkatkan Petualangan Anda',
+        elevate_desc: 'Kami adalah agensi perjalanan eksklusif yang merancang setiap rute sesuai preferensi, kebutuhan, dan impian eksplorasi Anda.',
+        feat1_title: 'Selam & Snorkeling',
+        feat1_desc: 'Paket perjalanan sudah termasuk layanan peminjaman perlengkapan selam dan snorkeling lengkap.',
+        feat2_title: 'Pemandu Tur Profesional',
+        feat2_desc: 'Pemandu berpengalaman siap menjadikan setiap momen eksplorasi Anda jauh lebih aman dan berkesan.',
+        stat1_label: 'Jalur Kurasi',
+        stat2_label: 'Penjelajah Puas',
+        stat3_label: 'Dukungan Ahli',
+        cta_banner_title: 'Siap Menjelajah ke Tempat Sunyi Berbicara?',
+        cta_banner_sub: 'Setiap rencana perjalanan dirancang khusus mengikuti cahaya terbaik, musim, dan ritme santai Anda.',
+        cta_banner_btn: 'Rancang Perjalanan Saya'
+      }
+    };
+
+    // =========================================================
+    // 4. APPLICATION STATE
+    // =========================================================
+    let currentLang = 'en';
+    let currentSlideIndex = 0;
+    let selectedLandscapeFilter = 'All Landscapes';
+    let searchQueryText = '';
+    let activeModalDest = destinationsData[0];
+    let modalGuestCount = 2;
+
+    // =========================================================
+    // 5. HERO SLIDER & MINI-THUMBNAIL RENDERING
+    // =========================================================
+    function renderHeroControls() {
+      // Progress dashes (— — — —)
+      const dashesEl = document.getElementById('hero-dashes');
+      dashesEl.innerHTML = heroSlides.map((_, idx) => `
+        <button onclick="goToHeroSlide(${idx})"
+                aria-label="Slide ${idx + 1}"
+                class="h-[2.5px] rounded-full transition-all duration-500 ${
+                  idx === currentSlideIndex ? 'w-7 bg-white' : 'w-3.5 bg-white/35 hover:bg-white/60'
+                }"></button>
+      `).join('');
+
+      // 3 Mini-thumbnails inside bottom-right floating preview card
+      const miniThumbsEl = document.getElementById('hero-mini-thumbs');
+      miniThumbsEl.innerHTML = heroSlides.slice(0, 3).map((slide, idx) => `
+        <button onclick="goToHeroSlide(${idx})"
+                aria-label="Preview Scene ${idx + 1}"
+                class="w-10 h-7 lg:w-12 lg:h-8 rounded-lg overflow-hidden border transition-all duration-300 ${
+                  idx === currentSlideIndex
+                    ? 'border-white scale-105 shadow-md'
+                    : 'border-white/30 opacity-65 hover:opacity-100'
+                }">
+          <img src="${slide.thumb}"
+               onerror="this.src='https://placehold.co/120x80/354f2b/ffffff?text=${idx + 1}'"
+               alt="Thumb ${idx + 1}"
+               class="w-full h-full object-cover" />
+        </button>
+      `).join('');
+
+      // Preview card main thumbnail shows the next scenic view
+      const nextIdx = (currentSlideIndex + 1) % heroSlides.length;
+      const previewImg = document.getElementById('hero-preview-card-img');
+      if (previewImg) {
+        previewImg.src = heroSlides[nextIdx].bg;
+      }
+    }
+
+    function goToHeroSlide(index) {
+      currentSlideIndex = (index + heroSlides.length) % heroSlides.length;
+      const slide = heroSlides[currentSlideIndex];
+
+      const svgEl = document.getElementById('hero-parallax-svg');
+      const bgImg = document.getElementById('hero-bg-img');
+      const fgImg = document.getElementById('hero-fg-img');
+      const maskPath = document.getElementById('ridge-mask-path');
+      const locBadge = document.getElementById('hero-location-badge');
+
+      // Cinematic brief fade/scale transition
+      svgEl.style.opacity = '0.72';
+      setTimeout(() => {
+        bgImg.setAttribute('href', slide.bg);
+        fgImg.setAttribute('href', slide.bg);
+        maskPath.setAttribute('d', slide.ridgeMask);
+        locBadge.textContent = slide.location;
+        svgEl.style.opacity = '1';
+      }, 210);
+
+      renderHeroControls();
+    }
+
+    function changeHeroSlide(step) {
+      goToHeroSlide(currentSlideIndex + step);
+    }
+
+    // =========================================================
+    // 6. MULTI-PLANE MOUSE & SCROLL 3D PARALLAX IN HERO
+    // =========================================================
+    let targetMouseX = 0;
+    let targetMouseY = 0;
+    let currentMouseX = 0;
+    let currentMouseY = 0;
+
+    const heroSection = document.getElementById('hero-section');
+    const layerBg = document.getElementById('layer-bg');
+    const layerTitle = document.getElementById('layer-title');
+    const layerFg = document.getElementById('layer-fg');
+
+    heroSection.addEventListener('mousemove', (e) => {
+      const rect = heroSection.getBoundingClientRect();
+      // Normalized -0.5 to +0.5
+      targetMouseX = ((e.clientX - rect.left) / rect.width) - 0.5;
+      targetMouseY = ((e.clientY - rect.top) / rect.height) - 0.5;
+    });
+
+    heroSection.addEventListener('mouseleave', () => {
+      targetMouseX = 0;
+      targetMouseY = 0;
+    });
+
+    function animateParallaxLoop() {
+      currentMouseX += (targetMouseX - currentMouseX) * 0.08;
+      currentMouseY += (targetMouseY - currentMouseY) * 0.08;
+
+      const scrollOffset = Math.min(window.scrollY, 850);
+
+      // Plane 1 (Sky & Distant Sea): gentle counter-drift
+      const bgX = currentMouseX * -16;
+      const bgY = currentMouseY * -10 + scrollOffset * 0.08;
+      layerBg.setAttribute('transform', `translate(${bgX.toFixed(2)}, ${bgY.toFixed(2)}) scale(1.03)`);
+
+      // Plane 3 ('DISCOVER' Giant Display Text): moves noticeably in opposite horizontal plane & sinks behind mountain as you scroll!
+      const titleX = currentMouseX * 34;
+      const titleY = currentMouseY * 22 + scrollOffset * 0.28;
+      layerTitle.setAttribute('transform', `translate(${titleX.toFixed(2)}, ${titleY.toFixed(2)})`);
+
+      // Plane 4 (Foreground Cliff Ridge): stronger foreground parallax creating authentic 3D depth separation
+      const fgX = currentMouseX * -32;
+      const fgY = currentMouseY * -18 - scrollOffset * 0.04;
+      layerFg.setAttribute('transform', `translate(${fgX.toFixed(2)}, ${fgY.toFixed(2)}) scale(1.045)`);
+
+      requestAnimationFrame(animateParallaxLoop);
+    }
+
+    // =========================================================
+    // 7. DESTINATION CARDS RENDERING + 3D PERSPECTIVE TILT
+    // =========================================================
+    function renderDestinations() {
+      const track = document.getElementById('destinations-track');
+      const bookingLabel = translations[currentLang].booking_now;
+
+      const filtered = destinationsData.filter((item) => {
+        const matchesCategory =
+          selectedLandscapeFilter === 'All Landscapes' || item.category === selectedLandscapeFilter;
+        const q = searchQueryText.trim().toLowerCase();
+        const title = (currentLang === 'en' ? item.titleEn : item.titleId).toLowerCase();
+        const matchesText =
+          !q ||
+          title.includes(q) ||
+          item.country.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q);
+        return matchesCategory && matchesText;
+      });
+
+      // Update active filter badge visibility
+      const filterBar = document.getElementById('active-filter-bar');
+      const filterBadge = document.getElementById('active-filter-badge');
+      if (selectedLandscapeFilter !== 'All Landscapes' || searchQueryText.trim() !== '') {
+        filterBar.classList.remove('hidden');
+        filterBar.classList.add('flex');
+        filterBadge.textContent = `${selectedLandscapeFilter}${searchQueryText ? ' • "' + searchQueryText + '"' : ''} (${filtered.length})`;
+      } else {
+        filterBar.classList.add('hidden');
+        filterBar.classList.remove('flex');
+      }
+
+      if (filtered.length === 0) {
+        track.innerHTML = `
+          <div class="w-full py-14 text-center bg-surface rounded-3xl border border-line">
+            <p class="font-serif text-2xl text-ink">No matching trails found</p>
+            <p class="text-xs text-sage mt-1">Try resetting your search filters to explore all curated destinations.</p>
+            <button onclick="resetAllFilters()" class="mt-4 px-5 py-2 rounded-full bg-ink text-white text-xs font-semibold">Show All Destinations</button>
+          </div>
+        `;
+        return;
+      }
+
+      track.innerHTML = filtered.map((dest) => {
+        const title = currentLang === 'en' ? dest.titleEn : dest.titleId;
+        const desc = currentLang === 'en' ? dest.descEn : dest.descId;
+        return `
+          <article onclick="openBookingModal(${dest.id})"
+                   data-cursor="Explore"
+                   class="tilt-card snap-start shrink-0 w-[285px] sm:w-[305px] lg:w-[calc(25%-18px)] min-w-[275px] bg-white rounded-[24px] p-3 border border-line/90 shadow-[0_12px_34px_-18px_rgba(20,24,20,0.14)] hover:shadow-[0_24px_48px_-18px_rgba(20,24,20,0.22)] cursor-pointer group relative overflow-hidden flex flex-col justify-between">
+            <div class="tilt-glare absolute inset-0 z-20 rounded-[24px]"></div>
+
+            <div>
+              <!-- Rounded Landscape Photo -->
+              <div class="relative h-[196px] w-full rounded-[18px] overflow-hidden bg-surface">
+                <img src="${dest.img}"
+                     onerror="this.src='https://placehold.co/600x420/3b532c/ffffff?text=${encodeURIComponent(dest.country)}'"
+                     alt="${title}"
+                     class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10"></div>
+
+                <!-- Top-Right White Pill Badge with Country Flag + Name -->
+                <div class="absolute top-3 right-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-ink text-[11px] font-semibold shadow-sm">
+                  <span>${dest.flag}</span>
+                  <span>${dest.country}</span>
+                </div>
+
+                <!-- Bottom-Left Frosted Star Rating Badge -->
+                <div class="absolute bottom-3 left-3 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-black/35 backdrop-blur-md text-white text-[11px] font-medium">
+                  <span class="text-[#FBBF24]">★</span>
+                  <span>${dest.rating}</span>
+                </div>
+              </div>
+
+              <!-- Title & Short Two-Line Description -->
+              <div class="px-2 pt-4 pb-3">
+                <h3 class="text-[17px] font-semibold text-ink leading-[1.32] tracking-[-0.01em] line-clamp-2 group-hover:text-moss transition-colors">
+                  ${title}
+                </h3>
+                <p class="mt-2 text-[12px] text-sage leading-[1.55] line-clamp-2">
+                  ${desc}
+                </p>
+              </div>
+            </div>
+
+            <!-- Card Footer: Booking Now + Animated Arrow -->
+            <div class="px-2 pt-3 pb-1 border-t border-line/80 flex items-center justify-between text-[12px] font-semibold text-ink">
+              <span class="group-hover:text-moss transition-colors">${bookingLabel}</span>
+              <span class="inline-flex items-center gap-1.5 text-ink/80 group-hover:text-moss group-hover:translate-x-1 transition-all duration-300">
+                <span class="text-[11px] font-normal text-sage">$${dest.price}</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5l5 5-5 5" />
+                </svg>
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      attach3DTiltListeners();
+    }
+
+    function scrollCarousel(direction) {
+      const track = document.getElementById('destinations-track');
+      const cardWidth = 325;
+      track.scrollBy({ left: direction * cardWidth, behavior: 'smooth' });
+    }
+
+    // =========================================================
+    // 8. 3D PERSPECTIVE CARD TILT & GLARE INTERACTION
+    // =========================================================
+    function attach3DTiltListeners() {
+      const cards = document.querySelectorAll('.tilt-card');
+      cards.forEach((card) => {
+        card.onmousemove = (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const pctX = (x / rect.width) - 0.5;
+          const pctY = (y / rect.height) - 0.5;
+
+          const rotateY = pctX * 8;
+          const rotateX = pctY * -8;
+
+          card.style.transform = `perspective(950px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
+          card.style.setProperty('--glare-x', `${(x / rect.width) * 100}%`);
+          card.style.setProperty('--glare-y', `${(y / rect.height) * 100}%`);
+        };
+
+        card.onmouseleave = () => {
+          card.style.transform = 'perspective(950px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        };
+      });
+    }
+
+    // =========================================================
+    // 9. SEARCH & FILTER BAR CONTROLS
+    // =========================================================
+    function toggleLocationSuggestions(show) {
+      const box = document.getElementById('location-suggestions');
+      if (show) {
+        closeAllPopoversExcept('location-suggestions');
+        box.classList.remove('hidden');
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
+    function selectQuickLocation(loc) {
+      const input = document.getElementById('search-location-input');
+      input.value = loc;
+      searchQueryText = loc;
+      toggleLocationSuggestions(false);
+      renderDestinations();
+    }
+
+    function handleLiveSearchInput() {
+      const input = document.getElementById('search-location-input');
+      searchQueryText = input.value;
+      renderDestinations();
+    }
+
+    function toggleDatePopover() {
+      const pop = document.getElementById('date-popover');
+      const isHidden = pop.classList.contains('hidden');
+      closeAllPopoversExcept('date-popover');
+      pop.classList.toggle('hidden', !isHidden);
+    }
+
+    function setQuickDate(label) {
+      document.getElementById('selected-date-label').textContent = label;
+      document.getElementById('date-popover').classList.add('hidden');
+      showToast(`Dates set: ${label}`);
+    }
+
+    function toggleLandscapeDropdown() {
+      const menu = document.getElementById('landscape-dropdown');
+      const chev = document.getElementById('landscape-chevron');
+      const isHidden = menu.classList.contains('hidden');
+      closeAllPopoversExcept('landscape-dropdown');
+      menu.classList.toggle('hidden', !isHidden);
+      chev.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    function selectLandscape(type) {
+      selectedLandscapeFilter = type;
+      document.getElementById('selected-landscape-label').textContent = type;
+      document.getElementById('landscape-dropdown').classList.add('hidden');
+      document.getElementById('landscape-chevron').style.transform = 'rotate(0deg)';
+      renderDestinations();
+    }
+
+    function filterByQuickTag(type) {
+      selectLandscape(type);
+      document.getElementById('destinations').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Filtered by ${type}`);
+    }
+
+    function executeDestinationSearch() {
+      closeAllPopoversExcept('');
+      renderDestinations();
+      document.getElementById('destinations').scrollIntoView({ behavior: 'smooth' });
+      showToast('Showing matching curated destinations');
+    }
+
+    function resetAllFilters() {
+      selectedLandscapeFilter = 'All Landscapes';
+      searchQueryText = '';
+      document.getElementById('search-location-input').value = '';
+      document.getElementById('selected-landscape-label').textContent =
+        translations[currentLang].search_landscape;
+      renderDestinations();
+    }
+
+    function closeAllPopoversExcept(keepId) {
+      ['location-suggestions', 'date-popover', 'landscape-dropdown'].forEach((id) => {
+        if (id !== keepId) {
+          document.getElementById(id)?.classList.add('hidden');
+        }
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      const searchSection = document.getElementById('search-bar-section');
+      if (searchSection && !searchSection.contains(e.target)) {
+        closeAllPopoversExcept('');
+      }
+    });
+
+    // =========================================================
+    // 10. BOOKING MODAL, MENU DRAWER & CONCIERGE LOGIC
+    // =========================================================
+    function openBookingModal(destId) {
+      activeModalDest = destinationsData.find((d) => d.id === destId) || destinationsData[0];
+      modalGuestCount = 2;
+
+      document.getElementById('modal-dest-img').src = activeModalDest.img;
+      document.getElementById('modal-dest-country').textContent = `${activeModalDest.flag} ${activeModalDest.country}`;
+      document.getElementById('modal-dest-rating').textContent = `★ ${activeModalDest.rating}`;
+      document.getElementById('modal-dest-title').textContent =
+        currentLang === 'en' ? activeModalDest.titleEn : activeModalDest.titleId;
+      document.getElementById('modal-dest-desc').textContent =
+        currentLang === 'en' ? activeModalDest.descEn : activeModalDest.descId;
+
+      // Default tomorrow's date if empty
+      const dateInput = document.getElementById('modal-date-input');
+      if (!dateInput.value) {
+        const nextMonth = new Date();
+        nextMonth.setDate(nextMonth.getDate() + 14);
+        dateInput.value = nextMonth.toISOString().split('T')[0];
+      }
+
+      updateModalPricing();
+      const modal = document.getElementById('booking-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function adjustGuests(delta) {
+      modalGuestCount = Math.max(1, Math.min(12, modalGuestCount + delta));
+      updateModalPricing();
+    }
+
+    function updateModalPricing() {
+      document.getElementById('modal-guest-count').textContent =
+        `${modalGuestCount} ${modalGuestCount === 1 ? 'Guest' : 'Guests'}`;
+      const total = activeModalDest.price * modalGuestCount;
+      document.getElementById('modal-total-price').textContent = `$${total.toLocaleString()}`;
+    }
+
+    function submitBookingForm(e) {
+      e.preventDefault();
+      closeBookingModal();
+      const title = currentLang === 'en' ? activeModalDest.titleEn : activeModalDest.titleId;
+      showToast(`Reservation confirmed for ${title} (${modalGuestCount} guests)!`);
+    }
+
+    function openConciergeModal() {
+      const modal = document.getElementById('concierge-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConciergeModal() {
+      const modal = document.getElementById('concierge-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitConciergeForm(e) {
+      e.preventDefault();
+      closeConciergeModal();
+      showToast('Thank you! Our expedition curator will reach out shortly.');
+    }
+
+    function handleNewsletter(e) {
+      e.preventDefault();
+      document.getElementById('newsletter-email').value = '';
+      showToast('Subscribed to Discver* Seasonal Field Dispatches!');
+    }
+
+    function toggleMenuDrawer(open) {
+      const drawer = document.getElementById('menu-drawer');
+      const backdrop = document.getElementById('menu-backdrop');
+      const panel = document.getElementById('menu-panel');
+
+      if (open) {
+        drawer.classList.remove('invisible', 'pointer-events-none');
+        requestAnimationFrame(() => {
+          backdrop.classList.remove('opacity-0');
+          backdrop.classList.add('opacity-100');
+          panel.classList.remove('translate-x-full');
+        });
+      } else {
+        backdrop.classList.remove('opacity-100');
+        backdrop.classList.add('opacity-0');
+        panel.classList.add('translate-x-full');
+        setTimeout(() => {
+          drawer.classList.add('invisible', 'pointer-events-none');
+        }, 480);
+      }
+    }
+
+    // =========================================================
+    // 11. LANGUAGE TOGGLE (EN / ID)
+    // =========================================================
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'id' : 'en';
+      const dict = translations[currentLang];
+
+      // Update text elements
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      // Update placeholders
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) el.setAttribute('placeholder', dict[key]);
+      });
+
+      // Animate EN / ID toggle pill knob
+      const knob = document.getElementById('lang-pill-knob');
+      const enLbl = document.getElementById('lang-label-en');
+      const idLbl = document.getElementById('lang-label-id');
+      const mobileBtn = document.getElementById('mobile-lang-btn');
+
+      if (currentLang === 'id') {
+        knob.style.transform = 'translateX(28px)';
+        enLbl.classList.replace('text-white', 'text-white/55');
+        idLbl.classList.replace('text-white/55', 'text-white');
+        if (mobileBtn) mobileBtn.textContent = 'ID';
+      } else {
+        knob.style.transform = 'translateX(0px)';
+        idLbl.classList.replace('text-white', 'text-white/55');
+        enLbl.classList.replace('text-white/55', 'text-white');
+        if (mobileBtn) mobileBtn.textContent = 'EN';
+      }
+
+      renderDestinations();
+      showToast(currentLang === 'id' ? 'Bahasa diubah ke Bahasa Indonesia' : 'Language switched to English');
+    }
+
+    // =========================================================
+    // 12. MAGNETIC BUTTONS, CUSTOM CURSOR & SCROLL REVEALS
+    // =========================================================
+    function initMagneticAndCursor() {
+      const cursor = document.getElementById('custom-cursor');
+      const cursorLabel = document.getElementById('cursor-label');
+
+      window.addEventListener('mousemove', (e) => {
+        cursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
+
+        const hoverCard = e.target.closest('[data-cursor="Explore"]');
+        if (hoverCard) {
+          cursor.classList.add('w-20', 'h-20', 'bg-ink/75', 'border-white/40');
+          cursor.classList.remove('w-8', 'h-8', 'bg-white/10');
+          cursorLabel.classList.remove('opacity-0', 'scale-75');
+          cursorLabel.classList.add('opacity-100', 'scale-100');
+        } else {
+          cursor.classList.remove('w-20', 'h-20', 'bg-ink/75', 'border-white/40');
+          cursor.classList.add('w-8', 'h-8', 'bg-white/10');
+          cursorLabel.classList.add('opacity-0', 'scale-75');
+          cursorLabel.classList.remove('opacity-100', 'scale-100');
+        }
+      });
+
+      // Magnetic pull on interactive buttons
+      document.querySelectorAll('.magnetic-btn').forEach((btn) => {
+        btn.addEventListener('mousemove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.24;
+          const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.24;
+          btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = 'translate(0px, 0px)';
+        });
+      });
+    }
+
+    function initScrollRevealsAndCounters() {
+      // Trigger hero headline reveal on initial load
+      setTimeout(() => {
+        document.getElementById('hero-section').classList.add('is-visible');
+      }, 150);
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+
+      document.querySelectorAll('.scroll-fade-up').forEach((el) => observer.observe(el));
+
+      // Stat counters animation
+      let statsAnimated = false;
+      const statsRow = document.getElementById('stats-counter-row');
+      const statsObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries[0].isIntersecting && !statsAnimated) {
+            statsAnimated = true;
+            document.querySelectorAll('.stat-num').forEach((numEl) => {
+              const target = parseInt(numEl.getAttribute('data-target'), 10);
+              let current = 0;
+              const step = Math.max(1, Math.ceil(target / 42));
+              const timer = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                  numEl.textContent = target;
+                  clearInterval(timer);
+                } else {
+                  numEl.textContent = current;
+                }
+              }, 28);
+            });
+          }
+        },
+        { threshold: 0.4 }
+      );
+      if (statsRow) statsObserver.observe(statsRow);
+
+      // Subtle sticky navbar border on scroll
+      window.addEventListener('scroll', () => {
+        const nav = document.getElementById('top-navbar');
+        if (window.scrollY > 24) {
+          nav.classList.replace('border-transparent', 'border-line');
+        } else {
+          nav.classList.replace('border-line', 'border-transparent');
+        }
+      });
+    }
+
+    // Toast feedback helper (replaces any browser alert)
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const label = document.getElementById('toast-message');
+      label.textContent = msg;
+      box.classList.remove('opacity-0', 'translate-y-4');
+      box.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-4');
+        box.classList.remove('opacity-100', 'translate-y-0');
+      }, 2900);
+    }
+
+    // =========================================================
+    // 13. INITIALIZE ON WINDOW LOAD
+    // =========================================================
+    window.onload = function () {
+      renderHeroControls();
+      renderDestinations();
+      attach3DTiltListeners();
+      initMagneticAndCursor();
+      initScrollRevealsAndCounters();
+      animateParallaxLoop();
+    };
+  </script>
+</body>
+</html>

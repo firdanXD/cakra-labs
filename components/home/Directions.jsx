@@ -4,7 +4,7 @@ export default function Directions() {
       id={"directions"}
       className={"scene drum-scene"}
       data-scene={"scroll-turned-drum"}
-      data-options={'{"hold":2.8,"phoneHold":1.5,"highlight":"accent","width":92,"depth":2.5}'}
+      data-options={'{"hold":2,"phoneHold":1.25,"highlight":"accent","width":92,"depth":2.5}'}
       aria-labelledby={"drum-title"}
     >
       <div className={"scene-stage"}>
@@ -164,31 +164,8 @@ export default function Directions() {
           </ol>
         </div>
         <div className={"drum-close"}>
-          <ol className={"drum-deal"} aria-label={"Jenis proyek pilihan"}>
-            <li className={"drum-deal-card"}>
-              <span className={"drum-deal-no"} aria-hidden={"true"}>
-                {"3"}
-              </span>
-              <span className={"drum-deal-name"}>{"Toko online"}</span>{" "}
-              <span className={"drum-deal-meta"}>{"Katalog dan checkout"}</span>
-            </li>
-            <li className={"drum-deal-card"}>
-              <span className={"drum-deal-no"} aria-hidden={"true"}>
-                {"8"}
-              </span>
-              <span className={"drum-deal-name"}>{"Dashboard bisnis"}</span>{" "}
-              <span className={"drum-deal-meta"}>{"Ringkasan data dan laporan"}</span>
-            </li>
-            <li className={"drum-deal-card"}>
-              <span className={"drum-deal-no"} aria-hidden={"true"}>
-                {"18"}
-              </span>
-              <span className={"drum-deal-name"}>{"Redesain website"}</span>{" "}
-              <span className={"drum-deal-meta"}>{"Perbarui situs yang ada"}</span>
-            </li>
-          </ol>
           <p className={"drum-close-line"}>
-            {"Mulai dari kebutuhan yang ingin Anda selesaikan."}
+            {"Dari kebutuhan sampai peluncuran"}
           </p>
           <a className={"drum-button"} href={"/guide"}>
             {"Lihat proses pengerjaan"}

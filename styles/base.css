@@ -1733,15 +1733,6 @@
 .install-card {
   padding: 24px;
 }
-.install-card .tabs {
-  width: fit-content;
-  display: flex;
-}
-.install-panel {
-  gap: 8px;
-  margin-top: 18px;
-  display: grid;
-}
 .install-note {
   color: var(--text-2);
   margin-top: 16px;
@@ -4150,7 +4141,7 @@ html.is-smooth body {
 }
 #directions .drum-eyebrow {
   justify-content: center;
-  margin: 0 0 16px;
+  margin: 0 0 12px;
 }
 #directions .drum-title {
   max-width: none;
@@ -4171,7 +4162,7 @@ html.is-smooth body {
   max-width: 33rem;
   color: var(--text-2);
   text-wrap: pretty;
-  margin: 20px auto 0;
+  margin: 12px auto 0;
   font-size: 17px;
   line-height: 1.55;
 }
@@ -4181,75 +4172,14 @@ html.is-smooth body {
   font-size: 0.9em;
 }
 #directions .drum-close-line {
-  max-width: 20ch;
+  max-width: 26ch;
   font-family: var(--sans);
   letter-spacing: -0.038em;
   color: var(--text);
-  margin: 0 auto 26px;
-  font-size: clamp(28px, 3vw, 42px);
-  font-weight: 600;
-  line-height: 1.06;
-}
-#directions .drum-deal {
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin: 0 auto 30px;
-  padding: 0;
-  list-style: none;
-  display: flex;
-}
-#directions .drum-deal-card {
-  background: var(--surface);
-  box-shadow: var(--shadow-card);
-  font-family: var(--sans);
-  text-align: left;
-  transform-origin: 50% 100%;
-  border-radius: 16px;
-  grid-template-columns: 19px minmax(0, 1fr);
-  align-items: baseline;
-  column-gap: 10px;
-  padding: 13px 22px 15px 17px;
-  display: grid;
-}
-#directions .drum-deal-no {
-  font-variant-numeric: tabular-nums;
-  color: var(--label);
-  grid-row: 1 / span 2;
-  font-size: 15px;
-  font-weight: 600;
-}
-#directions .drum-deal-name {
-  letter-spacing: -0.025em;
-  white-space: nowrap;
-  color: var(--text);
-  font-size: clamp(18px, 1.95vw, 21px);
+  margin: 0 auto 12px;
+  font-size: clamp(24px, 2.5vw, 32px);
   font-weight: 600;
   line-height: 1.2;
-}
-#directions .drum-deal-meta {
-  letter-spacing: -0.005em;
-  color: var(--text-2);
-  grid-column: 2;
-  margin-top: 2px;
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 1.3;
-}
-@media (max-aspect-ratio: 1) {
-  #directions .drum-deal {
-    flex-direction: column;
-    align-items: stretch;
-    width: fit-content;
-    max-width: 100%;
-  }
-  #directions .drum-deal-name {
-    font-size: 21px;
-  }
-}
-#directions:not(.is-live) .drum-deal-card {
-  opacity: 1 !important;
-  transform: none !important;
 }
 #directions .drum-button {
   background: var(--ink);
@@ -4296,10 +4226,10 @@ html.is-smooth body {
   clip-path: none !important;
 }
 #directions:not(.is-live) > .scene-stage {
-  padding: 144px var(--gutter) 0;
+  padding: clamp(48px, 7vw, 96px) var(--gutter) 0;
 }
 #directions:not(.is-live) .drum-head {
-  margin: 0 auto 44px;
+  margin: 0 auto 28px;
 }
 #directions:not(.is-live) .drum {
   max-width: var(--w-wide);
@@ -4362,13 +4292,13 @@ html.is-smooth body {
   font-weight: 400;
 }
 #directions:not(.is-live) .drum-close {
-  margin: 56px auto 0;
+  margin: 28px auto 0;
 }
 #directions.is-live .drum-head {
   top: auto;
   bottom: calc(
     100% - var(--drum-y, 50svh) + var(--drum-fs, 80px) * 0.68 +
-      clamp(30px, 4.8svh, 44px)
+      clamp(18px, 3svh, 30px)
   );
 }
 #directions.is-live .drum-title {
@@ -4460,7 +4390,8 @@ html.is-smooth body {
   clip-path: polygon(100% 0, 0 50%, 100% 100%);
 }
 #directions.is-live .drum-close {
-  top: max(64svh, calc(var(--drum-y, 50svh) + var(--drum-fs, 80px) * 1.2));
+  top: calc(var(--drum-y, 50svh) + var(--drum-fs, 80px) * 0.68 +
+    clamp(16px, 2.8svh, 28px));
 }
 @media (min-width: 768px) {
   #directions.is-live .drum-close-line {
@@ -4470,17 +4401,25 @@ html.is-smooth body {
 #directions.is-live:not(.is-closed) .drum-button {
   pointer-events: none;
 }
+@media (min-width: 901px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  #directions.is-live {
+    --drum-stage-height: 78svh;
+    height: calc(var(--hold, 2) * 100svh + var(--drum-stage-height));
+  }
+  #directions.is-live > .scene-stage {
+    height: var(--drum-stage-height);
+  }
+  #directions.is-live .drum-close {
+    top: auto;
+    bottom: clamp(24px, 4svh, 40px);
+  }
+}
 @media (min-width: 768px) and (max-aspect-ratio: 1) {
   #directions.is-live .drum-title {
     font-size: clamp(40px, 6.2vw, 64px);
   }
   #directions.is-live .drum-lede {
     font-size: 18px;
-  }
-}
-@media (max-aspect-ratio: 1) {
-  #directions.is-live .drum-close {
-    top: calc(var(--drum-y, 50svh) + var(--drum-fs, 60px) * 1.2 + 18px);
   }
 }
 @media (max-width: 767px) {
@@ -4491,25 +4430,8 @@ html.is-smooth body {
     font-size: 16px;
   }
   #directions .drum-close-line {
-    margin-bottom: 20px;
+    margin-bottom: 12px;
     font-size: 26px;
-  }
-  #directions .drum-deal {
-    gap: 8px;
-    margin-bottom: 22px;
-  }
-  #directions .drum-deal-card {
-    border-radius: 14px;
-    padding: 11px 20px 12px 15px;
-  }
-  #directions .drum-deal-name {
-    font-size: 20px;
-  }
-  #directions.is-live .drum-deal-meta {
-    display: none;
-  }
-  #directions:not(.is-live) > .scene-stage {
-    padding-top: 104px;
   }
   #directions:not(.is-live) .drum-item {
     padding: 15px 18px 16px 14px;
@@ -5387,10 +5309,10 @@ html.is-smooth body {
 .showcase {
   height: auto;
   padding: 0 var(--gutter);
-  margin-top: 40px;
+  margin-top: 16px;
 }
 .ba-stage {
-  padding-top: 104px;
+  padding-top: 48px;
 }
 .ba-grid {
   grid-template-columns: 300px minmax(0, 1fr);
@@ -5970,12 +5892,9 @@ html.is-smooth body {
   font-size: 12px;
 }
 .showcase.is-live > .ba-stage {
-  place-items: center;
-  padding: 72px 0 24px;
+  align-items: start;
+  padding: 48px 0 24px;
   display: grid;
-}
-.showcase.is-live .ba-grid {
-  align-items: center;
 }
 .showcase.is-live .ba-frame {
   will-change: transform;
@@ -6043,7 +5962,7 @@ html.is-smooth body {
 }
 @media (max-width: 900px) {
   .ba-stage {
-    padding-top: 80px;
+    padding-top: 40px;
   }
   .ba-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -6067,7 +5986,7 @@ html.is-smooth body {
     display: none;
   }
   .showcase.is-live > .ba-stage {
-    padding: 64px 0 16px;
+    padding: 40px 0 16px;
   }
   .showcase.is-live .ba-grid {
     gap: 20px;

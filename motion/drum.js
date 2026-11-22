@@ -917,7 +917,7 @@ export default function register() {
               en = ScrollTrigger.create({
                 trigger: n,
                 start: "top top",
-                end: "bottom bottom",
+                end: () => `bottom top+=${W()}`,
                 onRefresh: () => {
                   (K(), er(), G());
                 },

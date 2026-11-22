@@ -47,7 +47,7 @@ export default function Install() {
           </h2>
           <p data-enter={"true"} style={{ "--enter-i": "2" }}>
             {
-              "Pilih website, toko online, atau aplikasi. Kami siapkan pesan WhatsApp sesuai pilihan Anda. Isi bagian yang sudah Anda ketahui sebelum mengirim."
+              "Tulis kebutuhan proyek Anda, lalu lanjutkan percakapan di WhatsApp."
             }
           </p>
         </div>

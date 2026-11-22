@@ -75,7 +75,7 @@ export default function Comparison() {
                 data-enter={"true"}
                 style={{ "--enter-i": "1" }}
               >
-                {"Redesain antarmuka, langkah demi langkah."}
+                {"Redesain landing page properti."}
               </h2>
             </div>
             <ol
@@ -90,7 +90,7 @@ export default function Comparison() {
                 <span className={"ba-title"}>{"Tampilan awal"}</span>
                 <span className={"ba-desc"}>
                   {
-                    "Tampilan awal memakai banyak aksen, sehingga judul dan tindakan utama kurang menonjol."
+                    "Judul umum dan beberapa tombol membuat langkah berikutnya kurang jelas."
                   }
                 </span>
               </li>
@@ -101,7 +101,7 @@ export default function Comparison() {
                 <span className={"ba-title"}>{"Palet warna"}</span>
                 <span className={"ba-desc"}>
                   {
-                    "Warna netral membantu informasi utama menonjol dengan satu warna aksen."
+                    "Palet netral menonjolkan informasi hunian dan tombol utama."
                   }
                 </span>
               </li>
@@ -112,7 +112,7 @@ export default function Comparison() {
                 <span className={"ba-title"}>{"Tipografi"}</span>
                 <span className={"ba-desc"}>
                   {
-                    "Judul dan deskripsi diperjelas agar manfaat produk cepat dipahami."
+                    "Judul langsung menyebut jenis hunian yang ditawarkan."
                   }
                 </span>
               </li>
@@ -123,7 +123,7 @@ export default function Comparison() {
                 <span className={"ba-title"}>{"Struktur halaman"}</span>
                 <span className={"ba-desc"}>
                   {
-                    "Tombol utama dan pratinjau produk mendapat ruang yang lebih jelas."
+                    "Ajakan berkunjung muncul di samping ringkasan hunian."
                   }
                 </span>
               </li>
@@ -134,7 +134,7 @@ export default function Comparison() {
                 <span className={"ba-title"}>{"Detail akhir"}</span>
                 <span className={"ba-desc"}>
                   {
-                    "Pratinjau memperlihatkan isi catatan, status tugas, dan progres dalam satu panel."
+                    "Ringkasan menyatukan denah, lokasi, dan jadwal kunjungan."
                   }
                 </span>
               </li>
@@ -146,26 +146,26 @@ export default function Comparison() {
                 <div className={"nf-layer nf-slop"}>
                   <span className={"nf-logo o"}>
                     <span className={"em"}>{"🚀"}</span>
-                    <span>{"NoteFlow"}</span>
+                    <span>{"Cakra House"}</span>
                   </span>
                   <span className={"nf-links o"}>
-                    <span>{"Features"}</span>
-                    <span>{"Pricing"}</span>
-                    <span>{"About"}</span>
+                    <span>{"Hunian"}</span>
+                    <span>{"Lokasi"}</span>
+                    <span>{"Kontak"}</span>
                   </span>
-                  <span className={"nf-navbtn o"}>{"Get started"}</span>
+                  <span className={"nf-navbtn o"}>{"Kunjungi"}</span>
                   <div className={"nf-h o"}>
                     <span className={"w"}>
-                      <span>{"Revolutionize"}</span>
+                      <span>{"Temukan"}</span>
                     </span>{" "}
                     <span className={"w"}>
-                      <span>{"Your"}</span>
+                      <span>{"Hunian"}</span>
                     </span>{" "}
                     <span className={"w"}>
-                      <span className={"nf-grad"}>{"Note-Taking"}</span>
+                      <span className={"nf-grad"}>{"Impian"}</span>
                     </span>{" "}
                     <span className={"w"}>
-                      <span>{"Experience"}</span>
+                      <span>{"Anda"}</span>
                     </span>{" "}
                     <span className={"w"}>
                       <span>{"✨"}</span>
@@ -173,64 +173,64 @@ export default function Comparison() {
                   </div>
                   <div className={"nf-p o"}>
                     <span className={"w"}>
-                      <span>{"Unlock"}</span>
+                      <span>{"Jelajahi"}</span>
                     </span>{" "}
                     <span className={"w"}>
-                      <span>{"the"}</span>
+                      <span>{"berbagai"}</span>
                     </span>{" "}
                     <span className={"w"}>
-                      <span>{"power"}</span>
+                      <span>{"pilihan"}</span>
                     </span>{" "}
                     <span className={"w"}>
-                      <span>{"of"}</span>
+                      <span>{"rumah"}</span>
                     </span>{" "}
                     <span className={"w"}>
-                      <span>{"AI-driven"}</span>
+                      <span>{"modern"}</span>
                     </span>{" "}
                     <span className={"w"}>
-                      <span>{"productivity"}</span>
+                      <span>{"untuk"}</span>
                     </span>{" "}
                     <span className={"w"}>
-                      <span>{"with"}</span>
+                      <span>{"keluarga"}</span>
                     </span>{" "}
                     <span className={"w"}>
-                      <span>{"our"}</span>
+                      <span>{"dengan"}</span>
                     </span>{" "}
                     <span className={"w"}>
-                      <span>{"cutting-edge,"}</span>
+                      <span>{"ruang"}</span>
                     </span>{" "}
                     <span className={"w"}>
-                      <span>{"seamless"}</span>
+                      <span>{"nyaman"}</span>
                     </span>{" "}
                     <span className={"w"}>
-                      <span>{"and"}</span>
+                      <span>{"dan"}</span>
                     </span>{" "}
                     <span className={"w"}>
-                      <span>{"intuitive"}</span>
+                      <span>{"akses"}</span>
                     </span>{" "}
                     <span className={"w"}>
-                      <span>{"platform."}</span>
+                      <span>{"mudah."}</span>
                     </span>
                   </div>
                   <div className={"nf-ctas o"}>
                     <span className={"nf-cta1"}>{"Get Started Free 🚀"}</span>
-                    <span className={"nf-cta2"}>{"Learn More"}</span>
+                    <span className={"nf-cta2"}>{"Info Lengkap"}</span>
                   </div>
                   <div className={"nf-card o"} data-card={"0"}>
                     <b>{"⚡"}</b>
                     <div className={"nf-card-t"}>
                       <div className={"nf-ct-o"}>
-                        <h4>{"Lightning Fast"}</h4>
+                        <h4>{"Lokasi Strategis"}</h4>
                         <p>
                           {
-                            "Experience blazing fast performance like never before."
+                            "Temukan hunian dekat berbagai fasilitas."
                           }
                         </p>
                       </div>
                       <div className={"nf-ct-n"}>
-                        <h4>{"Fast"}</h4>
+                        <h4>{"Lokasi"}</h4>
                         <p>
-                          {"Opens in under a second, even with years of notes."}
+                          {"Cek akses dan fasilitas di sekitar hunian."}
                         </p>
                       </div>
                     </div>
@@ -239,18 +239,18 @@ export default function Comparison() {
                     <b>{"🔒"}</b>
                     <div className={"nf-card-t"}>
                       <div className={"nf-ct-o"}>
-                        <h4>{"Super Secure"}</h4>
+                        <h4>{"Hunian Nyaman"}</h4>
                         <p>
                           {
-                            "Your data is protected with enterprise-grade security."
+                            "Ruang nyaman untuk keseharian keluarga."
                           }
                         </p>
                       </div>
                       <div className={"nf-ct-n"}>
-                        <h4>{"Private"}</h4>
+                        <h4>{"Ruang"}</h4>
                         <p>
                           {
-                            "Your notes stay on your devices unless you share them."
+                            "Tinjau denah dan pembagian ruang."
                           }
                         </p>
                       </div>
@@ -260,16 +260,16 @@ export default function Comparison() {
                     <b>{"🎨"}</b>
                     <div className={"nf-card-t"}>
                       <div className={"nf-ct-o"}>
-                        <h4>{"Beautiful Design"}</h4>
+                        <h4>{"Desain Modern"}</h4>
                         <p>
                           {
-                            "A stunning interface that you will absolutely love."
+                            "Kenali desain rumah yang kami tawarkan."
                           }
                         </p>
                       </div>
                       <div className={"nf-ct-n"}>
-                        <h4>{"Plain"}</h4>
-                        <p>{"Text first. No boards, no blocks, no setup."}</p>
+                        <h4>{"Kunjungan"}</h4>
+                        <p>{"Atur jadwal untuk melihat hunian."}</p>
                       </div>
                     </div>
                   </div>
@@ -279,26 +279,26 @@ export default function Comparison() {
                   <div className="nf-finish" />
                   <span className={"nf-logo o"}>
                     <span className={"em"}>{"🚀"}</span>
-                    <span>{"NoteFlow"}</span>
+                    <span>{"Cakra House"}</span>
                   </span>
                   <span className={"nf-links o"}>
-                    <span>{"Features"}</span>
-                    <span>{"Pricing"}</span>
-                    <span>{"About"}</span>
+                    <span>{"Hunian"}</span>
+                    <span>{"Lokasi"}</span>
+                    <span>{"Kontak"}</span>
                   </span>
-                  <span className={"nf-navbtn o"}>{"Get started"}</span>
+                  <span className={"nf-navbtn o"}>{"Kunjungi"}</span>
                   <div className={"nf-h o"}>
                     <span className={"w"}>
-                      <span>{"Revolutionize"}</span>
+                      <span>{"Temukan"}</span>
                     </span>{" "}
                     <span className={"w"}>
-                      <span>{"Your"}</span>
+                      <span>{"Hunian"}</span>
                     </span>{" "}
                     <span className={"w"}>
-                      <span className={"nf-grad"}>{"Note-Taking"}</span>
+                      <span className={"nf-grad"}>{"Impian"}</span>
                     </span>{" "}
                     <span className={"w"}>
-                      <span>{"Experience"}</span>
+                      <span>{"Anda"}</span>
                     </span>{" "}
                     <span className={"w"}>
                       <span>{"✨"}</span>
@@ -306,64 +306,64 @@ export default function Comparison() {
                   </div>
                   <div className={"nf-p o"}>
                     <span className={"w"}>
-                      <span>{"Unlock"}</span>
+                      <span>{"Jelajahi"}</span>
                     </span>{" "}
                     <span className={"w"}>
-                      <span>{"the"}</span>
+                      <span>{"berbagai"}</span>
                     </span>{" "}
                     <span className={"w"}>
-                      <span>{"power"}</span>
+                      <span>{"pilihan"}</span>
                     </span>{" "}
                     <span className={"w"}>
-                      <span>{"of"}</span>
+                      <span>{"rumah"}</span>
                     </span>{" "}
                     <span className={"w"}>
-                      <span>{"AI-driven"}</span>
+                      <span>{"modern"}</span>
                     </span>{" "}
                     <span className={"w"}>
-                      <span>{"productivity"}</span>
+                      <span>{"untuk"}</span>
                     </span>{" "}
                     <span className={"w"}>
-                      <span>{"with"}</span>
+                      <span>{"keluarga"}</span>
                     </span>{" "}
                     <span className={"w"}>
-                      <span>{"our"}</span>
+                      <span>{"dengan"}</span>
                     </span>{" "}
                     <span className={"w"}>
-                      <span>{"cutting-edge,"}</span>
+                      <span>{"ruang"}</span>
                     </span>{" "}
                     <span className={"w"}>
-                      <span>{"seamless"}</span>
+                      <span>{"nyaman"}</span>
                     </span>{" "}
                     <span className={"w"}>
-                      <span>{"and"}</span>
+                      <span>{"dan"}</span>
                     </span>{" "}
                     <span className={"w"}>
-                      <span>{"intuitive"}</span>
+                      <span>{"akses"}</span>
                     </span>{" "}
                     <span className={"w"}>
-                      <span>{"platform."}</span>
+                      <span>{"mudah."}</span>
                     </span>
                   </div>
                   <div className={"nf-ctas o"}>
                     <span className={"nf-cta1"}>{"Get Started Free 🚀"}</span>
-                    <span className={"nf-cta2"}>{"Learn More"}</span>
+                    <span className={"nf-cta2"}>{"Info Lengkap"}</span>
                   </div>
                   <div className={"nf-card o"} data-card={"0"}>
                     <b>{"⚡"}</b>
                     <div className={"nf-card-t"}>
                       <div className={"nf-ct-o"}>
-                        <h4>{"Lightning Fast"}</h4>
+                        <h4>{"Lokasi Strategis"}</h4>
                         <p>
                           {
-                            "Experience blazing fast performance like never before."
+                            "Temukan hunian dekat berbagai fasilitas."
                           }
                         </p>
                       </div>
                       <div className={"nf-ct-n"}>
-                        <h4>{"Fast"}</h4>
+                        <h4>{"Lokasi"}</h4>
                         <p>
-                          {"Opens in under a second, even with years of notes."}
+                          {"Cek akses dan fasilitas di sekitar hunian."}
                         </p>
                       </div>
                     </div>
@@ -372,18 +372,18 @@ export default function Comparison() {
                     <b>{"🔒"}</b>
                     <div className={"nf-card-t"}>
                       <div className={"nf-ct-o"}>
-                        <h4>{"Super Secure"}</h4>
+                        <h4>{"Hunian Nyaman"}</h4>
                         <p>
                           {
-                            "Your data is protected with enterprise-grade security."
+                            "Ruang nyaman untuk keseharian keluarga."
                           }
                         </p>
                       </div>
                       <div className={"nf-ct-n"}>
-                        <h4>{"Private"}</h4>
+                        <h4>{"Ruang"}</h4>
                         <p>
                           {
-                            "Your notes stay on your devices unless you share them."
+                            "Tinjau denah dan pembagian ruang."
                           }
                         </p>
                       </div>
@@ -393,33 +393,33 @@ export default function Comparison() {
                     <b>{"🎨"}</b>
                     <div className={"nf-card-t"}>
                       <div className={"nf-ct-o"}>
-                        <h4>{"Beautiful Design"}</h4>
+                        <h4>{"Desain Modern"}</h4>
                         <p>
                           {
-                            "A stunning interface that you will absolutely love."
+                            "Kenali desain rumah yang kami tawarkan."
                           }
                         </p>
                       </div>
                       <div className={"nf-ct-n"}>
-                        <h4>{"Plain"}</h4>
-                        <p>{"Text first. No boards, no blocks, no setup."}</p>
+                        <h4>{"Kunjungan"}</h4>
+                        <p>{"Atur jadwal untuk melihat hunian."}</p>
                       </div>
                     </div>
                   </div>
                   <span className={"nf-logo n"}>
                     <i className={"nf-mark"} />
-                    <span>{"Noteflow"}</span>
+                    <span>{"Cakra House"}</span>
                   </span>
                   <span className={"nf-links n"}>
-                    <span>{"Features"}</span>
-                    <span>{"Pricing"}</span>
-                    <span>{"About"}</span>
+                    <span>{"Hunian"}</span>
+                    <span>{"Lokasi"}</span>
+                    <span>{"Kontak"}</span>
                   </span>
-                  <span className={"nf-signin"}>{"Sign in"}</span>
-                  <span className={"nf-navbtn n"}>{"Get started"}</span>
+                  <span className={"nf-signin"}>{"Hubungi"}</span>
+                  <span className={"nf-navbtn n"}>{"Kunjungi"}</span>
                   <div className={"nf-col"}>
                     <div className="nf-h2">
-                      {"Notes and checklists, in one place."
+                      {"Hunian modern untuk keluarga."
                         .split(" ")
                         .map((word) => (
                           <Fragment key={word}>
@@ -430,7 +430,7 @@ export default function Comparison() {
                         ))}
                     </div>
                     <div className="nf-p2">
-                      {"Capture ideas, turn them into tasks, and find both when you need them."
+                      {"Lihat denah rumah, cek lokasinya, dan jadwalkan kunjungan."
                         .split(" ")
                         .map((word, index) => (
                           <Fragment key={index}>
@@ -441,19 +441,19 @@ export default function Comparison() {
                         ))}
                     </div>
                     <div className={"nf-ctas2"}>
-                      <span className={"nf-btn"}>{"Start writing"}</span>
-                      <span className={"nf-link"}>{"See a sample note"}</span>
+                      <span className={"nf-btn"}>{"Jadwalkan kunjungan"}</span>
+                      <span className={"nf-link"}>{"Lihat denah"}</span>
                     </div>
-                    <div className={"nf-fine"}>{"Free for personal use."}</div>
+                    <div className={"nf-fine"}>{"Kunjungan dengan janji temu."}</div>
                   </div>
                   <i className={"nf-tint"} />
                   <div className={"nf-doc"}>
                     <i className={"nf-doc-depth"} />
                     <div className={"nf-doc-meta"}>
-                      <span>{"Workspace / Planning"}</span>
-                      <span>{"Saved"}</span>
+                      <span>{"Hunian / Tipe A"}</span>
+                      <span>{"Tersedia"}</span>
                     </div>
-                    <div className={"nf-doc-title"}>{"Weekly review"}</div>
+                    <div className={"nf-doc-title"}>{"Detail hunian"}</div>
                     <ul>
                       <li className={"done"}>
                         <i>
@@ -474,7 +474,7 @@ export default function Comparison() {
                           </svg>
                         </i>
                         <span>
-                          {"Ship onboarding copy"}
+                          {"Denah rumah"}
                           <em />
                         </span>
                       </li>
@@ -497,25 +497,25 @@ export default function Comparison() {
                           </svg>
                         </i>
                         <span>
-                          {"Review pricing page"}
+                          {"Lokasi dan akses"}
                           <em />
                         </span>
                       </li>
                       <li>
                         <i />
-                        <span>{"Call with Dana about Q3"}</span>
+                        <span>{"Jadwal kunjungan"}</span>
                       </li>
                     </ul>
                     <div className="nf-doc-progress">
                       <div>
-                        <span>Progress</span>
-                        <strong>2 of 3 done</strong>
+                        <span>Info hunian</span>
+                        <strong>2 dari 3</strong>
                       </div>
                       <i />
                     </div>
                     <div className={"nf-tags"}>
-                      <span>{"#planning"}</span>
-                      <span>{"#weekly"}</span>
+                      <span>{"Rumah"}</span>
+                      <span>{"Tipe A"}</span>
                     </div>
                   </div>
                 </div>

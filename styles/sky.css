@@ -90,7 +90,7 @@ body {
 }
 .hero .work {
   width: min(95%, 1320px);
-  margin: clamp(40px, 5vw, 76px) auto 0;
+  margin: clamp(24px, 2.5vw, 38px) auto 0;
 }
 .hero .work .tabs {
   background: transparent;
@@ -117,7 +117,7 @@ body {
   align-items: center;
   gap: clamp(8px, 2vw, 32px);
   perspective: 1000px;
-  margin-top: 20px;
+  margin-top: 14px;
 }
 .hero .work-frame {
   grid-column: 2;
@@ -207,7 +207,7 @@ body {
   }
   .hero .work {
     width: 100%;
-    margin-top: 22px;
+    margin-top: 18px;
   }
   .hero .work-scene {
     width: 130%;
@@ -678,26 +678,39 @@ main section#install {
     display: none;
   }
 }
-.project-intake-fields {
+.project-message {
   display: grid;
-  gap: 12px;
-  margin-block: 16px;
+  gap: 10px;
 }
 
-.project-intake-fields > div {
-  padding: 12px 14px;
-  border: 1px solid var(--hair);
-  border-radius: 12px;
-}
-
-.project-intake-fields dt {
+.project-message label {
   color: var(--ink);
   font-weight: 650;
 }
 
-.project-intake-fields dd {
-  margin-top: 4px;
+.project-message textarea {
+  width: 100%;
+  min-height: 160px;
+  resize: vertical;
+  background: var(--sunk);
+  color: var(--ink);
+  font: inherit;
+  padding: 14px;
+  border: 1px solid var(--hair);
+  border-radius: 12px;
+}
+
+.project-message textarea::placeholder {
   color: var(--text-2);
+}
+
+.project-message textarea:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.project-message .btn {
+  justify-self: start;
 }
 
 .nf-finish {

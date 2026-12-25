@@ -12,7 +12,7 @@ export const projectQuestions = [
   {
     id: "biaya",
     title: "Bagaimana biaya dihitung?",
-    text: "Biaya ditentukan dari lingkup pekerjaan, termasuk desain, fitur, integrasi, dan kebutuhan setelah peluncuran.",
+    text: "Paket dimulai dari Rp500 ribu untuk landing page. Biaya akhir ditentukan dari lingkup pekerjaan, termasuk desain, fitur, integrasi, dan kebutuhan setelah peluncuran.",
   },
   {
     id: "redesain",

@@ -8,6 +8,7 @@ import { whatsappUrl } from "@/components/whatsapp";
 const links = [
   ["Home", "/"],
   ["Layanan", "/#directions"],
+  ["Harga", "/#harga"],
   ["Proses", "/guide"],
   ["Contoh", "/changelog"],
   ["FAQ", "/blog"],
@@ -16,7 +17,7 @@ const links = [
 export default function Navigation() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
-  const [overHero, setOverHero] = useState(false);
+  const [overHero, setOverHero] = useState(path === "/");
   const nav = useRef(null);
   const toggle = useRef(null);
 

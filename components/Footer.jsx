@@ -1,8 +1,16 @@
 import Link from "next/link";
 import { whatsappUrl } from "@/components/whatsapp";
+import { testimonials } from "@/components/testimonials";
 
 const columns = [
-  ["Layanan", [["Jenis proyek", "/#directions"]]],
+  [
+    "Layanan",
+    [
+      ["Jenis proyek", "/#directions"],
+      ["Harga", "/#harga"],
+      ...(testimonials.length ? [["Testimoni", "/#testimoni"]] : []),
+    ],
+  ],
   [
     "Informasi",
     [

@@ -2,6 +2,7 @@ import Gallery from "@/components/Gallery";
 export default function Hero() {
   return (
     <section className={"hero"} aria-labelledby={"hero-title"}>
+      <div className="hero-sky" aria-hidden="true" />
       <div className={"hero-top"} data-hero={"true"}>
         <div className={"hero-glow"} aria-hidden={"true"}>
           <div className={"hero-veil"} />
@@ -64,27 +65,9 @@ export default function Hero() {
           <div className={"hero-actions"}>
             <a className="install" href="#install">
               <code>Mulai proyek</code>
-              <span className="install-copy" aria-hidden="true">
-                →
-              </span>
             </a>
             <a className={"btn btn-light"} href={"#directions"}>
               {"Jenis proyek"}
-              <svg
-                width={"16"}
-                height={"16"}
-                viewBox={"0 0 24 24"}
-                fill={"none"}
-                stroke={"currentColor"}
-                strokeWidth={"1.75"}
-                strokeLinecap={"round"}
-                strokeLinejoin={"round"}
-                className={"arrow"}
-                aria-hidden={"true"}
-              >
-                <path d={"M5 12h14"} />
-                <path d={"m13 6 6 6-6 6"} />
-              </svg>
             </a>
           </div>
         </div>

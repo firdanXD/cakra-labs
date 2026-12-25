@@ -111,11 +111,10 @@ export default function register() {
                 scrub: n,
                 invalidateOnRefresh: !0,
                 onUpdate: (t) => {
-                  (e.style.setProperty("--p", t.progress.toFixed(4)),
-                    d &&
-                      (e.dataset.beat = String(
-                        Math.min(d - 1, Math.floor(t.progress * d)),
-                      )));
+                  d &&
+                    (e.dataset.beat = String(
+                      Math.min(d - 1, Math.floor(t.progress * d)),
+                    ));
                 },
               },
             });
@@ -126,8 +125,7 @@ export default function register() {
               () => {
                 cleanup?.();
                 (e.classList.remove("is-live"),
-                  e.style.removeProperty("--hold"),
-                  e.style.removeProperty("--p"));
+                  e.style.removeProperty("--hold"));
               }
             );
           },

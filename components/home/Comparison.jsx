@@ -1,5 +1,105 @@
 import { Fragment } from "react";
 
+const menu = [
+  ["Ringkasan", "M3 7.2 8 3l5 4.2V13H3V7.2Z"],
+  ["Hunian", "M3 13V5l5-2v10M8 6.5h5V13M2 13h12"],
+  ["Kunjungan", "M3 4.5h10v8.5H3zM3 7.5h10M6 3v3M10 3v3"],
+  ["Lokasi", "M8 13.5S3.5 10 3.5 6.8a4.5 4.5 0 0 1 9 0C12.5 10 8 13.5 8 13.5Z"],
+];
+
+const stats = [
+  ["Hunian tersimpan", "12", "+3"],
+  ["Kunjungan", "4", "+1"],
+  ["Hunian dilihat", "48", "+9"],
+];
+
+const visits = [
+  ["Cakra Hills", "Sab, 10.00", "Terjadwal"],
+  ["Cakra Park", "Min, 13.30", "Menunggu"],
+  ["Cakra Lake", "Sen, 09.00", "Terjadwal"],
+];
+
+const curve =
+  "M4 88C24 86 38 70 58 72S94 82 114 76s36-34 56-34 36 18 56 15 36-32 56-35 36-4 54-8";
+
+// Pratinjau produk pada tampilan "Sesudah". Datanya contoh.
+function ProductWindow() {
+  return (
+    <div className="nf-doc">
+      <i className="nf-doc-depth" />
+      <div className="nf-app">
+        <div className="nf-rail">
+          {menu.map(([label, path], index) => (
+            <span key={label} data-on={index === 0 ? "" : undefined}>
+              <svg viewBox="0 0 16 16" fill="none">
+                <path
+                  d={path}
+                  stroke="currentColor"
+                  strokeWidth="1.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              {label}
+            </span>
+          ))}
+        </div>
+        <div className="nf-main">
+          <div className="nf-stats">
+            {stats.map(([label, value, change]) => (
+              <div key={label}>
+                <span>{label}</span>
+                <strong>{value}</strong>
+                <em>{change}</em>
+              </div>
+            ))}
+          </div>
+          <div className="nf-panels">
+            <div className="nf-chart">
+              <span>Hunian dilihat, 7 hari</span>
+              <svg viewBox="0 0 340 104" fill="none">
+                <defs>
+                  <linearGradient id="nf-area" x1="0" y1="0" x2="0" y2="1">
+                    <stop stopColor="#4cc4ff" stopOpacity=".38" />
+                    <stop offset="1" stopColor="#4cc4ff" stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                <path className="nf-grid" d="M0 20h340M0 60h340M0 100h340" />
+                <path
+                  className="nf-area"
+                  d={curve + "V100H4Z"}
+                  fill="url(#nf-area)"
+                />
+                <path className="nf-line" pathLength="1" d={curve} />
+                <circle className="nf-dot" cx="336" cy="14" r="5" />
+              </svg>
+              <div className="nf-days">
+                {["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"].map(
+                  (day) => (
+                    <span key={day}>{day}</span>
+                  ),
+                )}
+              </div>
+            </div>
+            <div className="nf-rows">
+              <span>Kunjungan berikutnya</span>
+              {visits.map(([place, time, status]) => (
+                <div className="nf-row" key={place}>
+                  <p>
+                    <strong>{place}</strong>
+                    {time}
+                  </p>
+                  <em data-status={status}>{status}</em>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function Comparison() {
   return (
     <section
@@ -75,7 +175,7 @@ export default function Comparison() {
                 data-enter={"true"}
                 style={{ "--enter-i": "1" }}
               >
-                {"Redesain landing page properti."}
+                {"Dari halaman biasa ke SaaS modern."}
               </h2>
             </div>
             <ol
@@ -101,7 +201,7 @@ export default function Comparison() {
                 <span className={"ba-title"}>{"Palet warna"}</span>
                 <span className={"ba-desc"}>
                   {
-                    "Palet netral menonjolkan informasi hunian dan tombol utama."
+                    "Latar gelap dengan satu warna aksen membuat tombol utama menonjol."
                   }
                 </span>
               </li>
@@ -112,7 +212,7 @@ export default function Comparison() {
                 <span className={"ba-title"}>{"Tipografi"}</span>
                 <span className={"ba-desc"}>
                   {
-                    "Judul langsung menyebut jenis hunian yang ditawarkan."
+                    "Judul singkat langsung menyebut manfaat produk."
                   }
                 </span>
               </li>
@@ -123,7 +223,7 @@ export default function Comparison() {
                 <span className={"ba-title"}>{"Struktur halaman"}</span>
                 <span className={"ba-desc"}>
                   {
-                    "Ajakan berkunjung muncul di samping ringkasan hunian."
+                    "Dashboard produk tampil besar tepat di bawah ajakan mencoba."
                   }
                 </span>
               </li>
@@ -134,7 +234,7 @@ export default function Comparison() {
                 <span className={"ba-title"}>{"Detail akhir"}</span>
                 <span className={"ba-desc"}>
                   {
-                    "Ringkasan menyatukan denah, lokasi, dan jadwal kunjungan."
+                    "Metrik, grafik, dan status memperlihatkan cara kerja produk."
                   }
                 </span>
               </li>
@@ -411,15 +511,18 @@ export default function Comparison() {
                     <span>{"Cakra House"}</span>
                   </span>
                   <span className={"nf-links n"}>
-                    <span>{"Hunian"}</span>
-                    <span>{"Lokasi"}</span>
-                    <span>{"Kontak"}</span>
+                    <span>{"Fitur"}</span>
+                    <span>{"Harga"}</span>
+                    <span>{"Panduan"}</span>
                   </span>
-                  <span className={"nf-signin"}>{"Hubungi"}</span>
-                  <span className={"nf-navbtn n"}>{"Kunjungi"}</span>
+                  <span className={"nf-signin"}>{"Masuk"}</span>
+                  <span className={"nf-navbtn n"}>{"Coba gratis"}</span>
                   <div className={"nf-col"}>
+                    <span className="nf-pill">
+                      <b>Baru</b> Jadwal kunjungan otomatis
+                    </span>
                     <div className="nf-h2">
-                      {"Hunian modern untuk keluarga."
+                      {"Temukan hunian dari satu dashboard."
                         .split(" ")
                         .map((word) => (
                           <Fragment key={word}>
@@ -430,7 +533,7 @@ export default function Comparison() {
                         ))}
                     </div>
                     <div className="nf-p2">
-                      {"Lihat denah rumah, cek lokasinya, dan jadwalkan kunjungan."
+                      {"Simpan pilihan, bandingkan lokasi, dan atur kunjungan di satu tempat."
                         .split(" ")
                         .map((word, index) => (
                           <Fragment key={index}>
@@ -441,83 +544,12 @@ export default function Comparison() {
                         ))}
                     </div>
                     <div className={"nf-ctas2"}>
-                      <span className={"nf-btn"}>{"Jadwalkan kunjungan"}</span>
-                      <span className={"nf-link"}>{"Lihat denah"}</span>
+                      <span className={"nf-btn"}>{"Mulai gratis"}</span>
+                      <span className={"nf-link"}>{"Lihat demo"}</span>
                     </div>
-                    <div className={"nf-fine"}>{"Kunjungan dengan janji temu."}</div>
                   </div>
                   <i className={"nf-tint"} />
-                  <div className={"nf-doc"}>
-                    <i className={"nf-doc-depth"} />
-                    <div className={"nf-doc-meta"}>
-                      <span>{"Hunian / Tipe A"}</span>
-                      <span>{"Tersedia"}</span>
-                    </div>
-                    <div className={"nf-doc-title"}>{"Detail hunian"}</div>
-                    <ul>
-                      <li className={"done"}>
-                        <i>
-                          <b />
-                          <svg
-                            width={"10"}
-                            height={"10"}
-                            viewBox={"0 0 10 10"}
-                            fill={"none"}
-                          >
-                            <path
-                              d={"m2 5.2 2 2 4-4.4"}
-                              stroke={"#fff"}
-                              strokeWidth={"1.6"}
-                              strokeLinecap={"round"}
-                              strokeLinejoin={"round"}
-                            />
-                          </svg>
-                        </i>
-                        <span>
-                          {"Denah rumah"}
-                          <em />
-                        </span>
-                      </li>
-                      <li className={"done"}>
-                        <i>
-                          <b />
-                          <svg
-                            width={"10"}
-                            height={"10"}
-                            viewBox={"0 0 10 10"}
-                            fill={"none"}
-                          >
-                            <path
-                              d={"m2 5.2 2 2 4-4.4"}
-                              stroke={"#fff"}
-                              strokeWidth={"1.6"}
-                              strokeLinecap={"round"}
-                              strokeLinejoin={"round"}
-                            />
-                          </svg>
-                        </i>
-                        <span>
-                          {"Lokasi dan akses"}
-                          <em />
-                        </span>
-                      </li>
-                      <li>
-                        <i />
-                        <span>{"Jadwal kunjungan"}</span>
-                      </li>
-                    </ul>
-                    <div className="nf-doc-progress">
-                      <div>
-                        <span>Info hunian</span>
-                        <strong>2 dari 3</strong>
-                      </div>
-                      <i />
-                    </div>
-                    <div className={"nf-tags"}>
-                      <span>{"Rumah"}</span>
-                      <span>{"Tipe A"}</span>
-                    </div>
-                  </div>
+                  <ProductWindow />
                 </div>
               </div>
             </div>

@@ -32,7 +32,7 @@ export default function register() {
           let a =
               e.querySelector(":scope > .scene-stage") || e.firstElementChild,
             o = t.length,
-            i = " " + String(r.of ?? "of") + " " + o,
+            i = " " + String(r.of ?? "dari") + " " + o,
             n = !1 !== r.count && o > 1;
           for (let e of t) {
             if (e.querySelector(".drum-name")) continue;
@@ -558,6 +558,9 @@ export default function register() {
                     t && t.enable());
                 } else {
                   (n.style.removeProperty("--hold"),
+                    s.forEach((e) => (e.style.opacity = "")),
+                    (m.style.transform = ""),
+                    (U.o = []),
                     t && t.disable(!1),
                     r && r.tween.pause());
                   let e = g && g.querySelector(".drum-close-line");
@@ -607,10 +610,13 @@ export default function register() {
                   if (d !== U.o[r]) {
                     let e = +d,
                       t = e < 0.29;
-                    (s[r].style.setProperty(
-                      "--drum-o",
-                      t ? (e / 0.29).toFixed(3) : d,
-                    ),
+                    // Opacity langsung, bukan variabel CSS: variabel memaksa
+                    // browser menghitung ulang gaya seluruh isi item tiap frame.
+                    ((s[r].style.opacity = !U.fit
+                      ? ""
+                      : t
+                        ? (e / 0.29).toFixed(3)
+                        : d),
                       t !== U.f[r] &&
                         (N[r].style.setProperty("--drum-no", t ? "0.29" : "1"),
                         (U.f[r] = t)),
@@ -710,10 +716,11 @@ export default function register() {
                 let e, a, l;
                 U.rot = U.t * U.spread;
                 let i = U.step ? U.rot / U.step : 0;
-                m.style.setProperty(
-                  "--drum-turn",
-                  (U.rot / t).toFixed(3) + "deg",
-                );
+                // Transform langsung: variabel CSS di sini memicu hitung ulang
+                // gaya seluruh isi drum pada setiap frame.
+                m.style.transform = U.fit
+                  ? `translateZ(calc(var(--drum-r, 450px) * -1)) rotateX(${(U.rot / t).toFixed(3)}deg)`
+                  : "";
                 let n = T > 1 ? r(Math.round(i), 0, T - 1) : 0;
                 if (
                   (n !== U.idx &&
@@ -962,6 +969,8 @@ export default function register() {
             return () => {
               n.__drum?.kill();
               delete n.__drum;
+              s.forEach((e) => (e.style.opacity = ""));
+              m.style.transform = "";
               n.classList.remove("is-closed");
             };
           })(l, n, e, s, c, d);

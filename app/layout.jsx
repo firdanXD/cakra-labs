@@ -1,8 +1,10 @@
 import "@/styles/fonts.css";
 import "@/styles/base.css";
 import "@/styles/sky.css";
+import "@/styles/sections.css";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import Motion from "@/components/Motion";
 export const metadata = {
   title: "Cakra Labs | Jasa Pembuatan Website dan Aplikasi",
   description:
@@ -26,6 +28,7 @@ export default function Layout({ children }) {
         <Navigation />
         {children}
         <Footer />
+        <Motion />
       </body>
     </html>
   );

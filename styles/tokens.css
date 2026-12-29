@@ -1,0 +1,31 @@
+/* Shared Cakra Labs brand tokens extracted from styles/sky.css and styles/sections.css */
+:root {
+  --ink: #102533;
+  --ink-deep: #091d29;
+  --ink-2: #14374a;
+  --rust: #096a9c;
+  --orange: #087cae;
+  --orange-hot: #20baff;
+  --peach: #c9edff;
+  --cream: #fff;
+  --label: #09668e;
+  --label-fill: #0879a9;
+  --focus: #0879a9;
+  --text: #11232e;
+  --text-2: #47606d;
+  --text-3: #536875;
+  --hair: #122b351a;
+  --surface: #fff;
+  --surface-hover: #f4fbff;
+  --sunk: #f0f6f8;
+  --lime: #d1ff5b;
+  --ring: 0 0 0 1px #1025330f;
+  --shadow-card: var(--ring), 0 1px 2px #1025330a, 0 18px 40px -28px #04364f4d;
+  --shadow-lift:
+    0 0 0 1px #10253314, 0 1px 2px #1025330d, 0 28px 48px -26px #04364f73;
+}
+
+body {
+  background: #ffffff;
+  color: var(--text);
+}

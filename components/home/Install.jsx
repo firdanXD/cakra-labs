@@ -1,3 +1,4 @@
+import Link from "next/link";
 import InstallPanel from "@/components/InstallPanel";
 export default function Install() {
   return (
@@ -58,6 +59,13 @@ export default function Install() {
         >
           <InstallPanel />
         </div>
+        <p style={{ marginTop: 18, textAlign: "center", color: "var(--text-2)", fontSize: 14.5 }}>
+          Ingin menerima dokumen quotation resmi?{" "}
+          <Link className="link" href="/request-quote">
+            Isi formulir permintaan penawaran
+          </Link>
+          .
+        </p>
       </div>
     </section>
   );

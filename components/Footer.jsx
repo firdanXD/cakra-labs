@@ -8,6 +8,7 @@ const columns = [
     [
       ["Jenis proyek", "/#directions"],
       ["Harga", "/#harga"],
+      ["Ajukan penawaran", "/request-quote"],
       ...(testimonials.length ? [["Testimoni", "/#testimoni"]] : []),
     ],
   ],

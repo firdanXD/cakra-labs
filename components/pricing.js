@@ -2,6 +2,7 @@
 export const plans = [
   {
     id: "landing",
+    serviceSlug: "landing-page-website",
     name: "Landing Page",
     summary: "Satu halaman untuk kampanye, produk, atau acara.",
     price: "500 rb",
@@ -15,6 +16,7 @@ export const plans = [
   },
   {
     id: "bisnis",
+    serviceSlug: "business-website",
     name: "Website Bisnis",
     summary: "Profil perusahaan dengan konten yang bisa Anda kelola sendiri.",
     price: "3,5 jt",
@@ -30,6 +32,7 @@ export const plans = [
   },
   {
     id: "toko",
+    serviceSlug: "e-commerce-website",
     name: "Toko Online",
     summary: "Katalog dan checkout untuk mulai berjualan online.",
     price: "7,5 jt",

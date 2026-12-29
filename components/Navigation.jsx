@@ -11,6 +11,7 @@ const links = [
   ["Harga", "/#harga"],
   ["Proses", "/guide"],
   ["Contoh", "/changelog"],
+  ["Penawaran", "/request-quote"],
   ["FAQ", "/blog"],
 ];
 

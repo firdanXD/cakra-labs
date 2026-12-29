@@ -1,10 +1,7 @@
 import "@/styles/fonts.css";
 import "@/styles/base.css";
-import "@/styles/sky.css";
-import "@/styles/sections.css";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
-import Motion from "@/components/Motion";
+import "@/styles/tokens.css";
+
 export const metadata = {
   title: "Cakra Labs | Jasa Pembuatan Website dan Aplikasi",
   description:
@@ -14,7 +11,8 @@ export const metadata = {
     apple: "/apple-touch-icon.webp",
   },
 };
-export default function Layout({ children }) {
+
+export default function RootLayout({ children }) {
   return (
     <html
       lang="id"
@@ -24,12 +22,7 @@ export default function Layout({ children }) {
       }}
     >
       {/* Browser extensions can add attributes to body before hydration. */}
-      <body suppressHydrationWarning>
-        <Navigation />
-        {children}
-        <Footer />
-        <Motion />
-      </body>
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }

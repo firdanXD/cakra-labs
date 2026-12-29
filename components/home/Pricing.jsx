@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { plans, customPlan, planIncludes } from "@/components/pricing";
 import { createWhatsappUrl } from "@/components/whatsapp";
 
@@ -52,8 +53,9 @@ export default function Pricing() {
             Paket yang jelas sejak awal.
           </h2>
           <p data-enter="true" style={{ "--enter-i": "2" }}>
-            Pilih titik awal yang paling dekat dengan kebutuhan Anda. Harga
-            akhir mengikuti lingkup yang disepakati, tanpa biaya tersembunyi.
+            Pilih titik awal yang paling dekat dengan kebutuhan Anda. Angka di
+            bawah merupakan estimasi awal; harga akhir ditetapkan pada dokumen
+            quotation sesuai ruang lingkup yang disepakati.
           </p>
         </div>
 
@@ -98,17 +100,15 @@ export default function Pricing() {
                 </svg>
                 Estimasi {plan.duration}
               </p>
-              <a
+              <Link
                 className={
                   "btn plan-cta " + (plan.featured ? "btn-lime" : "btn-dark")
                 }
-                href={createWhatsappUrl(
-                  `Halo Cakra Labs, saya tertarik dengan paket ${plan.name}. Boleh dibantu konsultasi?`,
-                )}
+                href={`/request-quote?service=${plan.serviceSlug}`}
               >
                 Pilih {plan.name}
                 <Arrow />
-              </a>
+              </Link>
               <ul className="plan-features">
                 {plan.features.map((feature) => (
                   <li key={feature}>
@@ -130,15 +130,20 @@ export default function Pricing() {
             <h3>{customPlan.name}</h3>
             <p>{customPlan.text}</p>
           </div>
-          <a
-            className="btn btn-light"
-            href={createWhatsappUrl(
-              "Halo Cakra Labs, saya ingin konsultasi tentang aplikasi atau sistem custom.",
-            )}
-          >
-            Minta penawaran
-            <Arrow />
-          </a>
+          <div className="plan-custom-actions">
+            <Link className="btn btn-dark" href="/request-quote">
+              Ajukan Penawaran
+              <Arrow />
+            </Link>
+            <a
+              className="btn btn-light"
+              href={createWhatsappUrl(
+                "Halo Cakra Labs, saya ingin konsultasi tentang aplikasi atau sistem custom.",
+              )}
+            >
+              Minta via WhatsApp
+            </a>
+          </div>
         </div>
 
         <ul className="plan-includes" aria-label="Termasuk di semua paket">

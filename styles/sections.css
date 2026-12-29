@@ -188,6 +188,13 @@
 .plan-custom .btn {
   flex: none;
 }
+.plan-custom-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
 
 .plan-includes {
   display: flex;

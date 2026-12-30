@@ -35,8 +35,10 @@ export const plans = [
     serviceSlug: "e-commerce-website",
     name: "Toko Online",
     summary: "Katalog dan checkout untuk mulai berjualan online.",
-    price: "7,5 jt",
-    duration: "4–6 minggu",
+    price: null,
+    priceLabel: "Berdasarkan Penawaran",
+    duration: null,
+    durationLabel: "Estimasi sesuai ruang lingkup",
     features: [
       "Katalog produk dengan kategori dan filter",
       "Keranjang, checkout, dan ongkos kirim",

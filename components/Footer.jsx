@@ -18,6 +18,8 @@ const columns = [
       ["Proses pengerjaan", "/guide"],
       ["Contoh tampilan", "/changelog"],
       ["FAQ", "/blog"],
+      ["Syarat & Ketentuan", "/terms"],
+      ["Kebijakan Privasi", "/terms#privasi"],
     ],
   ],
 ];
@@ -58,7 +60,10 @@ export default function Footer() {
         </div>
         <div className="site-end-legal">
           <p>© 2026 Cakra Labs</p>
-          <Link href="/changelog">Contoh desain</Link>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 18px" }}>
+            <Link href="/terms">Syarat &amp; Ketentuan</Link>
+            <Link href="/terms#privasi">Kebijakan Privasi</Link>
+          </div>
         </div>
         <p className="site-end-wordmark" aria-hidden="true">
           Cakra Labs

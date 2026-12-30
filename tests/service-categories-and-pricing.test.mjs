@@ -154,16 +154,28 @@ test("serviceCategoryUpdateSchema validates valid edits and rejects invalid inpu
   );
 });
 
-test("homepage pricing plans link to matching service_categories slugs without changing prices", () => {
+test("homepage pricing plans link to matching service_categories slugs and reflect confirmed pricing only", () => {
   const validSlugs = new Set(DEFAULT_SERVICE_CATEGORIES.map((c) => c.slug));
   assert.equal(plans.length, 3);
   assert.deepEqual(
-    plans.map((p) => ({ slug: p.serviceSlug, price: p.price })),
+    plans.map((p) => ({
+      slug: p.serviceSlug,
+      price: p.price,
+      priceLabel: p.priceLabel ?? null,
+    })),
     [
-      { slug: "landing-page-website", price: "500 rb" },
-      { slug: "business-website", price: "3,5 jt" },
-      { slug: "e-commerce-website", price: "7,5 jt" },
+      { slug: "landing-page-website", price: "500 rb", priceLabel: null },
+      { slug: "business-website", price: "3,5 jt", priceLabel: null },
+      {
+        slug: "e-commerce-website",
+        price: null,
+        priceLabel: "Berdasarkan Penawaran",
+      },
     ],
+  );
+  assert.equal(
+    plans.some((p) => String(p.price || "").includes("7,5")),
+    false,
   );
   for (const plan of plans) {
     assert.equal(

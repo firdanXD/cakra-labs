@@ -420,7 +420,12 @@ export default function RequestQuoteForm({
           {submitting ? "Mengirim permintaan..." : "Kirim Permintaan Penawaran"}
         </button>
         <span className="rq-submit-note">
-          Gratis konsultasi &amp; tanpa kewajiban pembayaran di awal.
+          Gratis konsultasi &amp; tanpa kewajiban pembayaran di awal. Mengacu
+          pada{" "}
+          <Link href="/terms" className="link">
+            Syarat &amp; Ketentuan
+          </Link>{" "}
+          Cakra Labs.
         </span>
       </div>
     </form>

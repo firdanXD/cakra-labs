@@ -76,11 +76,22 @@ export default function Pricing() {
               </div>
               <p className="plan-summary">{plan.summary}</p>
               <p className="plan-price">
-                <span className="plan-from">Mulai</span>
-                <span className="plan-amount">
-                  <small>Rp</small>
-                  {plan.price}
-                </span>
+                {plan.price ? (
+                  <>
+                    <span className="plan-from">Mulai</span>
+                    <span className="plan-amount">
+                      <small>Rp</small>
+                      {plan.price}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <span className="plan-from">Harga</span>
+                    <span className="plan-amount plan-amount--custom">
+                      {plan.priceLabel || "Berdasarkan Penawaran"}
+                    </span>
+                  </>
+                )}
               </p>
               <p className="plan-duration">
                 <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -98,7 +109,9 @@ export default function Pricing() {
                     strokeLinecap="round"
                   />
                 </svg>
-                Estimasi {plan.duration}
+                {plan.duration
+                  ? `Estimasi ${plan.duration}`
+                  : plan.durationLabel || "Estimasi sesuai ruang lingkup"}
               </p>
               <Link
                 className={
